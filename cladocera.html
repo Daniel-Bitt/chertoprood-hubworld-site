@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определитель ветвистоусых ракообразных (Cladocera)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #0b3d2c, #1a5c47);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .author-photo {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .author-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .memorial-text {
+            font-size: 24px;
+            color: #2c3e50;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #1a5c47;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #1a5c47, #0b3d2c);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(26, 92, 71, 0.4);
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(26, 92, 71, 0.6);
+        }
+        
+        .question-box, .result-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            position: relative;
+            border-left: 6px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-box {
+            border-left-color: #27ae60;
+            background: linear-gradient(to right, #e8f5e9, #d4edda);
+        }
+        
+        .genie-image {
+            width: 300px;
+            height: 225px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .genie-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .table-image {
+            max-width: 95%;
+            max-height: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .table-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .animal-image {
+            max-width: 95%;
+            max-height: 350px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animal-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+        }
+        
+        .no-btn { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b); 
+            color: white; 
+        }
+        
+        .continue-btn { 
+            background: linear-gradient(135deg, #3498db, #2980b9); 
+            color: white; 
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #f39c12, #e67e22); 
+            color: white; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+            color: white; 
+        }
+        
+        .hub-btn {
+            background: linear-gradient(135deg, #0b3d2c, #1a5c47);
+            color: white;
+        }
+        
+        .specialized-btn {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .result-title {
+            color: #27ae60;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #34495e;
+        }
+        
+        .step-counter {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .genie-speech {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #f1c40f;
+        }
+        
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 15px 15px 0;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .genie-speech:before {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 16px 16px 0;
+            border-color: #f1c40f transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .history-panel {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-question {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .history-answer {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .history-answer.no {
+            color: #e74c3c;
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .cladocera-intro {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #27ae60;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .cladocera-intro h3 {
+            margin-top: 0;
+            color: #1a5c47;
+        }
+        
+        .specialized-note {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #9b59b6;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .specialized-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .author-photo {
+                max-width: 90%;
+                max-height: 400px;
+            }
+            
+            .genie-image {
+                width: 250px;
+                height: 188px;
+            }
+            
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            .history-item {
+                flex-direction: column;
+            }
+            
+            .history-question {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .genie-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .author-photo {
+                max-width: 95%;
+                max-height: 350px;
+            }
+        }
+        
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .fullscreen-image {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid white;
+        }
+        
+        .fullscreen-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .fullscreen-hint {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .info-note {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+            font-size: 16px;
+        }
+        
+        .note {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffb300;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="startContainer" class="start-screen">
+            <img src="images/genie1.png" alt="Джинн определителя ветвистоусых" class="author-photo" id="authorPhoto">
+            <div class="memorial-text">
+                Специализированный определитель<br>
+                Ветвистоусых ракообразных (Cladocera)
+            </div>
+            
+            <div class="cladocera-intro">
+                <h3>🦐 Ветвистоусые ракообразные (Cladocera)</h3>
+                <p><strong>Подкласс Cladocera</strong> включает три отряда: Leptodoriformes, Polyphemiformes и Daphniiformes. Эти мелкие ракообразные, размером от 0.2 до 10 мм, населяют открытую центральную часть, прибрежные воды, заросли макрофитов и дно различных водоемов.</p>
+                <p>Тело ветвистоусых состоит из головы и туловища. На голове хорошо заметен темный сложный фасетчатый глаз, а впереди от него иногда – маленький простой глазок. Туловище ветвистоусых несет от четырех до шести пар конечностей.</p>
+                <p>Для ветвистоусых характерно как половое, так и партеногенетическое бесполое размножение (при котором в популяции встречаются только самки). Чаще всего в водоемах самки резко преобладают по численности над самцами, и определение обычно ведется по самкам.</p>
+                <p>Большинство ветвистоусых являются фильтраторами и питаются микроводорослями, бактериями, детритом. Реже встречаются трупоеды (некоторые Macrothricidae, Chydoridae) и хищники (отряды Leptodoriformes и Polyphemiformes).</p>
+                <div class="note">
+                    <strong>Примечание:</strong> Данный определитель предназначен для определения материала по взрослым самкам. Различать семейства ветвистоусых можно под бинокуляром, для определения большинства родов и видов требуется микроскоп с увеличением 100-400×.
+                </div>
+            </div>
+            
+            <button class="start-button" id="startBtn">НАЧАТЬ ОПРЕДЕЛЕНИЕ!</button>
+            <button class="hub-btn" id="hubBtn" style="margin-top: 20px;">← ВЕРНУТЬСЯ К ОПРЕДЕЛИТЕЛЮ РАКООБРАЗНЫХ</button>
+        </div>
+        
+        <!-- Основной интерфейс определителя (скрыт до старта) -->
+        <div id="mainContent" class="hidden">
+            <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 32px;">
+                🦐 Определитель ветвистоусых (Cladocera)
+            </h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-style: italic; font-size: 18px;">
+                По методике М.В. Чертопруда и Е.С. Чертопруд • Версия 1.0
+            </p>
+            
+            <div class="step-counter">
+                Шаг: <span id="stepCount">1</span> • <span id="currentSection">Определение отрядов и семейств</span>
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel">
+                <div class="history-title" id="historyTitle">История определения:</div>
+                <div id="historyList">Пока здесь пусто...</div>
+            </div>
+            
+            <!-- Контейнер вопроса -->
+            <div id="questionContainer" class="question-box hidden">
+                <div class="question-content">
+                    <img src="images/genie1.png" alt="Джинн задаёт вопрос" class="genie-image" id="genieQuestionImage">
+                    <div class="genie-speech">
+                        <div class="question-text" id="questionText">Загрузка вопроса...</div>
+                    </div>
+                </div>
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Контейнер результата -->
+            <div id="resultContainer" class="result-box hidden">
+                <div class="content-grid">
+                    <div>
+                        <img src="images/genie2.png" alt="Джинн радуется" class="genie-image" id="genieResultImage">
+                    </div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle">Результат определения</h2>
+                        <div class="result-description" id="resultDescription"></div>
+                    </div>
+                </div>
+                <div id="animalContainer"></div>
+                
+                <!-- Примечание о сложном определении -->
+                <div id="specializedNote" class="specialized-note hidden">
+                    Для этой группы определение сложно и здесь не приводится.
+                </div>
+                
+                <!-- Кнопка продолжения -->
+                <div class="buttons hidden" id="continueButtons">
+                    <button class="continue-btn" id="continueBtn">ПРОДОЛЖИТЬ ОПРЕДЕЛЕНИЕ →</button>
+                </div>
+            </div>
+            
+            <!-- Кнопки ответов -->
+            <div class="buttons" id="answerButtons">
+                <button class="yes-btn" id="yesBtn">ДА ✓</button>
+                <button class="no-btn" id="noBtn">НЕТ ✗</button>
+            </div>
+            
+            <!-- Навигационные кнопки -->
+            <div class="buttons">
+                <button class="back-btn" id="backBtn">← НАЗАД</button>
+                <button class="restart-btn" id="restartBtn">🔄 НАЧАТЬ СНАЧАЛА</button>
+                <button class="hub-btn" id="toHubBtn">← В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+            
+            <div class="copyright">
+                © 2026 • Специализированный определитель ветвистоусых ракообразных • Для образовательных целей<br>
+                Все изображения защищены авторским правом
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные определителя ветвистоусых
+        const determinatorData = {
+            // Определение отрядов (начальный уровень)
+            orders: {
+                start: "q1",
+                questions: {
+                    "q1": {
+                        question: "Конец тела несет прямой шипообразный придаток, его длина примерно вдвое превышает длину туловища? (2-5 мм)",
+                        yes: "r_bythotrephes",
+                        no: "q2",
+                        table: "18"
+                    },
+                    "q2": {
+                        question: "Конец тела несет придаток, оканчивающийся двумя щетинками, по длине вдвое короче туловища? (0.7-1 мм)",
+                        yes: "r_polyphemus",
+                        no: "q3",
+                        table: "18"
+                    },
+                    "q3": {
+                        question: "Тело обычно окружено прозрачной студенистой оболочкой?",
+                        yes: "r_holopedium",
+                        no: "q4",
+                        table: "18"
+                    },
+                    "q4": {
+                        question: "Одна из ветвей антенны с многочисленными (не менее восьми) щетинками, расположенными не только на концах, но и на боковой стороне члеников?",
+                        yes: "sididae_start",
+                        no: "q5",
+                        table: "18"
+                    },
+                    "q5": {
+                        question: "Антеннулы срастаются с рострумом, образуя длинную хоботообразную структуру?",
+                        yes: "bosminidae_start",
+                        no: "q6",
+                        table: "19"
+                    },
+                    "q6": {
+                        question: "Обе ветви антенн трехчлениковые. Раковинка округлая или овальная без иглы, рострум длинный, клювовидный, часто заостренный?",
+                        yes: "r_chydoridae_general",
+                        no: "q7",
+                        table: "18"
+                    },
+                    "q7": {
+                        question: "Антеннулы (не путать с антеннами!) очень короткие, неподвижные, практически не выступают за контуры головы?",
+                        yes: "daphniidae_start",
+                        no: "q8",
+                        table: "18"
+                    },
+                    "q8": {
+                        question: "Голова маленькая, узкая, треугольная. Антеннулы двучлениковые. Края створок раковинки всегда с длинными оперенными щетинками?",
+                        yes: "ilyocryptidae_start",
+                        no: "q9",
+                        table: "20"
+                    },
+                    "q9": {
+                        question: "Рострум отсутствует, антеннулы обычно направлены вперед. Края створок раковинки без длинных щетинок. Развит только один сложный глаз?",
+                        yes: "moinidae_start",
+                        no: "macrothricidae_start",
+                        table: "18"
+                    }
+                },
+                results: {
+                    "r_bythotrephes": {
+                        title: "Отряд Polyphemiformes, сем. Cercopagidae, Bythotrephes longimanus",
+                        description: "Конец тела несет прямой шипообразный придаток, его длина примерно вдвое превышает длину туловища. 2-5 мм. В озерах, водохранилищах, крупных прудах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_polyphemus": {
+                        title: "Отряд Polyphemiformes, сем. Polyphemidae, Polyphemus pediculus",
+                        description: "Конец тела несет придаток, оканчивающийся двумя щетинками, по длине вдвое короче туловища. 0.7-1 мм. В прибрежных водах различных крупных водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_holopedium": {
+                        title: "Отряд Daphniiformes, сем. Holopedidae, Holopedium gibberum",
+                        description: "Тело обычно окружено прозрачной студенистой оболочкой. Антенна одноветвистая, двучлениковая, с тремя щетинками на конце. В озерах и водохранилищах, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_chydoridae_general": {
+                        title: "Отряд Daphniiformes, сем. Chydoridae",
+                        description: "Обе ветви антенн трехчлениковые. Раковинка округлая или овальная без иглы, рострум длинный, клювовидный, часто заостренный. Обычно на заиленном дне стоячих водоемов. Около 20 родов; определение сложно и здесь не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    }
+                }
+            },
+            
+            // Семейство Sididae
+            sididae: {
+                start: "sididae_start",
+                questions: {
+                    "sididae_start": {
+                        question: "Обе ветви антенны трехчлениковые. Голова треугольная с высокой макушкой, рострума нет?",
+                        yes: "r_limnosida",
+                        no: "sididae_2",
+                        table: "19"
+                    },
+                    "sididae_2": {
+                        question: "Первый членик двучлениковой ветви антенны имеет широкий длинный боковой отросток, покрытый щетинками. Края створок раковинки несут длинные оперенные щетинки?",
+                        yes: "r_latona",
+                        no: "sididae_3",
+                        table: "19"
+                    },
+                    "sididae_3": {
+                        question: "Голова широкая, полукруглая. Рострум имеется. Раковинка полупрозрачная, желтоватая?",
+                        yes: "r_sida",
+                        no: "sididae_4",
+                        table: "19"
+                    },
+                    "sididae_4": {
+                        question: "Задняя часть брюшного края створок раковинки несет зубчики, сильно различающиеся по форме и размеру: между крупными зубчиками сидят мелкие промежуточные?",
+                        yes: "r_diaphanosoma_brachyurum",
+                        no: "sididae_5",
+                        table: "19"
+                    },
+                    "sididae_5": {
+                        question: "Голова овальная с округлым верхом?",
+                        yes: "r_diaphanosoma_mongolianum",
+                        no: "r_diaphanosoma_orghidani",
+                        table: "19"
+                    }
+                },
+                results: {
+                    "r_limnosida": {
+                        title: "Семейство Sididae, Limnosida frontosa",
+                        description: "Обе ветви антенны трехчлениковые. Голова треугольная с высокой макушкой, рострума нет. В озерах и водохранилищах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_latona": {
+                        title: "Семейство Sididae, Latona setifera",
+                        description: "Первый членик двучлениковой ветви антенны имеет широкий длинный боковой отросток, покрытый щетинками. Края створок раковинки несут длинные оперенные щетинки. В придонном слое прибрежных вод озер, прудов и медленно текущих рек.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_sida": {
+                        title: "Семейство Sididae, Sida crystallina",
+                        description: "Голова широкая, полукруглая. Рострум имеется. Раковинка полупрозрачная, желтоватая. В прибрежных зарослях озер, прудов и водохранилищ.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_diaphanosoma_brachyurum": {
+                        title: "Семейство Sididae, Diaphanosoma brachyurum",
+                        description: "Задняя часть брюшного края створок раковинки несет зубчики, сильно различающиеся по форме и размеру: между крупными зубчиками сидят мелкие промежуточные. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_diaphanosoma_mongolianum": {
+                        title: "Семейство Sididae, Diaphanosoma mongolianum",
+                        description: "Голова овальная с округлым верхом. Задняя часть брюшного края створок раковинки несет зубчики, относительно однородные по размеру и форме. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_diaphanosoma_orghidani": {
+                        title: "Семейство Sididae, Diaphanosoma orghidani",
+                        description: "Голова прямоугольная с плоским верхом. Задняя часть брюшного края створок раковинки несет зубчики, относительно однородные по размеру и форме. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Bosminidae
+            bosminidae: {
+                start: "bosminidae_start",
+                questions: {
+                    "bosminidae_start": {
+                        question: "Обе ветви антенн трехчлениковые. Сросшиеся с рострумом антеннулы (хобот) несут на конце пучок длинных щетинок?",
+                        yes: "r_bosminopsis",
+                        no: "bosminidae_2",
+                        table: "19"
+                    },
+                    "bosminidae_2": {
+                        question: "Коготок постабдомена у основания с рядом длинных щетинок. Раковинка прозрачная, без четкой скульптуры, задний угол обычно оттянут в короткий шип?",
+                        yes: "r_bosmina_longirostris",
+                        no: "bosminidae_3",
+                        table: "19"
+                    },
+                    "bosminidae_3": {
+                        question: "Задний угол раковинки оттянут в длинный шип. Раковинка прозрачная с продольной исчерченностью?",
+                        yes: "r_bosmina_longispina",
+                        no: "bosminidae_4",
+                        table: "19"
+                    },
+                    "bosminidae_4": {
+                        question: "Хобот короткий, составляет около 1/3 длины тела. Раковинка желтоватая, мелкоячеистая?",
+                        yes: "r_bosmina_crassicornis",
+                        no: "r_bosmina_coregoni",
+                        table: "19"
+                    }
+                },
+                results: {
+                    "r_bosminopsis": {
+                        title: "Семейство Bosminidae, Bosminopsis deitersi",
+                        description: "Обе ветви антенн трехчлениковые. Сросшиеся с рострумом антеннулы (хобот) несут на конце пучок длинных щетинок. В реках.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_bosmina_longirostris": {
+                        title: "Семейство Bosminidae, Bosmina longirostris",
+                        description: "Коготок постабдомена у основания с рядом длинных щетинок. Раковинка прозрачная, без четкой скульптуры, задний угол обычно оттянут в короткий шип. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_bosmina_longispina": {
+                        title: "Семейство Bosminidae, Bosmina longispina",
+                        description: "Задний угол раковинка оттянут в длинный шип. Раковинка прозрачная с продольной исчерченностью. Коготок постабдомена у основания с рядом треугольных зубчиков. В озерах и водохранилищах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_bosmina_crassicornis": {
+                        title: "Семейство Bosminidae, Bosmina crassicornis",
+                        description: "Хобот короткий, составляет около 1/3 длины тела. Раковинка желтоватая, мелкоячеистая. Коготок постабдомена у основания с рядом треугольных зубчиков. Задний угол раковинки угловатый или округлый. В озерах, водохранилищах и реках с медленным течением.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_bosmina_coregoni": {
+                        title: "Семейство Bosminidae, Bosmina coregoni",
+                        description: "Хобот длинный, равен или превышает длину тела. Раковинка прозрачная, без четкой ячеистости. Коготок постабдомена у основания с рядом треугольных зубчиков. Задний угол раковинки угловатый или округлый. В озерах и водохранилищах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Moinidae
+            moinidae: {
+                start: "moinidae_start",
+                questions: {
+                    "moinidae_start": {
+                        question: "Голова равномерно закругленная?",
+                        yes: "r_moina_macrocopa",
+                        no: "moinidae_2",
+                        table: "18"
+                    },
+                    "moinidae_2": {
+                        question: "Коготок постабдомена у основания с рядом крупных длинных зубцов?",
+                        yes: "r_moina_brachiata",
+                        no: "r_moina_lipini",
+                        table: "18"
+                    }
+                },
+                results: {
+                    "r_moina_macrocopa": {
+                        title: "Семейство Moinidae, Moina macrocopa",
+                        description: "Голова равномерно закругленная. В прудах и лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_moina_brachiata": {
+                        title: "Семейство Moinidae, Moina brachiata",
+                        description: "Голова с выемкой над глазом. Коготок постабдомена у основания с рядом крупных длинных зубцов. В прудах и лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_moina_lipini": {
+                        title: "Семейство Moinidae, Moina lipini",
+                        description: "Голова с выемкой над глазом. Коготок постабдомена у основания с рядом коротких щетинок. В прудах и лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Ilyocryptidae
+            ilyocryptidae: {
+                start: "ilyocryptidae_start",
+                questions: {
+                    "ilyocryptidae_start": {
+                        question: "Раковинка по бокам с крупными выростами?",
+                        yes: "r_ilyocryptus_cornutus",
+                        no: "ilyocryptidae_2",
+                        table: "20"
+                    },
+                    "ilyocryptidae_2": {
+                        question: "Анальное отверстие (находящееся в конце обычно темной кишки) открывается на конце постабдомена, рядом с коготком. Раковинка прозрачная, буроватая?",
+                        yes: "r_ilyocryptus_acutifrons",
+                        no: "ilyocryptidae_3",
+                        table: "20"
+                    },
+                    "ilyocryptidae_3": {
+                        question: "Раковинка темная, красноватая, с концентрическими линиями?",
+                        yes: "ilyocryptidae_4",
+                        no: "r_ilyocryptus_agilis",
+                        table: "20"
+                    },
+                    "ilyocryptidae_4": {
+                        question: "Часть шипов спинного края постабдомена на концах раздвоенные?",
+                        yes: "r_ilyocryptus_cuneatus",
+                        no: "ilyocryptidae_5",
+                        table: "20"
+                    },
+                    "ilyocryptidae_5": {
+                        question: "Задняя часть спинного края постабдомена (до анального отверстия) несет 9-11 утолщенных шипов?",
+                        yes: "r_ilyocryptus_sordidus",
+                        no: "r_ilyocryptus_spinosus",
+                        table: "20"
+                    }
+                },
+                results: {
+                    "r_ilyocryptus_cornutus": {
+                        title: "Семейство Ilyocryptidae, Ilyocryptus cornutus",
+                        description: "Раковинка по бокам с крупными выростами. На илистом дне озер, водохранилищ.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ilyocryptus_acutifrons": {
+                        title: "Семейство Ilyocryptidae, Ilyocryptus acutifrons",
+                        description: "Анальное отверстие открывается на конце постабдомена, рядом с коготком. Раковинка прозрачная, буроватая. На илистом дне озер.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ilyocryptus_agilis": {
+                        title: "Семейство Ilyocryptidae, Ilyocryptus agilis",
+                        description: "Анальное отверстие открывается в средней части постабдомена. Раковинка прозрачная, желтоватая, без четких линий. На илистом дне различных водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ilyocryptus_cuneatus": {
+                        title: "Семейство Ilyocryptidae, Ilyocryptus cuneatus",
+                        description: "Раковинка темная, красноватая, с концентрическими линиями. Часть шипов спинного края постабдомена на концах раздвоенные. На илистом дне озер и водохранилищ.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ilyocryptus_sordidus": {
+                        title: "Семейство Ilyocryptidae, Ilyocryptus sordidus",
+                        description: "Раковинка темная, красноватая, с концентрическими линиями. Спинной край постабдомена несет только нераздвоенные шипы. Задняя часть спинного края постабдомена (до анального отверстия) несет 9-11 утолщенных шипов. На илистом дне озер, водохранилищ и речных стариц.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ilyocryptus_spinosus": {
+                        title: "Семейство Ilyocryptidae, Ilyocryptus spinosus",
+                        description: "Раковинка темная, красноватая, с концентрическими линиями. Спинной край постабдомена несет только нераздвоенные шипы. Задняя часть спинного края постабдомена (до анального отверстия) несет 17-19 тонких тесно расположенных шипов. На илистом дне озер, водохранилищ.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Macrothricidae
+            macrothricidae: {
+                start: "macrothricidae_start",
+                questions: {
+                    "macrothricidae_start": {
+                        question: "Постабдомен сильно сужается к концу. Кишка открывается в средней части постабдомена?",
+                        yes: "r_ophryoxus",
+                        no: "macrothricidae_2",
+                        table: "20"
+                    },
+                    "macrothricidae_2": {
+                        question: "Каждая ветвь антенны несет 5 длинных плавательных щетинок. Брюшной край створок с короткими, иногда ланцетовидными, щетинками?",
+                        yes: "r_lathonura",
+                        no: "macrothricidae_3",
+                        table: "20"
+                    },
+                    "macrothricidae_3": {
+                        question: "Четырехчлениковая ветвь антенны с 3 щетинками?",
+                        yes: "macrothricidae_4",
+                        no: "macrothricidae_6",
+                        table: null
+                    },
+                    "macrothricidae_4": {
+                        question: "Спинной край раковинки ровный, задне-брюшной край створок несет группу очень длинных щетинок?",
+                        yes: "r_acantholeberis",
+                        no: "macrothricidae_5",
+                        table: "20"
+                    },
+                    "macrothricidae_5": {
+                        question: "Спинной край раковинки с одним крупным зубцом?",
+                        yes: "r_drepanothrix",
+                        no: "r_bunops",
+                        table: "21"
+                    },
+                    "macrothricidae_6": {
+                        question: "Антеннула расширяется к концу; ее длина в 4-5 раз превышает ширину?",
+                        yes: "macrothricidae_7",
+                        no: "macrothricidae_8",
+                        table: null
+                    },
+                    "macrothricidae_7": {
+                        question: "Спинной край раковинки ясно пильчатый?",
+                        yes: "r_macrotrich_laticornis",
+                        no: "r_macrotrich_hirsuticornis",
+                        table: "21"
+                    },
+                    "macrothricidae_8": {
+                        question: "Передний край головы выпуклый, округлый. Антеннулы сильно изогнуты?",
+                        yes: "r_streblocerus",
+                        no: "r_echinisca",
+                        table: "21"
+                    }
+                },
+                results: {
+                    "r_ophryoxus": {
+                        title: "Семейство Macrothricidae, Ophryoxus gracilis",
+                        description: "Постабдомен сильно сужается к концу. Кишка открывается в средней части постабдомена. У берега озер, водохранилищ и тихих рек.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_lathonura": {
+                        title: "Семейство Macrothricidae, Lathonura rectirostris",
+                        description: "Каждая ветвь антенны несет 5 длинных плавательных щетинок. Брюшной край створок с короткими, иногда ланцетовидными, щетинками. В прибрежных водах озер, водохранилищ и тихих рек.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_acantholeberis": {
+                        title: "Семейство Macrothricidae, Acantholeberis curvirostris",
+                        description: "Спинной край раковинки ровный, задне-брюшной край створок несет группу очень длинных щетинок. На дне мелких болотистых водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_drepanothrix": {
+                        title: "Семейство Macrothricidae, Drepanothrix dentata",
+                        description: "Спинной край раковинки с одним крупным зубцом. У берега озер и водохранилищ.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_bunops": {
+                        title: "Семейство Macrothricidae, Bunops serricaudata",
+                        description: "Спинной край раковинки пильчатый. В торфяных болотах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_macrotrich_laticornis": {
+                        title: "Семейство Macrothricidae, Macrothrix laticornis",
+                        description: "Антеннула расширяется к концу; ее длина в 4-5 раз превышает ширину. Спинной край раковинки ясно пильчатый. На илистом дне озер, водохранилищ и речных стариц.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_macrotrich_hirsuticornis": {
+                        title: "Семейство Macrothricidae, Macrothrix hirsuticornis",
+                        description: "Антеннула расширяется к концу; ее длина в 4-5 раз превышает ширину. Спинной край раковинки гладкий. На илистом дне и в прибрежных зарослях макрофитов озер, водохранилищ и речных стариц.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_streblocerus": {
+                        title: "Семейство Macrothricidae, Streblocerus serricaudatus",
+                        description: "Антеннула почти равной ширины на всем протяжении; ее длина в 7-8 раз превышает ширину. Передний край головы выпуклый, округлый. Антеннулы сильно изогнуты. В торфяных болотах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_echinisca": {
+                        title: "Семейство Macrothricidae, Echinisca rosea",
+                        description: "Антеннула почти равной ширины на всем протяжении; ее длина в 7-8 раз превышает ширину. Передний край головы слегка вогнутый. Антеннулы прямые. В заболоченных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Daphniidae - определение родов
+            daphniidae: {
+                start: "daphniidae_start",
+                questions: {
+                    "daphniidae_start": {
+                        question: "Брюшной край створок раковины выпуклый, округлый?",
+                        yes: "daphniidae_2",
+                        no: "daphniidae_4",
+                        table: null
+                    },
+                    "daphniidae_2": {
+                        question: "На заднем крае раковинки есть хвостовая игла. Голова крупная, ее высота не более, чем в четыре раза меньше туловища?",
+                        yes: "daphnia_start",
+                        no: "daphniidae_3",
+                        table: "22"
+                    },
+                    "daphniidae_3": {
+                        question: "Высота глаза не меньше половины высоты головы. Передний край головы округлый, без рострума?",
+                        yes: "ceriodaphnia_start",
+                        no: "simocephalus_start",
+                        table: "24"
+                    },
+                    "daphniidae_4": {
+                        question: "Рострум длинный, заостренный, загнутый вниз. Раковинка светлая, задний угол брюшного края несет короткий угловатый выступ?",
+                        yes: "r_megafenestra",
+                        no: "scapholeberis_start",
+                        table: "24"
+                    }
+                },
+                results: {
+                    "r_megafenestra": {
+                        title: "Семейство Daphniidae, Megafenestra aurita",
+                        description: "Рострум длинный, заостренный, загнутый вниз. Раковинка светлая, задний угол брюшного края несет короткий угловатый выступ. В прибрежных зарослях макрофитов озер, водохранилищ и речных стариц.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Simocephalus
+            simocephalus: {
+                start: "simocephalus_start",
+                questions: {
+                    "simocephalus_start": {
+                        question: "Створки раковины с крупными выростами по бокам, задний край створок оттянут в угловатый выступ?",
+                        yes: "r_simocephalus_lusaticus",
+                        no: "simocephalus_2",
+                        table: "21"
+                    },
+                    "simocephalus_2": {
+                        question: "Передняя часть головы очень сильно выступает вперед, угловатая, иногда покрыта редкими зубчиками. Рострум тупой, почти прямоугольный, очень маленький?",
+                        yes: "r_simocephalus_serrulatus",
+                        no: "simocephalus_3",
+                        table: "21"
+                    },
+                    "simocephalus_3": {
+                        question: "Коготок постабдомена у основания несет ряд длинных зубцов?",
+                        yes: "simocephalus_4",
+                        no: "r_simocephalus_vetulus",
+                        table: "21"
+                    },
+                    "simocephalus_4": {
+                        question: "Коготок постабдомена у основания несет около 15 толстых зубцов?",
+                        yes: "r_simocephalus_exspinosus",
+                        no: "r_simocephalus_congener",
+                        table: "21"
+                    }
+                },
+                results: {
+                    "r_simocephalus_lusaticus": {
+                        title: "Род Simocephalus, Simocephalus lusaticus",
+                        description: "Створки раковины с крупными выростами по бокам, задний край створок оттянут в угловатый выступ. В придонных водах озер, водохранилищ и речных стариц.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_simocephalus_serrulatus": {
+                        title: "Род Simocephalus, Simocephalus serrulatus",
+                        description: "Передняя часть головы очень сильно выступает вперед, угловатая, иногда покрыта редкими зубчиками. Рострум тупой, почти прямоугольный, очень маленький. В зарослях стоячих водоемов, редок.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_simocephalus_vetulus": {
+                        title: "Род Simocephalus, Simocephalus vetulus",
+                        description: "Передняя часть головы слегка выдается вперед, округлая, гладкая. Рострум заостренный, выдающийся вперед. Коготок постабдомена несет только мелкие щетинки. В различных стоячих водоемах у берега.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_simocephalus_exspinosus": {
+                        title: "Род Simocephalus, Simocephalus exspinosus",
+                        description: "Передняя часть головы слегка выдается вперед, округлая, гладкая. Рострум заостренный, выдающийся вперед. Коготок постабдомена у основания несет около 15 толстых зубцов. В зарослях мелких стоячих водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_simocephalus_congener": {
+                        title: "Род Simocephalus, Simocephalus congener",
+                        description: "Передняя часть головы слегка выдается вперед, округлая, гладкая. Рострум заостренный, выдающийся вперед. Коготок постабдомена у основания несет около 30 тонких зубцов. У берега озер и водохранилищ.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Daphnia (упрощенная версия из-за сложности)
+            daphnia: {
+                start: "daphnia_start",
+                questions: {
+                    "daphnia_start": {
+                        question: "Коготок постабдомена несет у основания длинные зубцы?",
+                        yes: "daphnia_2",
+                        no: "daphnia_7",
+                        table: "22"
+                    },
+                    "daphnia_2": {
+                        question: "Спинной край постабдомена с глубокой выемкой?",
+                        yes: "r_daphnia_magna",
+                        no: "daphnia_3",
+                        table: "22"
+                    },
+                    "daphnia_3": {
+                        question: "Хвостовая игла раковинки очень короткая?",
+                        yes: "r_daphnia_obtusa",
+                        no: "daphnia_4",
+                        table: "22"
+                    },
+                    "daphnia_4": {
+                        question: "Передний край головы прямой или выпуклый, рострум направлен вниз?",
+                        yes: "daphnia_5",
+                        no: "daphnia_6",
+                        table: "22"
+                    },
+                    "daphnia_5": {
+                        question: "Створки раковинки с длинной боковой складкой, край которой покрыт мелкими шипиками?",
+                        yes: "r_daphnia_atkinsoni",
+                        no: "r_daphnia_pulicaria",
+                        table: "22"
+                    },
+                    "daphnia_6": {
+                        question: "Брюшной край створки раковинки зубчатый только в задней половине?",
+                        yes: "r_daphnia_pulex",
+                        no: "r_daphnia_middendorffiana",
+                        table: "22"
+                    },
+                    "daphnia_7": {
+                        question: "Плавательная щетинка первого членика трехчлениковой ветви антенны длиннее двух последних члеников этой ветви?",
+                        yes: "daphnia_9",
+                        no: "daphnia_8",
+                        table: "22"
+                    },
+                    "daphnia_8": {
+                        question: "Первый членик трехчлениковой ветви антенны без плавательной щетинки?",
+                        yes: "r_daphnia_cristata",
+                        no: "r_daphnia_longiremis",
+                        table: "23"
+                    },
+                    "daphnia_9": {
+                        question: "Глазок отсутствует?",
+                        yes: "r_daphnia_cucullata",
+                        no: "daphnia_10",
+                        table: "23"
+                    },
+                    "daphnia_10": {
+                        question: "Верхний край глаза достигает вершины головы, шлем не развит?",
+                        yes: "r_daphnia_longispina",
+                        no: "daphnia_11",
+                        table: "23"
+                    },
+                    "daphnia_11": {
+                        question: "Передний край головы вогнутый; если передний край головы прямой, то развит заостренный или округлый шлем, его высота не менее двух диаметров глаза?",
+                        yes: "r_daphnia_galeata",
+                        no: "r_daphnia_hyalina",
+                        table: "23"
+                    }
+                },
+                results: {
+                    "r_daphnia_magna": {
+                        title: "Род Daphnia, Daphnia magna",
+                        description: "Коготок постабдомена несет у основания длинные зубцы. Спинной край постабдомена с глубокой выемкой. В прудах и временных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_obtusa": {
+                        title: "Род Daphnia, Daphnia obtusa",
+                        description: "Коготок постабдомена несет у основания длинные зубцы. Спинной край постабдомена прямой. Хвостовая игла раковинки очень короткая. В мелких водоемах и болотах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_atkinsoni": {
+                        title: "Род Daphnia, Daphnia atkinsoni",
+                        description: "Коготок постабдомена несет у основания длинные зубцы. Спинной край постабдомена прямой. Хвостовая игла раковинки длинная. Передний край головы прямой или выпуклый, рострум направлен вниз. Створки раковинки с длинной боковой складкой, край которой покрыт мелкими шипиками. В лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_pulicaria": {
+                        title: "Род Daphnia, Daphnia pulicaria",
+                        description: "Коготок постабдомена несет у основания длинные зубцы. Спинной край постабдомена прямой. Хвостовая игла раковинки длинная. Передний край головы прямой или выпуклый, рострум направлен вниз. Створки раковинки без боковой складки. В озерах и водохранилищах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_pulex": {
+                        title: "Род Daphnia, Daphnia pulex",
+                        description: "Коготок постабдомена несет у основания длинные зубцы. Спинной край постабдомена прямой. Хвостовая игла раковинки длинная. Передний край головы вогнутый. Брюшной край створки раковинки зубчатый только в задней половине. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_middendorffiana": {
+                        title: "Род Daphnia, Daphnia middendorffiana",
+                        description: "Коготок постабдомена несет у основания длинные зубцы. Спинной край постабдомена прямой. Хвостовая игла раковинки длинная. Передний край головы вогнутый. Зубчатость брюшного края створки раковинки заходит и на переднюю половину. Во временных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_cristata": {
+                        title: "Род Daphnia, Daphnia cristata",
+                        description: "Коготок постабдомена несет только мелкие щетинки. Плавательная щетинка первого членика трехчлениковой ветви антенны короче двух последних члеников этой ветви или отсутствует. Первый членик трехчлениковой ветви антенны без плавательной щетинки. Форма головы варьирует: зимой округлая, летом развит вытянутый заостренный шлем, часто изогнутый назад. В озерах и водохранилищах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_longiremis": {
+                        title: "Род Daphnia, Daphnia longiremis",
+                        description: "Коготок постабдомена несет только мелкие щетинки. Плавательная щетинка первого членика трехчлениковой ветви антенны короче двух последних члеников этой ветви или отсутствует. Первый членик трехчлениковой ветви антенны с плавательной щетинкой. Голова округлая. В озерах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_cucullata": {
+                        title: "Род Daphnia, Daphnia cucullata",
+                        description: "Коготок постабдомена несет только мелкие щетинки. Плавательная щетинка первого членика трехчлениковой ветви антенны длиннее двух последних члеников этой ветви. Глазок отсутствует. Антеннулы сильно выступают из-под короткого округлого рострума. Форма головы варьирует: зимой округлая, летом – заостренная, сильно вытянутая. В крупных стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_longispina": {
+                        title: "Род Daphnia, Daphnia longispina",
+                        description: "Коготок постабдомена несет только мелкие щетинки. Плавательная щетинка первого членика трехчлениковой ветви антенны длиннее двух последних члеников этой ветви. Ниже глаза имеется темное пигментное пятно – глазок. Верхний край глаза достигает вершины головы, шлем не развит. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_galeata": {
+                        title: "Род Daphnia, Daphnia galeata",
+                        description: "Коготок постабдомена несет только мелкие щетинки. Плавательная щетинка первого членика трехчлениковой ветви антенны длиннее двух последних члеников этой ветви. Ниже глаза имеется темное пигментное пятно – глазок. Верхний край глаза не достигает вершины головы, бывает развит заостренный или округлый шлем. Передний край головы вогнутый; если передний край головы прямой, то развит заостренный или округлый шлем, его высота не менее двух диаметров глаза. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_daphnia_hyalina": {
+                        title: "Род Daphnia, Daphnia hyalina",
+                        description: "Коготок постабдомена несет только мелкие щетинки. Плавательная щетинка первого членика трехчлениковой ветви антенны длиннее двух последних члеников этой ветви. Ниже глаза имеется темное пигментное пятно – глазок. Верхний край глаза не достигает вершины головы, бывает развит шлем округлой формы, его высота не более одного диаметра глаза. Передний край головы прямой или выпуклый. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Scapholeberis
+            scapholeberis: {
+                start: "scapholeberis_start",
+                questions: {
+                    "scapholeberis_start": {
+                        question: "Задний угол раковинки несет короткий, тупой или заостренный, выступ. Передняя часть головы округлая. Основание антеннул выступает за край рострума. Раковинка коричневая или красноватая?",
+                        yes: "r_scapholeberis_microcephala",
+                        no: "scapholeberis_2",
+                        table: "24"
+                    },
+                    "scapholeberis_2": {
+                        question: "Голова высокая треугольная, верх головы сужен, иногда несет шип?",
+                        yes: "r_scapholeberis_mucronata",
+                        no: "r_scapholeberis_rammneri",
+                        table: "24"
+                    }
+                },
+                results: {
+                    "r_scapholeberis_microcephala": {
+                        title: "Род Scapholeberis, Scapholeberis microcephala",
+                        description: "Задний угол раковинки несет короткий, тупой или заостренный, выступ. Передняя часть головы округлая. Основание антеннул выступает за край рострума. Раковинка коричневая или красноватая. В мелких стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_scapholeberis_mucronata": {
+                        title: "Род Scapholeberis, Scapholeberis mucronata",
+                        description: "Задний угол раковинки несет длинный заостренный шип. Основание антеннул полностью прикрыто рострумом. Голова высокая треугольная, верх головы сужен, иногда несет шип. В прибрежных водах озер, водохранилищ, прудов и луж.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_scapholeberis_rammneri": {
+                        title: "Род Scapholeberis, Scapholeberis rammneri",
+                        description: "Задний угол раковинки несет длинный заостренный шип. Основание антеннул полностью прикрыто рострумом. Голова низкая, округлая, без шипа. В мелких водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Ceriodaphnia
+            ceriodaphnia: {
+                start: "ceriodaphnia_start",
+                questions: {
+                    "ceriodaphnia_start": {
+                        question: "Поверхность раковинки покрыта крупными шипиками?",
+                        yes: "r_ceriodaphnia_setosa",
+                        no: "ceriodaphnia_2",
+                        table: "24"
+                    },
+                    "ceriodaphnia_2": {
+                        question: "Коготок постабдомена несет у основания короткие щетинки, а ближе к середине длинные зубчики?",
+                        yes: "ceriodaphnia_3",
+                        no: "ceriodaphnia_4",
+                        table: "24"
+                    },
+                    "ceriodaphnia_3": {
+                        question: "Зубчики на коготке постабдомена малочисленные (2-7), крупные, треугольные?",
+                        yes: "r_ceriodaphnia_reticulata",
+                        no: "r_ceriodaphnia_dubia",
+                        table: "24"
+                    },
+                    "ceriodaphnia_4": {
+                        question: "Спинной край постабдомена близ вершины имеет небольшой угловатый выступ с мелкими зубчиками?",
+                        yes: "r_ceriodaphnia_megops",
+                        no: "ceriodaphnia_5",
+                        table: "24"
+                    },
+                    "ceriodaphnia_5": {
+                        question: "Постабдомен имеет наибольшую ширину в середине?",
+                        yes: "ceriodaphnia_6",
+                        no: "ceriodaphnia_7",
+                        table: "24"
+                    },
+                    "ceriodaphnia_6": {
+                        question: "Передний и нижний края головы с мелкими шипиками?",
+                        yes: "r_ceriodaphnia_rotunda",
+                        no: "r_ceriodaphnia_laticaudata",
+                        table: "24"
+                    },
+                    "ceriodaphnia_7": {
+                        question: "Спинной край постабдомена, кроме зубцов, несет ближе к середине пучок толстых, тесно расположенных щетинок?",
+                        yes: "r_ceriodaphnia_pulchella",
+                        no: "r_ceriodaphnia_quadrangula",
+                        table: "24"
+                    }
+                },
+                results: {
+                    "r_ceriodaphnia_setosa": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia setosa",
+                        description: "Поверхность раковинки покрыта крупными шипиками. В мелких стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ceriodaphnia_reticulata": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia reticulata",
+                        description: "Поверхность раковинки без шипиков. Коготок постабдомена несет у основания короткие щетинки, а ближе к середине длинные зубчики. Зубчики на коготке постабдомена малочисленные (2-7), крупные, треугольные. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ceriodaphnia_dubia": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia dubia",
+                        description: "Поверхность раковинки без шипиков. Коготок постабдомена несет у основания короткие щетинки, а ближе к середине длинные зубчики. Зубчики многочисленные (около 20), мелкие, тонкие. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ceriodaphnia_megops": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia megops",
+                        description: "Поверхность раковинки без шипиков. Коготок постабдомена несет только короткие щетинки. Спинной край постабдомена близ вершины имеет небольшой угловатый выступ с мелкими зубчиками. В прибрежных зарослях озер и прудов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ceriodaphnia_rotunda": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia rotunda",
+                        description: "Поверхность раковинки без шипиков. Коготок постабдомена несет только короткие щетинки. Спинной край постабдомена без угловатого выступа. Постабдомен имеет наибольшую ширину в середине. Передний и нижний края головы с мелкими шипиками. В зарослях стоячих водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ceriodaphnia_laticaudata": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia laticaudata",
+                        description: "Поверхность раковинки без шипиков. Коготок постабдомена несет только короткие щетинки. Спинной край постабдомена без угловатого выступа. Постабдомен имеет наибольшую ширину в середине. Голова гладкая, без шипиков. В придонных водах прудов и медленно текущих рек.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ceriodaphnia_pulchella": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia pulchella",
+                        description: "Поверхность раковинки без шипиков. Коготок постабдомена несет только короткие щетинки. Спинной край постабдомена без угловатого выступа. Постабдомен имеет наибольшую ширину у основания, к концу постепенно сужается. Спинной край постабдомена, кроме зубцов, несет ближе к середине пучок толстых, тесно расположенных щетинок. В озерах, водохранилищах и медленно текущих реках.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ceriodaphnia_quadrangula": {
+                        title: "Род Ceriodaphnia, Ceriodaphnia quadrangula",
+                        description: "Поверхность раковинки без шипиков. Коготок постабдомена несет только короткие щетинки. Спинной край постабдомена без угловатого выступа. Постабдомен имеет наибольшую ширину у основания, к концу постепенно сужается. Спинной край постабдомена несет только зубцы. В прибрежных водах и открытой части озер, водохранилищ, прудов и медленно текущих рек.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            }
+        };
+
+        // Переменные состояния
+        let currentQuestionId = null;
+        let currentSection = "orders"; // Текущий раздел
+        let history = [];
+        let answerHistory = [];
+        let stepCounter = 1;
+
+        // Элементы DOM
+        const startContainer = document.getElementById('startContainer');
+        const mainContent = document.getElementById('mainContent');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const questionText = document.getElementById('questionText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        const tableContainer = document.getElementById('tableContainer');
+        const animalContainer = document.getElementById('animalContainer');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const toHubBtn = document.getElementById('toHubBtn');
+        const hubBtn = document.getElementById('hubBtn');
+        const answerButtons = document.getElementById('answerButtons');
+        const continueButtons = document.getElementById('continueButtons');
+        const stepCountElement = document.getElementById('stepCount');
+        const historyList = document.getElementById('historyList');
+        const authorPhoto = document.getElementById('authorPhoto');
+        const genieQuestionImage = document.getElementById('genieQuestionImage');
+        const genieResultImage = document.getElementById('genieResultImage');
+        const startBtn = document.getElementById('startBtn');
+        const currentSectionElement = document.getElementById('currentSection');
+        const specializedNote = document.getElementById('specializedNote');
+
+        // Функция для открытия полноэкранного режима изображения
+        function openFullscreenImage(src, alt) {
+            const overlay = document.createElement('div');
+            overlay.className = 'fullscreen-overlay';
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.style.maxWidth = '95%';
+            imgContainer.style.maxHeight = '95%';
+            imgContainer.style.display = 'flex';
+            imgContainer.style.flexDirection = 'column';
+            imgContainer.style.alignItems = 'center';
+            
+            const fullImg = document.createElement('img');
+            fullImg.src = src;
+            fullImg.alt = alt;
+            fullImg.className = 'fullscreen-image';
+            
+            const caption = document.createElement('div');
+            caption.className = 'fullscreen-caption';
+            caption.textContent = alt;
+            
+            const hint = document.createElement('div');
+            hint.className = 'fullscreen-hint';
+            hint.textContent = '(кликните в любом месте для закрытия)';
+            
+            imgContainer.appendChild(fullImg);
+            imgContainer.appendChild(caption);
+            imgContainer.appendChild(hint);
+            overlay.appendChild(imgContainer);
+            document.body.appendChild(overlay);
+            
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+            };
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function closeOnEscape(event) {
+                if (event.key === 'Escape') {
+                    if (document.querySelector('.fullscreen-overlay')) {
+                        document.body.removeChild(overlay);
+                        document.removeEventListener('keydown', closeOnEscape);
+                    }
+                }
+            });
+        }
+
+        // Функция проверки существования файла
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Функция создания изображения таблицы
+        function createTableImage(tableNumber) {
+            const imgPath = `images/table${tableNumber}.png`;
+            
+            checkImageExists(imgPath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imgPath;
+                    img.alt = `Таблица ${tableNumber}`;
+                    img.className = 'table-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imgPath, `Таблица ${tableNumber}`);
+                    };
+                    
+                    tableContainer.innerHTML = '';
+                    tableContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `Таблица ${tableNumber} • Кликните для увеличения`;
+                    tableContainer.appendChild(caption);
+                } else {
+                    tableContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Таблица ${tableNumber} временно недоступна</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция создания изображения животного
+        function createAnimalImage(imagePath, altText) {
+            if (!imagePath) {
+                animalContainer.innerHTML = '';
+                return;
+            }
+            
+            checkImageExists(imagePath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imagePath;
+                    img.alt = altText;
+                    img.className = 'animal-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imagePath, altText);
+                    };
+                    
+                    animalContainer.innerHTML = '';
+                    animalContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `${altText} • Кликните для увеличения`;
+                    animalContainer.appendChild(caption);
+                } else {
+                    animalContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Изображение ${altText} не найдено</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция обновления истории
+        function updateHistoryDisplay() {
+            if (answerHistory.length === 0) {
+                historyList.innerHTML = "Пока здесь пусто... Начните отвечать на вопросы!";
+                return;
+            }
+            
+            let historyHtml = '';
+            answerHistory.forEach((item, index) => {
+                const questionText = item.question.length > 60 ? 
+                    item.question.substring(0, 60) + '...' : item.question;
+                
+                const answerClass = item.answer === 'ДА' ? 'history-answer' : 'history-answer no';
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div class="history-question">
+                            <strong>${index + 1}.</strong> ${questionText}
+                        </div>
+                        <div class="${answerClass}">${item.answer}</div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = historyHtml;
+        }
+
+        // Функция обновления отображения
+        function updateDisplay() {
+            stepCountElement.textContent = stepCounter;
+            
+            // Определяем название текущего раздела для отображения
+            let sectionName = "Определение отрядов и семейств";
+            if (currentSection === "sididae") sectionName = "Семейство Sididae";
+            else if (currentSection === "bosminidae") sectionName = "Семейство Bosminidae";
+            else if (currentSection === "moinidae") sectionName = "Семейство Moinidae";
+            else if (currentSection === "ilyocryptidae") sectionName = "Семейство Ilyocryptidae";
+            else if (currentSection === "macrothricidae") sectionName = "Семейство Macrothricidae";
+            else if (currentSection === "daphniidae") sectionName = "Семейство Daphniidae";
+            else if (currentSection === "simocephalus") sectionName = "Род Simocephalus";
+            else if (currentSection === "daphnia") sectionName = "Род Daphnia";
+            else if (currentSection === "scapholeberis") sectionName = "Род Scapholeberis";
+            else if (currentSection === "ceriodaphnia") sectionName = "Род Ceriodaphnia";
+            
+            currentSectionElement.textContent = sectionName;
+            
+            // Очищаем контейнеры
+            tableContainer.innerHTML = '';
+            animalContainer.innerHTML = '';
+            
+            // Скрываем специализированные заметки по умолчанию
+            specializedNote.classList.add('hidden');
+            continueButtons.classList.add('hidden');
+            
+            // Определяем текущий раздел данных
+            let currentData = determinatorData[currentSection];
+            
+            // Проверяем, находимся ли мы на результате
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                
+                // Показываем результат
+                questionContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                
+                // Показываем изображение животного (если есть)
+                createAnimalImage(result.animalImage, result.title);
+                
+                // Проверяем, нужна ли специальная заметка
+                if (result.needsNote) {
+                    specializedNote.classList.remove('hidden');
+                }
+                
+                // Если результат промежуточный, показываем кнопку продолжения
+                if (result.isIntermediate && result.next) {
+                    continueButtons.classList.remove('hidden');
+                }
+                
+                // Скрываем кнопки ответов
+                answerButtons.classList.add('hidden');
+            } 
+            else if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Показываем вопрос
+                questionContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                questionText.textContent = question.question;
+                
+                // Показываем таблицу (если есть)
+                if (question.table) {
+                    createTableImage(question.table);
+                } else {
+                    // Если таблицы нет, показываем изображение джинна
+                    const genieImg = document.querySelector('#genieQuestionImage');
+                    if (genieImg) genieImg.style.display = 'block';
+                }
+                
+                answerButtons.classList.remove('hidden');
+                continueButtons.classList.add('hidden');
+            }
+            
+            // Обновляем историю
+            updateHistoryDisplay();
+        }
+
+        // Функция начала определения
+        function startDetermination() {
+            currentSection = "orders";
+            currentQuestionId = determinatorData.orders.start;
+            history = [];
+            answerHistory = [];
+            stepCounter = 1;
+            
+            startContainer.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            updateDisplay();
+        }
+
+        // Обработчики событий
+        startBtn.addEventListener('click', startDetermination);
+
+        hubBtn.addEventListener('click', function() {
+            window.location.href = 'crustacea.html';
+        });
+
+        toHubBtn.addEventListener('click', function() {
+            window.location.href = 'hubworld.html';
+        });
+
+        yesBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'ДА'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.yes;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел
+                if (currentQuestionId === "sididae_start") {
+                    currentSection = "sididae";
+                    currentQuestionId = determinatorData.sididae.start;
+                } else if (currentQuestionId === "bosminidae_start") {
+                    currentSection = "bosminidae";
+                    currentQuestionId = determinatorData.bosminidae.start;
+                } else if (currentQuestionId === "moinidae_start") {
+                    currentSection = "moinidae";
+                    currentQuestionId = determinatorData.moinidae.start;
+                } else if (currentQuestionId === "ilyocryptidae_start") {
+                    currentSection = "ilyocryptidae";
+                    currentQuestionId = determinatorData.ilyocryptidae.start;
+                } else if (currentQuestionId === "macrothricidae_start") {
+                    currentSection = "macrothricidae";
+                    currentQuestionId = determinatorData.macrothricidae.start;
+                } else if (currentQuestionId === "daphniidae_start") {
+                    currentSection = "daphniidae";
+                    currentQuestionId = determinatorData.daphniidae.start;
+                } else if (currentQuestionId === "simocephalus_start") {
+                    currentSection = "simocephalus";
+                    currentQuestionId = determinatorData.simocephalus.start;
+                } else if (currentQuestionId === "daphnia_start") {
+                    currentSection = "daphnia";
+                    currentQuestionId = determinatorData.daphnia.start;
+                } else if (currentQuestionId === "scapholeberis_start") {
+                    currentSection = "scapholeberis";
+                    currentQuestionId = determinatorData.scapholeberis.start;
+                } else if (currentQuestionId === "ceriodaphnia_start") {
+                    currentSection = "ceriodaphnia";
+                    currentQuestionId = determinatorData.ceriodaphnia.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        noBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'НЕТ'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.no;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел
+                if (currentQuestionId === "sididae_start") {
+                    currentSection = "sididae";
+                    currentQuestionId = determinatorData.sididae.start;
+                } else if (currentQuestionId === "bosminidae_start") {
+                    currentSection = "bosminidae";
+                    currentQuestionId = determinatorData.bosminidae.start;
+                } else if (currentQuestionId === "moinidae_start") {
+                    currentSection = "moinidae";
+                    currentQuestionId = determinatorData.moinidae.start;
+                } else if (currentQuestionId === "ilyocryptidae_start") {
+                    currentSection = "ilyocryptidae";
+                    currentQuestionId = determinatorData.ilyocryptidae.start;
+                } else if (currentQuestionId === "macrothricidae_start") {
+                    currentSection = "macrothricidae";
+                    currentQuestionId = determinatorData.macrothricidae.start;
+                } else if (currentQuestionId === "daphniidae_start") {
+                    currentSection = "daphniidae";
+                    currentQuestionId = determinatorData.daphniidae.start;
+                } else if (currentQuestionId === "simocephalus_start") {
+                    currentSection = "simocephalus";
+                    currentQuestionId = determinatorData.simocephalus.start;
+                } else if (currentQuestionId === "daphnia_start") {
+                    currentSection = "daphnia";
+                    currentQuestionId = determinatorData.daphnia.start;
+                } else if (currentQuestionId === "scapholeberis_start") {
+                    currentSection = "scapholeberis";
+                    currentQuestionId = determinatorData.scapholeberis.start;
+                } else if (currentQuestionId === "ceriodaphnia_start") {
+                    currentSection = "ceriodaphnia";
+                    currentQuestionId = determinatorData.ceriodaphnia.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        continueBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                if (result && result.next) {
+                    history.push({questionId: currentQuestionId, section: currentSection});
+                    currentQuestionId = result.next;
+                    stepCounter++;
+                    updateDisplay();
+                }
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            if (history.length > 0 && answerHistory.length > 0) {
+                // Удаляем последний ответ из истории
+                answerHistory.pop();
+                
+                const previous = history.pop();
+                currentQuestionId = previous.questionId;
+                currentSection = previous.section;
+                stepCounter--;
+                updateDisplay();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите начать заново? Вся история ответов будет очищена.')) {
+                startDetermination();
+            }
+        });
+
+        // Добавляем возможность увеличения изображений по клику
+        authorPhoto.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн определителя ветвистоусых');
+        };
+        
+        genieQuestionImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн задаёт вопрос');
+        };
+        
+        genieResultImage.onclick = function() {
+            openFullscreenImage('images/genie2.png', 'Джинн радуется результату');
+        };
+
+        // Управление с клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (startContainer.classList.contains('hidden')) {
+                switch(event.key) {
+                    case 'y':
+                    case 'Y':
+                    case 'д':
+                    case 'Д':
+                    case ' ':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            yesBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'n':
+                    case 'N':
+                    case 'н':
+                    case 'Н':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            noBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'c':
+                    case 'C':
+                    case 'ц':
+                    case 'Ц':
+                    case 'Enter':
+                        if (!continueButtons.classList.contains('hidden')) {
+                            continueBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                    case 'Backspace':
+                        backBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'Escape':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'r':
+                    case 'R':
+                    case 'к':
+                    case 'К':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'f':
+                    case 'F':
+                    case 'а':
+                    case 'А':
+                        // Быстрое открытие полноэкранного режима для текущего изображения
+                        const currentTableImg = document.querySelector('.table-image');
+                        const currentAnimalImg = document.querySelector('.animal-image');
+                        const currentGenieImg = document.querySelector('.genie-image');
+                        
+                        if (currentTableImg && currentTableImg.style.display !== 'none') {
+                            openFullscreenImage(currentTableImg.src, currentTableImg.alt);
+                            event.preventDefault();
+                        } else if (currentAnimalImg && currentAnimalImg.style.display !== 'none') {
+                            openFullscreenImage(currentAnimalImg.src, currentAnimalImg.alt);
+                            event.preventDefault();
+                        } else if (currentGenieImg && currentGenieImg.style.display !== 'none') {
+                            openFullscreenImage(currentGenieImg.src, currentGenieImg.alt);
+                            event.preventDefault();
+                        }
+                        break;
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                startBtn.click();
+                event.preventDefault();
+            }
+        });
+
+        // Предзагрузка основных изображений
+        const preloadImages = [
+            'images/genie1.png',
+            'images/genie2.png',
+            'images/table18.png',
+            'images/table19.png',
+            'images/table20.png',
+            'images/table21.png',
+            'images/table22.png',
+            'images/table23.png',
+            'images/table24.png'
+        ];
+
+        preloadImages.forEach(function(src) {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Инициализация
+        console.log("Определитель ветвистоусых ракообразных загружен. Нажмите 'Начать определение!'");
+    </script>
+</body>
+</html>

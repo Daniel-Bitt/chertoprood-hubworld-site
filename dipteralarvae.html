@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определитель личинок двукрылых (Diptera)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #5d4037, #8d6e63);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .author-photo {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .author-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .memorial-text {
+            font-size: 24px;
+            color: #2c3e50;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #8d6e63;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #8d6e63, #5d4037);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(141, 110, 99, 0.4);
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(141, 110, 99, 0.6);
+        }
+        
+        .question-box, .result-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            position: relative;
+            border-left: 6px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-box {
+            border-left-color: #27ae60;
+            background: linear-gradient(to right, #e8f5e9, #d4edda);
+        }
+        
+        .genie-image {
+            width: 300px;
+            height: 225px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .genie-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .table-image {
+            max-width: 95%;
+            max-height: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .table-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .animal-image {
+            max-width: 95%;
+            max-height: 350px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animal-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+        }
+        
+        .no-btn { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b); 
+            color: white; 
+        }
+        
+        .continue-btn { 
+            background: linear-gradient(135deg, #3498db, #2980b9); 
+            color: white; 
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #f39c12, #e67e22); 
+            color: white; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+            color: white; 
+        }
+        
+        .hub-btn {
+            background: linear-gradient(135deg, #5d4037, #8d6e63);
+            color: white;
+        }
+        
+        .specialized-btn {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .result-title {
+            color: #27ae60;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #34495e;
+        }
+        
+        .step-counter {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .genie-speech {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #f1c40f;
+        }
+        
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 15px 15px 0;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .genie-speech:before {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 16px 16px 0;
+            border-color: #f1c40f transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .history-panel {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-question {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .history-answer {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .history-answer.no {
+            color: #e74c3c;
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .diptera-intro {
+            background: #efebe9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #8d6e63;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .diptera-intro h3 {
+            margin-top: 0;
+            color: #5d4037;
+        }
+        
+        .specialized-note {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #9b59b6;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .specialized-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .info-note {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .author-photo {
+                max-width: 90%;
+                max-height: 400px;
+            }
+            
+            .genie-image {
+                width: 250px;
+                height: 188px;
+            }
+            
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            .history-item {
+                flex-direction: column;
+            }
+            
+            .history-question {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .genie-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .author-photo {
+                max-width: 95%;
+                max-height: 350px;
+            }
+        }
+        
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .fullscreen-image {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid white;
+        }
+        
+        .fullscreen-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .fullscreen-hint {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="startContainer" class="start-screen">
+            <img src="images/genie1.png" alt="Джинн определителя личинок двукрылых" class="author-photo" id="authorPhoto">
+            <div class="memorial-text">
+                Специализированный определитель<br>
+                Личинок двукрылых (Diptera)
+            </div>
+            
+            <div class="diptera-intro">
+                <h3>🦟 Личинки двукрылых (Diptera)</h3>
+                <p><strong>Отряд Двукрылые (Diptera)</strong> включает комаров и мух. Все имаго – наземные, но многие имеют водных личинок. Личинки двукрылых отличаются от других насекомых отсутствием всех шести грудных ног, что придает им большое внешнее сходство с кольчатыми червями.</p>
+                <p>Личинки двукрылых населяют практически все типы водоемов и субстратов в них – от камней в быстрых горных ручьях до толщи воды больших озер. В донных сообществах, особенно на илах, личинки двукрылых (главным образом семейства Chironomidae) часто доминируют по обилию и разнообразию наряду с олигохетами.</p>
+                <p>Сочетание большого числа родов и видов с бедностью внешней морфологии личинок создает большие трудности при их определении. Во многих крупных семействах определение до рода требует детальной препаровки и изучения под микроскопом.</p>
+                <div class="info-note">
+                    <strong>Примечание:</strong> В настоящем определителе двукрылые определяются в основном до семейств, и только для более простых семейств приведены ключи для определения родов.
+                </div>
+            </div>
+            
+            <button class="start-button" id="startBtn">НАЧАТЬ ОПРЕДЕЛЕНИЕ!</button>
+            <button class="hub-btn" id="hubBtn" style="margin-top: 20px;">← ВЕРНУТЬСЯ К ОПРЕДЕЛИТЕЛЮ НАСЕКОМЫХ</button>
+        </div>
+        
+        <!-- Основной интерфейс определителя (скрыт до старта) -->
+        <div id="mainContent" class="hidden">
+            <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 32px;">
+                🦟 Определитель личинок двукрылых (Diptera)
+            </h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-style: italic; font-size: 18px;">
+                По методике М.В. Чертопруда и Е.С. Чертопруд • Версия 1.0
+            </p>
+            
+            <div class="step-counter">
+                Шаг: <span id="stepCount">1</span> • <span id="currentSection">Определение подотрядов и семейств</span>
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel">
+                <div class="history-title" id="historyTitle">История определения:</div>
+                <div id="historyList">Пока здесь пусто...</div>
+            </div>
+            
+            <!-- Контейнер вопроса -->
+            <div id="questionContainer" class="question-box hidden">
+                <div class="question-content">
+                    <img src="images/genie1.png" alt="Джинн задаёт вопрос" class="genie-image" id="genieQuestionImage">
+                    <div class="genie-speech">
+                        <div class="question-text" id="questionText">Загрузка вопроса...</div>
+                    </div>
+                </div>
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Контейнер результата -->
+            <div id="resultContainer" class="result-box hidden">
+                <div class="content-grid">
+                    <div>
+                        <img src="images/genie2.png" alt="Джинн радуется" class="genie-image" id="genieResultImage">
+                    </div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle">Результат определения</h2>
+                        <div class="result-description" id="resultDescription"></div>
+                    </div>
+                </div>
+                <div id="animalContainer"></div>
+                
+                <!-- Примечание о сложном определении -->
+                <div id="specializedNote" class="specialized-note hidden">
+                    Для этой группы определение сложно и здесь не приводится.
+                </div>
+                
+                <!-- Кнопка продолжения для определения родов -->
+                <div class="buttons hidden" id="continueButtons">
+                    <button class="continue-btn" id="continueBtn">ПРОДОЛЖИТЬ ОПРЕДЕЛЕНИЕ РОДОВ →</button>
+                </div>
+            </div>
+            
+            <!-- Кнопки ответов -->
+            <div class="buttons" id="answerButtons">
+                <button class="yes-btn" id="yesBtn">ДА ✓</button>
+                <button class="no-btn" id="noBtn">НЕТ ✗</button>
+            </div>
+            
+            <!-- Навигационные кнопки -->
+            <div class="buttons">
+                <button class="back-btn" id="backBtn">← НАЗАД</button>
+                <button class="restart-btn" id="restartBtn">🔄 НАЧАТЬ СНАЧАЛА</button>
+                <button class="hub-btn" id="toHubBtn">← В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+            
+            <div class="copyright">
+                © 2026 • Специализированный определитель личинок двукрылых • Для образовательных целей<br>
+                Все изображения защищены авторским правом
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные определителя личинок двукрылых
+        const determinatorData = {
+            // Основной ключ: определение подотрядов и семейств
+            main: {
+                start: "q1",
+                questions: {
+                    "q1": {
+                        question: "Голова не втянута в грудь, хорошо видна?",
+                        yes: "q2",
+                        no: "q11",
+                        table: "52"
+                    },
+                    "q2": {
+                        question: "Голова в 3-5 раз уже тела. Ложноножек нет, задний конец тела вытянут в трубку? (Ширина тела до 4 мм)",
+                        yes: "r_ptychopteridae",
+                        no: "q3",
+                        table: "52"
+                    },
+                    "q3": {
+                        question: "На заднем конце тела две ложноножки, два пучка щетинок и иногда лопастевидные жабры. На первом сегменте груди под головой втяжная ложноножка? (До 3-20 мм)",
+                        yes: "r_chironomidae",
+                        no: "q4",
+                        table: "52"
+                    },
+                    "q4": {
+                        question: "Грудь слитная, шире брюшка и головы. Плавают в толще воды?",
+                        yes: "q5",
+                        no: "q6",
+                        table: null
+                    },
+                    "q5": {
+                        question: "Антенны на концах с длинными щетинками, грудь без длинных щетинок. В 6-7-м сегментах брюшка блестящие воздушные пузыри, тело обычно полупрозрачное?",
+                        yes: "r_chaoboridae",
+                        no: "r_culicidae",
+                        table: "52"
+                    },
+                    "q6": {
+                        question: "Есть ложноножки на 4-5-м сегментах. На заднем конце две направленных назад лопасти, между ними непарный отросток?",
+                        yes: "dixidae_start",
+                        no: "q7",
+                        table: "52"
+                    },
+                    "q7": {
+                        question: "Спереди ложноножек нет (иногда имеется ложноножка на заднем конце тела)?",
+                        yes: "q8",
+                        no: "q9",
+                        table: null
+                    },
+                    "q8": {
+                        question: "Тело гладкое. На заднем конце обычно несколько длинных щетинок. Голова удлиненная?",
+                        yes: "r_ceratopogonidae",
+                        no: "r_psychodidae",
+                        table: "52"
+                    },
+                    "q9": {
+                        question: "На 1-м сегменте груди непарная ложноножка. Задний конец расширен, без ложноножек. Голова с веерами длинных щетинок?",
+                        yes: "r_simuliidae",
+                        no: "q10",
+                        table: "52"
+                    },
+                    "q10": {
+                        question: "На спинной стороне тела многочисленные выросты, тело немного уплощено?",
+                        yes: "r_atrichopogon",
+                        no: "r_thaumaleidae",
+                        table: "52"
+                    },
+                    "q11": {
+                        question: "Челюсти направлены навстречу друг другу. Голова в виде овальной твердой капсулы, иногда с вырезами в задней части?",
+                        yes: "q12",
+                        no: "q14",
+                        table: "52"
+                    },
+                    "q12": {
+                        question: "Все сегменты тела несут нитевидные или листовидные жаберные выросты?",
+                        yes: "cylindrotomidae_start",
+                        no: "q13",
+                        table: "53"
+                    },
+                    "q13": {
+                        question: "На заднем конце тела 6 лопастей вокруг дыхательных отверстий, под ними 6 или 8 мясистых анальных жабр. На теле крупные редкие щетинки? (До 45 мм)",
+                        yes: "tipulidae_start",
+                        no: "r_limoniidae",
+                        table: "53"
+                    },
+                    "q14": {
+                        question: "На заднем конце тела имеются от 1 до 10 выростов (иногда очень коротких)?",
+                        yes: "q15",
+                        no: "q21",
+                        table: null
+                    },
+                    "q15": {
+                        question: "Сзади один или два цилиндрических отростка, несущих на конце дыхательные отверстия в виде темных кружков или пластинок?",
+                        yes: "q16",
+                        no: "q18",
+                        table: "53"
+                    },
+                    "q16": {
+                        question: "На заднем конце дыхательная трубка, разветвляющаяся на два отростка, обычно направленных вверх?",
+                        yes: "r_ephydridae",
+                        no: "q17",
+                        table: "53"
+                    },
+                    "q17": {
+                        question: "Челюстей нет, тело морщинистое без явного деления на сегменты. Сзади длинная втяжная дыхательная трубка. Часто есть несколько пар ложноножек?",
+                        yes: "r_syrphidae",
+                        no: "r_limnophora",
+                        table: "53"
+                    },
+                    "q18": {
+                        question: "Сзади две лопасти, оперенных волосками; дыхательных отверстий нет. На брюшке 8 пар ложноножек и одна ложноножка на конце брюшка? (Буро-зеленоватые, до 30 мм)",
+                        yes: "r_athericidae",
+                        no: "q19",
+                        table: "53"
+                    },
+                    "q19": {
+                        question: "Сзади 8 или 10 лопастей, но иногда верхние две пары совсем короткие. Головных щитков нет, твердые только челюсти. Обычно темные, с неровными покровами?",
+                        yes: "r_sciomyzidae",
+                        no: "q20",
+                        table: "53"
+                    },
+                    "q20": {
+                        question: "Тело в сечении угловатое, темное, жесткое, без ложноножек и валиков. На каждой лопасти заднего конца по одной длинной щетинке?",
+                        yes: "r_nemotelus",
+                        no: "r_dolichopodidae",
+                        table: "53"
+                    },
+                    "q21": {
+                        question: "Тело уплощено снизу, с заметными боковыми ребрами, буро-зеленоватое, жесткое, без ложноножек. Голова всегда хорошо видна. Сзади часто венчик длинных волосков?",
+                        yes: "stratiomyidae_start",
+                        no: "q22",
+                        table: "53"
+                    },
+                    "q22": {
+                        question: "На заднем конце венчик длинных волосков?",
+                        yes: "r_empididae",
+                        no: "tabanidae_start",
+                        table: "53"
+                    }
+                },
+                results: {
+                    "r_ptychopteridae": {
+                        title: "Семейство Ptychopteridae, род Ptychoptera",
+                        description: "Голова в 3-5 раз уже тела. Ложноножек нет, задний конец тела вытянут в трубку. Ширина тела до 4 мм. В иле и песке рек и ручьев.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_chironomidae": {
+                        title: "Семейство Chironomidae – Звонцы (Хирономиды)",
+                        description: "На заднем конце тела две ложноножки, два пучка щетинок и иногда лопастевидные жабры. На первом сегменте груди под головой втяжная ложноножка. До 3-20 мм. Очень часто, почти во всех донных биотопах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_chaoboridae": {
+                        title: "Семейство Chaoboridae – Коретры",
+                        description: "Грудь слитная, шире брюшка и головы. Плавают в толще воды. Антенны на концах с длинными щетинками, грудь без длинных щетинок. В 6-7-м сегментах брюшка блестящие воздушные пузыри, тело обычно полупрозрачное. В планктоне стоячих вод.",
+                        animalImage: null,
+                        next: "chaoboridae_start",
+                        isIntermediate: true,
+                        section: "chaoboridae"
+                    },
+                    "r_culicidae": {
+                        title: "Семейство Culicidae – Кровососущие комары",
+                        description: "Грудь слитная, шире брюшка и головы. Плавают в толще воды. Антенны без длинных щетинок, а грудь и передние сегменты брюшка с пучками длинных щетинок. Воздушных пузырей нет. В стоячих водоемах, в толще и зарослях.",
+                        animalImage: null,
+                        next: "culicidae_start",
+                        isIntermediate: true,
+                        section: "culicidae"
+                    },
+                    "r_ceratopogonidae": {
+                        title: "Семейство Ceratopogonidae (= Heleidae) – Мокрецы",
+                        description: "Спереди ложноножек нет. Тело гладкое. На заднем конце обычно несколько длинных щетинок. Голова удлиненная. В грунте и зарослях различных водоемов. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_psychodidae": {
+                        title: "Семейство Psychodidae – Бабочницы",
+                        description: "Спереди ложноножек нет. На спинной стороне тела пластинки с волосками и шипами. Тело жесткое, разделено более чем на 20 сегментов. В различных водоемах у берега. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_simuliidae": {
+                        title: "Семейство Simuliidae – Мошки",
+                        description: "На 1-м сегменте груди непарная ложноножка. Задний конец расширен, без ложноножек. Голова с веерами длинных щетинок. В реках и ручьях на плотных субстратах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_atrichopogon": {
+                        title: "Семейство Ceratopogonidae, род Atrichopogon",
+                        description: "Есть по одной ложноножке спереди и сзади. Вееров щетинок на голове нет. На спинной стороне тела многочисленные выросты, тело немного уплощено. В береговых наносах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_thaumaleidae": {
+                        title: "Семейство Thaumaleidae, Thaumalea testacea",
+                        description: "Есть по одной ложноножке спереди и сзади. Вееров щетинок на голове нет. Тело гладкое, на предпоследнем сегменте два пальцевидных выроста. До 14 мм. В родниковых ручейках. Редок.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_limoniidae": {
+                        title: "Семейство Limoniidae – Болотницы",
+                        description: "На заднем конце тела 2, 4 или 5 лопастей, иногда очень коротких. Тело бывает покрыто мелкими густыми волосками, но без крупных редких щетинок. В различных водоемах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_ephydridae": {
+                        title: "Семейство Ephydridae – Береговушки",
+                        description: "Сзади один или два цилиндрических отростка. На заднем конце дыхательная трубка, разветвляющаяся на два отростка, обычно направленных вверх. На дне, обычно у берега различных водоемов, изредка. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_syrphidae": {
+                        title: "Семейство Syrphidae – Журчалки",
+                        description: "Сзади один или два цилиндрических отростка. Челюстей нет, тело морщинистое без явного деления на сегменты. Сзади длинная втяжная дыхательная трубка. Часто есть несколько пар ложноножек. Обычно в стоячих, часто в протухающих водоемах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_limnophora": {
+                        title: "Семейство Muscidae – Настоящие Мухи, род Limnophora",
+                        description: "Сзади один или два цилиндрических отростка. Челюсти есть, тело разделено на сегменты. Сзади пара коротких отростков, загнутых вверх, иногда под ними пара ложноножек. Желтые, до 10-20 мм. В реках.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_athericidae": {
+                        title: "Семейство Athericidae, Atherix ibis",
+                        description: "Сзади две лопасти, оперенных волосками; дыхательных отверстий нет. На брюшке 8 пар ложноножек и одна ложноножка на конце брюшка. Буро-зеленоватые, до 30 мм. В реках на камнях и корягах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_sciomyzidae": {
+                        title: "Семейство Sciomyzidae",
+                        description: "Сзади 8 или 10 лопастей, но иногда верхние две пары совсем короткие. Головных щитков нет, твердые только челюсти. Обычно темные, с неровными покровами. В зарослях макрофитов и на улитках, изредка. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_nemotelus": {
+                        title: "Семейство Stratiomyidae – Львинки, род Nemotelus",
+                        description: "Сзади 4 коротких треугольных лопасти. Головные щитки есть. Тело в сечении угловатое, темное, жесткое, без ложноножек и валиков. На каждой лопасти заднего конца по одной длинной щетинке. У берега стоячих водоемов, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_dolichopodidae": {
+                        title: "Семейство Dolichopodidae – Зеленушки",
+                        description: "Сзади 4 коротких треугольных лопасти. Головные щитки есть. Тело цилиндрическое, желтоватое, на брюшке ползательные валики. Лопасти заднего конца без длинных щетинок. В детрите заросших водоемов, в заболоченных почвах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_empididae": {
+                        title: "Семейство Empididae – Толкунчики",
+                        description: "Тело цилиндрическое, светлое, с ложноножками или ползательными валиками. На заднем конце венчик длинных волосков. В иле и песке, изредка. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    }
+                }
+            },
+            
+            // Семейство Dixidae
+            dixidae: {
+                start: "dixidae_start",
+                questions: {
+                    "dixidae_start": {
+                        question: "На спинной стороне 3-7 сегментов брюшка кольца коротких щетинок. Хвостовой отросток короче боковых лопастей или примерно равен им?",
+                        yes: "r_dixa",
+                        no: "r_dixella",
+                        table: "54"
+                    }
+                },
+                results: {
+                    "r_dixa": {
+                        title: "Семейство Dixidae, род Dixa",
+                        description: "Есть ложноножки на 4-5-м сегментах. На заднем конце две направленных назад лопасти, между ними непарный отросток. На спинной стороне 3-7 сегментов брюшка кольца коротких щетинок. Хвостовой отросток короче боковых лопастей или примерно равен им. В ручьях и речках.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_dixella": {
+                        title: "Семейство Dixidae, род Dixella",
+                        description: "Есть ложноножки на 4-5-м сегментах. На заднем конце две направленных назад лопасти, между ними непарный отросток. Колец щетинок на брюшке нет. Хвостовой отросток намного длиннее боковых лопастей. В стоячих и слабопроточных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Cylindrotomidae
+            cylindrotomidae: {
+                start: "cylindrotomidae_start",
+                questions: {
+                    "cylindrotomidae_start": {
+                        question: "Отростки на сегментах тела плоские, заостренные, с 3-4 зубчиками на наружнем крае?",
+                        yes: "r_triogma",
+                        no: "r_phalacrocera",
+                        table: "53"
+                    }
+                },
+                results: {
+                    "r_triogma": {
+                        title: "Семейство Cylindrotomidae, Triogma trisulcata",
+                        description: "Все сегменты тела несут нитевидные или листовидные жаберные выросты. Отростки на сегментах тела плоские, заостренные, с 3-4 зубчиками на наружнем крае. Во мхах и зарослях макрофитов различных водоемов, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_phalacrocera": {
+                        title: "Семейство Cylindrotomidae, Phalacrocera replicata",
+                        description: "Все сегменты тела несут нитевидные или листовидные жаберные выросты. Отростки тела длинные, нитевидные, обычно разветвленные. Во мхах и скоплениях гниющих растений, в болотах и лужах, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Tipulidae
+            tipulidae: {
+                start: "tipulidae_start",
+                questions: {
+                    "tipulidae_start": {
+                        question: "Длина лопастей вокруг стигм на заднем конце тела в 3-4 раза больше их ширины при основании?",
+                        yes: "r_prionocera",
+                        no: "r_tipula",
+                        table: "53"
+                    }
+                },
+                results: {
+                    "r_prionocera": {
+                        title: "Семейство Tipulidae, Prionocera turcica",
+                        description: "На заднем конце тела 6 лопастей вокруг дыхательных отверстий, под ними 6 или 8 мясистых анальных жабр. На теле крупные редкие щетинки. Длина лопастей вокруг стигм на заднем конце тела в 3-4 раза больше их ширины при основании. По заболоченным берегам, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_tipula": {
+                        title: "Семейство Tipulidae, род Tipula",
+                        description: "На заднем конце тела 6 лопастей вокруг дыхательных отверстий, под ними 6 или 8 мясистых анальных жабр. На теле крупные редкие щетинки. Длина лопастей вокруг стигм не более чем вдвое превышает их ширину. В иле и детрите различных водоемов, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Chaoboridae
+            chaoboridae: {
+                start: "chaoboridae_start",
+                questions: {
+                    "chaoboridae_start": {
+                        question: "На предпоследнем сегменте брюшка есть направленный вверх сифон (дыхательная трубка), который длиннее этого сегмента. Основания антенн широко расставлены?",
+                        yes: "r_mochlonyx",
+                        no: "chaoboridae_2",
+                        table: "54"
+                    },
+                    "chaoboridae_2": {
+                        question: "Голова на уровне глаз сильно расширена; есть очень короткий сифон. В теле три пары блестящих трахейных пузырей (в груди, и 6-7 сегментах брюшка)?",
+                        yes: "r_cryophila",
+                        no: "r_chaoborus",
+                        table: "54"
+                    }
+                },
+                results: {
+                    "r_mochlonyx": {
+                        title: "Семейство Chaoboridae, род Mochlonyx",
+                        description: "На предпоследнем сегменте брюшка есть направленный вверх сифон (дыхательная трубка), который длиннее этого сегмента. Основания антенн широко расставлены. В лесных весенних лужах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_cryophila": {
+                        title: "Семейство Chaoboridae, Cryophila lapponica",
+                        description: "Сифона нет или он очень короткий. Основания антенн сближены. Голова на уровне глаз сильно расширена; есть очень короткий сифон. В теле три пары блестящих трахейных пузырей. В лесных лужах, весной, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_chaoborus": {
+                        title: "Семейство Chaoboridae, род Chaoborus",
+                        description: "Сифона нет или он очень короткий. Основания антенн сближены. Голова на уровне глаз слабо расширена; сифона нет. В теле две пары трахейных пузырей. В различных стоячих водоемах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Culicidae
+            culicidae: {
+                start: "culicidae_start",
+                questions: {
+                    "culicidae_start": {
+                        question: "Дыхательной трубки на заднем конце тела нет, дыхательные отверстия окружены щитком?",
+                        yes: "r_anopheles",
+                        no: "culicidae_2",
+                        table: "54"
+                    },
+                    "culicidae_2": {
+                        question: "Сифон короткий (длина примерно равна ширине основания), конический, с зубчиками на конце. Антенны длинные, с пучком перистых щетинок в середине и жгутовидной дистальной частью?",
+                        yes: "r_mansonia",
+                        no: "culicidae_3",
+                        table: "54"
+                    },
+                    "culicidae_3": {
+                        question: "Сифон с несколькими парами пучков волосков (иногда бывают стерты!)?",
+                        yes: "r_culex",
+                        no: "culicidae_4",
+                        table: "54"
+                    },
+                    "culicidae_4": {
+                        question: "Пучки волосков находятся у основания сифона?",
+                        yes: "r_culiseta",
+                        no: "r_aedes",
+                        table: "54"
+                    }
+                },
+                results: {
+                    "r_anopheles": {
+                        title: "Семейство Culicidae, род Anopheles – Малярийный комар",
+                        description: "Дыхательной трубки на заднем конце тела нет, дыхательные отверстия окружены щитком. В зарослях макрофитов постоянных водоемов, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_mansonia": {
+                        title: "Семейство Culicidae, Mansonia richiardii",
+                        description: "На предпоследнем сегменте брюшка есть направленная вверх дыхательная трубка (сифон). Сифон короткий (длина примерно равна ширине основания), конический, с зубчиками на конце. Антенны длинные, с пучком перистых щетинок в середине и жгутовидной дистальной частью. В постоянных стоячих заросших водоемах, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_culex": {
+                        title: "Семейство Culicidae, род Culex",
+                        description: "На предпоследнем сегменте брюшка есть направленная вверх дыхательная трубка (сифон). Сифон более длинный, цилиндрический, без зубцов. Сифон с несколькими парами пучков волосков (иногда бывают стерты!). В постоянных стоячих водоемах, в том числе в помещениях.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_culiseta": {
+                        title: "Семейство Culicidae, род Culiseta",
+                        description: "На предпоследнем сегменте брюшка есть направленная вверх дыхательная трубка (сифон). Сифон более длинный, цилиндрический, без зубцов. Сифон с одной парой пучков волосков (иногда бывают стерты!). Пучки волосков находятся у основания сифона. В болотах и лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_aedes": {
+                        title: "Семейство Culicidae, род Aedes",
+                        description: "На предпоследнем сегменте брюшка есть направленная вверх дыхательная трубка (сифон). Сифон более длинный, цилиндрический, без зубцов. Сифон с одной парой пучков волосков (иногда бывают стерты!). Пучки волосков у середины сифона. Во временных и мелких постоянных стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Stratiomyidae
+            stratiomyidae: {
+                start: "stratiomyidae_start",
+                questions: {
+                    "stratiomyidae_start": {
+                        question: "Конец тела с венчиком длинных перистых щетинок вокруг дыхательного отверстия?",
+                        yes: "stratiomyidae_2",
+                        no: "stratiomyidae_5",
+                        table: "55"
+                    },
+                    "stratiomyidae_2": {
+                        question: "Антенны на спинной стороне головы, отступя от ее переднего края?",
+                        yes: "r_oxycera",
+                        no: "stratiomyidae_3",
+                        table: "55"
+                    },
+                    "stratiomyidae_3": {
+                        question: "Длина последнего сегмента тела в 6-12 раз больше ширины. На задних сегментах брюшка снизу нет крючков?",
+                        yes: "r_stratiomys",
+                        no: "stratiomyidae_4",
+                        table: "55"
+                    },
+                    "stratiomyidae_4": {
+                        question: "Окраска включает светлую продольную полосу вдоль спины и косые боковые полоски на каждом сегменте. Микрочешуйки на брюшке с закругленными вершинами? (Длина до 16 мм)",
+                        yes: "r_oplodontha",
+                        no: "r_odontomyia",
+                        table: "55"
+                    },
+                    "stratiomyidae_5": {
+                        question: "Задний конец тела закруглен?",
+                        yes: "r_beris",
+                        no: "r_nemotelus2",
+                        table: null
+                    }
+                },
+                results: {
+                    "r_oxycera": {
+                        title: "Семейство Stratiomyidae, род Oxycera (= Hermione)",
+                        description: "Тело уплощено снизу, с заметными боковыми ребрами, буро-зеленоватое, жесткое, без ложноножек. Конец тела с венчиком длинных перистых щетинок вокруг дыхательного отверстия. Антенны на спинной стороне головы, отступя от ее переднего края. В ручьях и родниках.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_stratiomys": {
+                        title: "Семейство Stratiomyidae, род Stratiomys",
+                        description: "Тело уплощено снизу, с заметными боковыми ребрами, буро-зеленоватое, жесткое, без ложноножек. Конец тела с венчиком длинных перистых щетинок вокруг дыхательного отверстия. Антенны на передних углах головы. Длина последнего сегмента тела в 6-12 раз больше ширины. На задних сегментах брюшка снизу нет крючков. В стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_oplodontha": {
+                        title: "Семейство Stratiomyidae, Oplodontha viridula",
+                        description: "Тело уплощено снизу, с заметными боковыми ребрами, буро-зеленоватое, жесткое, без ложноножек. Конец тела с венчиком длинных перистых щетинок вокруг дыхательного отверстия. Антенны на передних углах головы. Длина последнего сегмента в 2-5 раз больше ширины. На 6-7 сегментах брюшка часто есть по паре небольших крючков. Окраска включает светлую продольную полосу вдоль спины и косые боковые полоски на каждом сегменте. Микрочешуйки на брюшке с закругленными вершинами. Длина до 16 мм. В стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_odontomyia": {
+                        title: "Семейство Stratiomyidae, Odontomyia (= Eulalia)",
+                        description: "Тело уплощено снизу, с заметными боковыми ребрами, буро-зеленоватое, жесткое, без ложноножек. Конец тела с венчиком длинных перистых щетинок вокруг дыхательного отверстия. Антенны на передних углах головы. Длина последнего сегмента в 2-5 раз больше ширины. На 6-7 сегментах брюшка часто есть по паре небольших крючков. Окраска тела иная. Микрочешуйки на брюшке с острыми вершинами. Длина до 40 мм. В стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_beris": {
+                        title: "Семейство Stratiomyidae, род Beris",
+                        description: "Тело уплощено снизу, с заметными боковыми ребрами, буро-зеленоватое, жесткое, без ложноножек. Голова всегда хорошо видна. Конец тела без венчика перистых щетинок. Задний конец тела закруглен. По берегам родников во мху.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_nemotelus2": {
+                        title: "Семейство Stratiomyidae, род Nemotelus",
+                        description: "Тело уплощено снизу, с заметными боковыми ребрами, буро-зеленоватое, жесткое, без ложноножек. Голова всегда хорошо видна. Конец тела без венчика перистых щетинок. Задний конец тела с четырьмя короткими лопастями вокруг дыхательного отверстия, несущими по одной длинной щетинке. У берега стоячих водоемов, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Tabanidae
+            tabanidae: {
+                start: "tabanidae_start",
+                questions: {
+                    "tabanidae_start": {
+                        question: "Тело несколько уплощено, сверху матовые, с темным покровом микроскопических волосков?",
+                        yes: "r_heptatoma",
+                        no: "tabanidae_2",
+                        table: "55"
+                    },
+                    "tabanidae_2": {
+                        question: "На каждом сегменте две пары ложноножек, из них одна пара – на нижней стороне? (Длина до 15-20 мм)",
+                        yes: "r_chrysops",
+                        no: "tabanidae_3",
+                        table: null
+                    },
+                    "tabanidae_3": {
+                        question: "Ложноножки высокие (высота почти вдвое больше ширины), с крючками на конце?",
+                        yes: "r_tabanus",
+                        no: "r_hybomitra",
+                        table: "55"
+                    }
+                },
+                results: {
+                    "r_heptatoma": {
+                        title: "Семейство Tabanidae, Heptatoma pellucens",
+                        description: "Тело цилиндрическое, светлое, с ложноножками или ползательными валиками. Голова может быть полностью втянута в грудь. Тело несколько уплощено, сверху матовые, с темным покровом микроскопических волосков. В болотах и заболоченных грунтах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_chrysops": {
+                        title: "Семейство Tabanidae, род Chrysops",
+                        description: "Тело цилиндрическое, покровы его светлые, слегка блестящие, гофрированные, без микроволосков. На каждом сегменте две пары ложноножек, из них одна пара – на нижней стороне. Длина до 15-20 мм. В иле и детрите различных водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_tabanus": {
+                        title: "Семейство Tabanidae, Tabanus cordiger",
+                        description: "Тело цилиндрическое, покровы его светлые, слегка блестящие, гофрированные, без микроволосков. На каждом сегменте по четыре пары ложноножек, из них на брюшной стороне – две пары. Ложноножки высокие (высота почти вдвое больше ширины), с крючками на конце. На дне рек и ручьев.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hybomitra": {
+                        title: "Семейство Tabanidae, род Hybomitra",
+                        description: "Тело цилиндрическое, покровы его светлые, слегка блестящие, гофрированные, без микроволосков. На каждом сегменте по четыре пары ложноножек, из них на брюшной стороне – две пары. Ложноножки низкие (высота примерно равна ширине или меньше), на конце с тонкими шипиками. В иле и детрите прудов и болот.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            }
+        };
+
+        // Переменные состояния
+        let currentQuestionId = null;
+        let currentSection = "main"; // Текущий раздел
+        let history = [];
+        let answerHistory = [];
+        let stepCounter = 1;
+
+        // Элементы DOM
+        const startContainer = document.getElementById('startContainer');
+        const mainContent = document.getElementById('mainContent');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const questionText = document.getElementById('questionText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        const tableContainer = document.getElementById('tableContainer');
+        const animalContainer = document.getElementById('animalContainer');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const toHubBtn = document.getElementById('toHubBtn');
+        const hubBtn = document.getElementById('hubBtn');
+        const answerButtons = document.getElementById('answerButtons');
+        const continueButtons = document.getElementById('continueButtons');
+        const stepCountElement = document.getElementById('stepCount');
+        const historyList = document.getElementById('historyList');
+        const authorPhoto = document.getElementById('authorPhoto');
+        const genieQuestionImage = document.getElementById('genieQuestionImage');
+        const genieResultImage = document.getElementById('genieResultImage');
+        const startBtn = document.getElementById('startBtn');
+        const currentSectionElement = document.getElementById('currentSection');
+        const specializedNote = document.getElementById('specializedNote');
+
+        // Функция для открытия полноэкранного режима изображения
+        function openFullscreenImage(src, alt) {
+            const overlay = document.createElement('div');
+            overlay.className = 'fullscreen-overlay';
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.style.maxWidth = '95%';
+            imgContainer.style.maxHeight = '95%';
+            imgContainer.style.display = 'flex';
+            imgContainer.style.flexDirection = 'column';
+            imgContainer.style.alignItems = 'center';
+            
+            const fullImg = document.createElement('img');
+            fullImg.src = src;
+            fullImg.alt = alt;
+            fullImg.className = 'fullscreen-image';
+            
+            const caption = document.createElement('div');
+            caption.className = 'fullscreen-caption';
+            caption.textContent = alt;
+            
+            const hint = document.createElement('div');
+            hint.className = 'fullscreen-hint';
+            hint.textContent = '(кликните в любом месте для закрытия)';
+            
+            imgContainer.appendChild(fullImg);
+            imgContainer.appendChild(caption);
+            imgContainer.appendChild(hint);
+            overlay.appendChild(imgContainer);
+            document.body.appendChild(overlay);
+            
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+            };
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function closeOnEscape(event) {
+                if (event.key === 'Escape') {
+                    if (document.querySelector('.fullscreen-overlay')) {
+                        document.body.removeChild(overlay);
+                        document.removeEventListener('keydown', closeOnEscape);
+                    }
+                }
+            });
+        }
+
+        // Функция проверки существования файла
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Функция создания изображения таблицы
+        function createTableImage(tableNumber) {
+            const imgPath = `images/table${tableNumber}.png`;
+            
+            checkImageExists(imgPath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imgPath;
+                    img.alt = `Таблица ${tableNumber}`;
+                    img.className = 'table-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imgPath, `Таблица ${tableNumber}`);
+                    };
+                    
+                    tableContainer.innerHTML = '';
+                    tableContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `Таблица ${tableNumber} • Кликните для увеличения`;
+                    tableContainer.appendChild(caption);
+                } else {
+                    tableContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Таблица ${tableNumber} временно недоступна</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция создания изображения животного
+        function createAnimalImage(imagePath, altText) {
+            if (!imagePath) {
+                animalContainer.innerHTML = '';
+                return;
+            }
+            
+            checkImageExists(imagePath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imagePath;
+                    img.alt = altText;
+                    img.className = 'animal-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imagePath, altText);
+                    };
+                    
+                    animalContainer.innerHTML = '';
+                    animalContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `${altText} • Кликните для увеличения`;
+                    animalContainer.appendChild(caption);
+                } else {
+                    animalContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Изображение ${altText} не найдено</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция обновления истории
+        function updateHistoryDisplay() {
+            if (answerHistory.length === 0) {
+                historyList.innerHTML = "Пока здесь пусто... Начните отвечать на вопросы!";
+                return;
+            }
+            
+            let historyHtml = '';
+            answerHistory.forEach((item, index) => {
+                const questionText = item.question.length > 60 ? 
+                    item.question.substring(0, 60) + '...' : item.question;
+                
+                const answerClass = item.answer === 'ДА' ? 'history-answer' : 'history-answer no';
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div class="history-question">
+                            <strong>${index + 1}.</strong> ${questionText}
+                        </div>
+                        <div class="${answerClass}">${item.answer}</div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = historyHtml;
+        }
+
+        // Функция обновления отображения
+        function updateDisplay() {
+            stepCountElement.textContent = stepCounter;
+            
+            // Определяем название текущего раздела для отображения
+            let sectionName = "Определение подотрядов и семейств";
+            if (currentSection === "dixidae") sectionName = "Семейство Dixidae";
+            else if (currentSection === "cylindrotomidae") sectionName = "Семейство Cylindrotomidae";
+            else if (currentSection === "tipulidae") sectionName = "Семейство Tipulidae";
+            else if (currentSection === "chaoboridae") sectionName = "Семейство Chaoboridae";
+            else if (currentSection === "culicidae") sectionName = "Семейство Culicidae";
+            else if (currentSection === "stratiomyidae") sectionName = "Семейство Stratiomyidae";
+            else if (currentSection === "tabanidae") sectionName = "Семейство Tabanidae";
+            
+            currentSectionElement.textContent = sectionName;
+            
+            // Очищаем контейнеры
+            tableContainer.innerHTML = '';
+            animalContainer.innerHTML = '';
+            
+            // Скрываем специализированные заметки по умолчанию
+            specializedNote.classList.add('hidden');
+            continueButtons.classList.add('hidden');
+            
+            // Определяем текущий раздел данных
+            let currentData = determinatorData[currentSection];
+            
+            // Проверяем, находимся ли мы на результате
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                
+                // Показываем результат
+                questionContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                
+                // Показываем изображение животного (если есть)
+                createAnimalImage(result.animalImage, result.title);
+                
+                // Проверяем, нужна ли специальная заметка
+                if (result.needsNote) {
+                    specializedNote.classList.remove('hidden');
+                }
+                
+                // Если результат промежуточный и есть переход к определению родов, показываем кнопку продолжения
+                if (result.isIntermediate && result.next) {
+                    continueButtons.classList.remove('hidden');
+                }
+                
+                // Скрываем кнопки ответов
+                answerButtons.classList.add('hidden');
+            } 
+            else if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Показываем вопрос
+                questionContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                questionText.textContent = question.question;
+                
+                // Показываем таблицу (если есть)
+                if (question.table) {
+                    createTableImage(question.table);
+                } else {
+                    // Если таблицы нет, показываем изображение джинна
+                    const genieImg = document.querySelector('#genieQuestionImage');
+                    if (genieImg) genieImg.style.display = 'block';
+                }
+                
+                answerButtons.classList.remove('hidden');
+                continueButtons.classList.add('hidden');
+            }
+            
+            // Обновляем историю
+            updateHistoryDisplay();
+        }
+
+        // Функция начала определения
+        function startDetermination() {
+            currentSection = "main";
+            currentQuestionId = determinatorData.main.start;
+            history = [];
+            answerHistory = [];
+            stepCounter = 1;
+            
+            startContainer.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            updateDisplay();
+        }
+
+        // Обработчики событий
+        startBtn.addEventListener('click', startDetermination);
+
+        hubBtn.addEventListener('click', function() {
+            window.location.href = 'insecta.html';
+        });
+
+        toHubBtn.addEventListener('click', function() {
+            window.location.href = 'hubworld.html';
+        });
+
+        yesBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'ДА'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.yes;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел
+                if (currentQuestionId === "dixidae_start") {
+                    currentSection = "dixidae";
+                    currentQuestionId = determinatorData.dixidae.start;
+                } else if (currentQuestionId === "cylindrotomidae_start") {
+                    currentSection = "cylindrotomidae";
+                    currentQuestionId = determinatorData.cylindrotomidae.start;
+                } else if (currentQuestionId === "tipulidae_start") {
+                    currentSection = "tipulidae";
+                    currentQuestionId = determinatorData.tipulidae.start;
+                } else if (currentQuestionId === "chaoboridae_start") {
+                    currentSection = "chaoboridae";
+                    currentQuestionId = determinatorData.chaoboridae.start;
+                } else if (currentQuestionId === "culicidae_start") {
+                    currentSection = "culicidae";
+                    currentQuestionId = determinatorData.culicidae.start;
+                } else if (currentQuestionId === "stratiomyidae_start") {
+                    currentSection = "stratiomyidae";
+                    currentQuestionId = determinatorData.stratiomyidae.start;
+                } else if (currentQuestionId === "tabanidae_start") {
+                    currentSection = "tabanidae";
+                    currentQuestionId = determinatorData.tabanidae.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        noBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'НЕТ'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.no;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел
+                if (currentQuestionId === "dixidae_start") {
+                    currentSection = "dixidae";
+                    currentQuestionId = determinatorData.dixidae.start;
+                } else if (currentQuestionId === "cylindrotomidae_start") {
+                    currentSection = "cylindrotomidae";
+                    currentQuestionId = determinatorData.cylindrotomidae.start;
+                } else if (currentQuestionId === "tipulidae_start") {
+                    currentSection = "tipulidae";
+                    currentQuestionId = determinatorData.tipulidae.start;
+                } else if (currentQuestionId === "chaoboridae_start") {
+                    currentSection = "chaoboridae";
+                    currentQuestionId = determinatorData.chaoboridae.start;
+                } else if (currentQuestionId === "culicidae_start") {
+                    currentSection = "culicidae";
+                    currentQuestionId = determinatorData.culicidae.start;
+                } else if (currentQuestionId === "stratiomyidae_start") {
+                    currentSection = "stratiomyidae";
+                    currentQuestionId = determinatorData.stratiomyidae.start;
+                } else if (currentQuestionId === "tabanidae_start") {
+                    currentSection = "tabanidae";
+                    currentQuestionId = determinatorData.tabanidae.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        continueBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                if (result && result.next) {
+                    history.push({questionId: currentQuestionId, section: currentSection});
+                    
+                    // Если результат указывает на другой раздел
+                    if (result.section) {
+                        currentSection = result.section;
+                        currentData = determinatorData[currentSection];
+                    }
+                    
+                    currentQuestionId = result.next;
+                    stepCounter++;
+                    updateDisplay();
+                }
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            if (history.length > 0 && answerHistory.length > 0) {
+                // Удаляем последний ответ из истории
+                answerHistory.pop();
+                
+                const previous = history.pop();
+                currentQuestionId = previous.questionId;
+                currentSection = previous.section;
+                stepCounter--;
+                updateDisplay();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите начать заново? Вся история ответов будет очищена.')) {
+                startDetermination();
+            }
+        });
+
+        // Добавляем возможность увеличения изображений по клику
+        authorPhoto.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн определителя личинок двукрылых');
+        };
+        
+        genieQuestionImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн задаёт вопрос');
+        };
+        
+        genieResultImage.onclick = function() {
+            openFullscreenImage('images/genie2.png', 'Джинн радуется результату');
+        };
+
+        // Управление с клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (startContainer.classList.contains('hidden')) {
+                switch(event.key) {
+                    case 'y':
+                    case 'Y':
+                    case 'д':
+                    case 'Д':
+                    case ' ':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            yesBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'n':
+                    case 'N':
+                    case 'н':
+                    case 'Н':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            noBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'c':
+                    case 'C':
+                    case 'ц':
+                    case 'Ц':
+                    case 'Enter':
+                        if (!continueButtons.classList.contains('hidden')) {
+                            continueBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                    case 'Backspace':
+                        backBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'Escape':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'r':
+                    case 'R':
+                    case 'к':
+                    case 'К':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'f':
+                    case 'F':
+                    case 'а':
+                    case 'А':
+                        // Быстрое открытие полноэкранного режима для текущего изображения
+                        const currentTableImg = document.querySelector('.table-image');
+                        const currentAnimalImg = document.querySelector('.animal-image');
+                        const currentGenieImg = document.querySelector('.genie-image');
+                        
+                        if (currentTableImg && currentTableImg.style.display !== 'none') {
+                            openFullscreenImage(currentTableImg.src, currentTableImg.alt);
+                            event.preventDefault();
+                        } else if (currentAnimalImg && currentAnimalImg.style.display !== 'none') {
+                            openFullscreenImage(currentAnimalImg.src, currentAnimalImg.alt);
+                            event.preventDefault();
+                        } else if (currentGenieImg && currentGenieImg.style.display !== 'none') {
+                            openFullscreenImage(currentGenieImg.src, currentGenieImg.alt);
+                            event.preventDefault();
+                        }
+                        break;
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                startBtn.click();
+                event.preventDefault();
+            }
+        });
+
+        // Предзагрузка основных изображений
+        const preloadImages = [
+            'images/genie1.png',
+            'images/genie2.png',
+            'images/table52.png',
+            'images/table53.png',
+            'images/table54.png',
+            'images/table55.png'
+        ];
+
+        preloadImages.forEach(function(src) {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Инициализация
+        console.log("Определитель личинок двукрылых загружен. Нажмите 'Начать определение!'");
+    </script>
+</body>
+</html>

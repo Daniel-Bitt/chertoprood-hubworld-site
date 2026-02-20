@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определитель насекомых (Insecta) по М.В. Чертопруду</title>
+    <style>
+        /* Стили как в hubworld, но с зеленой темой насекомых */
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .author-photo {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .author-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .memorial-text {
+            font-size: 24px;
+            color: #2c3e50;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.6);
+        }
+        
+        .question-box, .result-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            position: relative;
+            border-left: 6px solid #4caf50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-box {
+            border-left-color: #27ae60;
+            background: linear-gradient(to right, #e8f5e9, #d4edda);
+        }
+        
+        .genie-image {
+            width: 300px;
+            height: 225px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .genie-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .table-image {
+            max-width: 95%;
+            max-height: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .table-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .animal-image {
+            max-width: 95%;
+            max-height: 350px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animal-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+        }
+        
+        .no-btn { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b); 
+            color: white; 
+        }
+        
+        .continue-btn { 
+            background: linear-gradient(135deg, #3498db, #2980b9); 
+            color: white; 
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #f39c12, #e67e22); 
+            color: white; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+            color: white; 
+        }
+        
+        .hub-btn {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+        }
+        
+        .specialized-btn {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+        }
+        
+        .order-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .result-title {
+            color: #27ae60;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #34495e;
+        }
+        
+        .step-counter {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .genie-speech {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #f1c40f;
+        }
+        
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 15px 15px 0;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .genie-speech:before {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 16px 16px 0;
+            border-color: #f1c40f transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .history-panel {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-question {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .history-answer {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .history-answer.no {
+            color: #e74c3c;
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .intro-text {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .intro-text h3 {
+            margin-top: 0;
+            color: #1b5e20;
+        }
+        
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            border-color: #4caf50;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.2);
+        }
+        
+        .order-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .order-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .order-description {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .info-note {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+            font-size: 16px;
+        }
+        
+        .specialized-note {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .specialized-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .author-photo {
+                max-width: 90%;
+                max-height: 400px;
+            }
+            
+            .genie-image {
+                width: 250px;
+                height: 188px;
+            }
+            
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            .history-item {
+                flex-direction: column;
+            }
+            
+            .history-question {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+            
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .genie-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .author-photo {
+                max-width: 95%;
+                max-height: 350px;
+            }
+        }
+        
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .fullscreen-image {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid white;
+        }
+        
+        .fullscreen-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .fullscreen-hint {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="startContainer" class="start-screen">
+            <img src="images/table31.png" alt="Внешнее строение насекомых" class="author-photo" id="mainImage">
+            <div class="memorial-text">
+                Определитель класса Насекомые (Insecta)
+            </div>
+            
+            <div class="intro-text">
+                <h3>🐛 Класс НАСЕКОМЫЕ – Insecta</h3>
+                <p>Насекомые составляют самую большую (по числу видов) часть пресноводного макробентоса и часто доминируют в донных сообществах беспозвоночных по численности и биомассе. Они встречаются во всех типах водоемов и донных субстратов, а также (личинки ряда двукрылых и жуков) выходят в планктон.</p>
+                <p>Жизненный цикл насекомых включает стадии покоящегося яйца, активной и растущей (но не летающей) личинки и не растущего (но обычно способного летать) имаго (взрослого насекомого).</p>
+                <p>Насекомых разделяют на крылатых (их большинство) и мелких примитивных бескрылых. Крылатые насекомые могут быть двух типов: с полным превращением (жуки, двукрылые, ручейники, бабочки) и с неполным превращением (стрекозы, поденки, веснянки, клопы).</p>
+                <div class="info-note">
+                    <strong>Примечание:</strong> В водоемах центра Европейской России встречается около 100 семейств насекомых, до 500 родов и несколько тысяч видов. В этом определителе вы сможете определить насекомое до отряда, а затем перейти к специализированным определителям.
+                </div>
+            </div>
+            
+            <button class="start-button" id="startBtn">НАЧАТЬ ОПРЕДЕЛЕНИЕ ОТРЯДА</button>
+            <button class="hub-btn" id="hubBtn" style="margin-top: 20px;">← ВЕРНУТЬСЯ К ГЛАВНОМУ ОПРЕДЕЛИТЕЛЮ</button>
+        </div>
+        
+        <!-- Основной интерфейс определителя (скрыт до старта) -->
+        <div id="mainContent" class="hidden">
+            <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 32px;">
+                🐛 Определитель отрядов насекомых (Insecta)
+            </h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-style: italic; font-size: 18px;">
+                По методике М.В. Чертопруда и Е.С. Чертопруд • Версия 1.0
+            </p>
+            
+            <div class="step-counter">
+                Шаг: <span id="stepCount">1</span> • <span id="currentSection">Определение отряда</span>
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel">
+                <div class="history-title" id="historyTitle">История определения:</div>
+                <div id="historyList">Пока здесь пусто...</div>
+            </div>
+            
+            <!-- Контейнер вопроса -->
+            <div id="questionContainer" class="question-box hidden">
+                <div class="question-content">
+                    <img src="images/genie1.png" alt="Джинн задаёт вопрос" class="genie-image" id="genieQuestionImage">
+                    <div class="genie-speech">
+                        <div class="question-text" id="questionText">Загрузка вопроса...</div>
+                    </div>
+                </div>
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Контейнер результата (для отрядов) -->
+            <div id="resultContainer" class="result-box hidden">
+                <div class="content-grid">
+                    <div>
+                        <img src="images/genie2.png" alt="Джинн радуется" class="genie-image" id="genieResultImage">
+                    </div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle">Результат определения</h2>
+                        <div class="result-description" id="resultDescription"></div>
+                    </div>
+                </div>
+                <div id="animalContainer"></div>
+                
+                <!-- Примечание о специализированном определителе -->
+                <div id="specializedNote" class="specialized-note hidden">
+                    Для детального определения этого отряда используйте специализированный определитель:
+                </div>
+                
+                <!-- Сетка кнопок для специализированных определителей -->
+                <div id="specializedButtons" class="buttons hidden">
+                    <div class="specialized-buttons-grid" id="specializedButtonsGrid">
+                        <!-- Кнопки будут добавляться динамически -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Кнопки ответов -->
+            <div class="buttons" id="answerButtons">
+                <button class="yes-btn" id="yesBtn">ДА ✓</button>
+                <button class="no-btn" id="noBtn">НЕТ ✗</button>
+            </div>
+            
+            <!-- Кнопка продолжения (для промежуточных результатов) -->
+            <div class="buttons hidden" id="continueButtons">
+                <button class="continue-btn" id="continueBtn">ПРОДОЛЖИТЬ ОПРЕДЕЛЕНИЕ РОДОВ →</button>
+            </div>
+            
+            <!-- Навигационные кнопки -->
+            <div class="buttons">
+                <button class="back-btn" id="backBtn">← НАЗАД</button>
+                <button class="restart-btn" id="restartBtn">🔄 НАЧАТЬ СНАЧАЛА</button>
+                <button class="hub-btn" id="toHubBtn">← В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+            
+            <div class="copyright">
+                © 2026 • Определитель насекомых по М.В. Чертопруду • Для образовательных целей<br>
+                Все изображения защищены авторским правом
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные определителя отрядов насекомых
+        const determinatorData = {
+            // Основной ключ для определения отрядов (по таблице 32)
+            main: {
+                start: "q1",
+                questions: {
+                    "q1": {
+                        question: "На теле видны зачатки довольно длинных ног, одной пары крыльев и усиков, но все они прижаты к телу и не функционируют. На месте усиков могут быть нечленистые дыхательные рожки, движение происходит изгибанием брюшка (табл. 32: 1)?",
+                        yes: "r_diptera_pupae",
+                        no: "q2",
+                        table: "32"
+                    },
+                    "q2": {
+                        question: "Грудь без членистых ног, иногда с парой ложноножек на первом сегменте (табл. 32: 2)?",
+                        yes: "r_diptera_larvae",
+                        no: "q3",
+                        table: "32"
+                    },
+                    "q3": {
+                        question: "Задний конец тела с ложноножками – бугорками, несущими коготки или венчики мелких крючков. Антенны очень короткие. Многие формы в домиках?",
+                        yes: "q4",
+                        no: "q5",
+                        table: "32"
+                    },
+                    "q4": {
+                        question: "Ноги очень короткие; ложноножек на брюшке пять пар, полувтяжных, с мелкими крючками (табл. 32: 3)?",
+                        yes: "r_lepidoptera",
+                        no: "r_trichoptera",
+                        table: "32"
+                    },
+                    "q5": {
+                        question: "Все челюсти срослись в хоботок, подогнутый вниз или назад. Обычно есть крылья или их зачатки (табл. 32: 5)?",
+                        yes: "r_heteroptera",
+                        no: "q6",
+                        table: "32"
+                    },
+                    "q6": {
+                        question: "Жесткие надкрылья покрывают брюшко (табл. 32: 6)?",
+                        yes: "r_coleoptera_imago",
+                        no: "q7",
+                        table: "32"
+                    },
+                    "q7": {
+                        question: "На конце брюшка две или три длинные хвостовые нити (церки) из многих коротких члеников (бывают обломаны). Часто есть зачатки крыльев?",
+                        yes: "q8",
+                        no: "q9",
+                        table: null
+                    },
+                    "q8": {
+                        question: "По бокам брюшка жабры различной формы, лапки с одним коготком, церок обычно 3, реже 2 (табл. 32: 7)?",
+                        yes: "r_ephemeroptera",
+                        no: "r_plecoptera",
+                        table: "32"
+                    },
+                    "q9": {
+                        question: "Нижняя губа в виде маски – крупная, закрывающая снизу голову, может выбрасываться вперед. Есть зачатки крыльев (табл. 32: 10)?",
+                        yes: "r_odonata",
+                        no: "q10",
+                        table: "32"
+                    },
+                    "q10": {
+                        question: "Верхние челюсти тонкие, трубчатые, в несколько раз длиннее головы, торчат вперед наряду с антеннами (табл. 32: 9). До 5-6 мм?",
+                        yes: "r_neuroptera",
+                        no: "q11",
+                        table: "32"
+                    },
+                    "q11": {
+                        question: "На конце брюшка длинный заостренный отросток, по бокам 7 пар членистых жабр. До 20-25 мм (табл. 32: 11)?",
+                        yes: "r_megaloptera",
+                        no: "r_coleoptera_larvae",
+                        table: "32"
+                    }
+                },
+                results: {
+                    "r_diptera_pupae": {
+                        title: "Отряд Двукрылые (Diptera) – куколки",
+                        description: "На теле видны зачатки довольно длинных ног, одной пары крыльев и усиков, но все они прижаты к телу и не функционируют. На месте усиков могут быть нечленистые дыхательные рожки, движение происходит изгибанием брюшка. Встречаются как на дне водоемов, так и в толще воды.",
+                        animalImage: "images/diptera_pupae.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_diptera_larvae": {
+                        title: "Отряд Двукрылые (Diptera) – личинки",
+                        description: "Грудь без членистых ног, иногда с парой ложноножек на первом сегменте. Один из самых многочисленных отрядов водных насекомых. Для детального определения перейдите к специализированному определителю.",
+                        animalImage: "images/diptera_larvae.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель личинок двукрылых",
+                                link: "dipteralarvae.html",
+                                icon: "🦟"
+                            }
+                        ]
+                    },
+                    "r_lepidoptera": {
+                        title: "Отряд Бабочки (Lepidoptera) – личинки",
+                        description: "Ноги очень короткие; ложноножок на брюшке пять пар, полувтяжных, с мелкими крючками. В густых зарослях водных растений, обычно в прудах и озерах у берега.",
+                        animalImage: "images/lepidoptera.png",
+                        next: "lepidoptera_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_trichoptera": {
+                        title: "Отряд Ручейники (Trichoptera) – личинки",
+                        description: "Ноги длинные; ложноножек одна пара – на конце брюшка, снабженных коготками. Часто строят домики из песчинок, растительных остатков или шелковистые трубки.",
+                        animalImage: "images/trichoptera.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель ручейников",
+                                link: "trichoptera.html",
+                                icon: "🪲"
+                            }
+                        ]
+                    },
+                    "r_heteroptera": {
+                        title: "Отряд Клопы (Heteroptera) – имаго и личинки",
+                        description: "Все челюсти срослись в хоботок, подогнутый вниз или назад. Обычно есть крылья или их зачатки. Многие виды – активные хищники, плавающие в толще воды.",
+                        animalImage: "images/heteroptera.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель клопов",
+                                link: "hemiptera.html",
+                                icon: "🐜"
+                            }
+                        ]
+                    },
+                    "r_coleoptera_imago": {
+                        title: "Отряд Жуки (Coleoptera) – имаго",
+                        description: "Жесткие надкрылья покрывают брюшко. Включает плавунцов, водолюбов, вертячек и других. Многие виды способны летать, перемещаясь между водоемами.",
+                        animalImage: "images/coleoptera_imago.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель жуков (имаго)",
+                                link: "coleopteraimago.html",
+                                icon: "🐞"
+                            }
+                        ]
+                    },
+                    "r_ephemeroptera": {
+                        title: "Отряд Поденки (Ephemeroptera) – личинки",
+                        description: "По бокам брюшка жабры различной формы, лапки с одним коготком, церок обычно 3, реже 2. Личинки развиваются в воде от нескольких месяцев до 2-3 лет, имаго живут от нескольких часов до нескольких дней.",
+                        animalImage: "images/ephemeroptera.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель поденок",
+                                link: "ephemeroptera.html",
+                                icon: "🦗"
+                            }
+                        ]
+                    },
+                    "r_plecoptera": {
+                        title: "Отряд Веснянки (Plecoptera) – личинки",
+                        description: "Жабр на брюшке нет, лапки с двумя коготками, церок 2. Личинки обитают в чистых проточных водоемах, являются индикаторами чистоты воды.",
+                        animalImage: "images/plecoptera.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель веснянок",
+                                link: "plecoptera.html",
+                                icon: "🪳"
+                            }
+                        ]
+                    },
+                    "r_odonata": {
+                        title: "Отряд Стрекозы (Odonata) – личинки",
+                        description: "Нижняя губа в виде маски – крупная, закрывающая снизу голову, может выбрасываться вперед. Есть зачатки крыльев. Хищники, обитают в стоячих и слабопроточных водоемах.",
+                        animalImage: "images/odonata.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель стрекоз",
+                                link: "odonata.html",
+                                icon: "🦋"
+                            }
+                        ]
+                    },
+                    "r_neuroptera": {
+                        title: "Отряд Сетчатокрылые (Neuroptera), сем. Sisyridae, род Sisyra",
+                        description: "Верхние челюсти тонкие, трубчатые, в несколько раз длиннее головы, торчат вперед наряду с антеннами. До 5-6 мм. В реках, внутри колоний губок на камнях и корягах, высасывает их ткани.",
+                        animalImage: "images/neuroptera.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_megaloptera": {
+                        title: "Отряд Вислокрылки (Megaloptera), сем. Sialidae, род Sialis",
+                        description: "На конце брюшка длинный заостренный отросток, по бокам 7 пар членистых жабр. До 20-25 мм. В медленно текущих и стоячих водоемах, в иле и детрите.",
+                        animalImage: "images/megaloptera.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_coleoptera_larvae": {
+                        title: "Отряд Жуки (Coleoptera) – личинки",
+                        description: "Придатки брюшка иного вида или их нет; размеры и внешний вид крайне разнообразны. Самый разнообразный отряд насекомых по форме личинок.",
+                        animalImage: "images/coleoptera_larvae.png",
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: true,
+                        specializedLinks: [
+                            {
+                                text: "Определитель личинок жуков",
+                                link: "coleopteralarvae.html",
+                                icon: "🐛"
+                            }
+                        ]
+                    }
+                }
+            },
+            
+            // Ключ для определения бабочек (Lepidoptera) - встроенный
+            lepidoptera: {
+                start: "l1",
+                questions: {
+                    "l1": {
+                        question: "Гусеница мохнатая, с длинными кустистыми жабрами по бокам тела (не путать с щетинками других гусениц, табл. 55: 20)?",
+                        yes: "r_paraponyx",
+                        no: "l2",
+                        table: "55"
+                    },
+                    "l2": {
+                        question: "Тело черное или темно-зеленое с черной линией вдоль спины, голова желтоватая, домик из листьев ряски (табл. 55: 19)?",
+                        yes: "r_cataclysta",
+                        no: "l3",
+                        table: "55"
+                    },
+                    "l3": {
+                        question: "Тело оливково-зеленое, голова светло-коричневая?",
+                        yes: "r_acentria",
+                        no: "l4",
+                        table: null
+                    },
+                    "l4": {
+                        question: "Тело желтовато-коричневое, голова коричневая; домик обычно плоский из двух крупных кусочков листьев (табл. 55: 18)?",
+                        yes: "l5",
+                        no: "r_unknown_lepidoptera",
+                        table: "55"
+                    },
+                    "l5": {
+                        question: "Тело с густыми длинными щетинками, с темной линией вдоль спины?",
+                        yes: "r_nymphula",
+                        no: "r_elophila",
+                        table: null
+                    }
+                },
+                results: {
+                    "r_paraponyx": {
+                        title: "Paraponyx stratiotata",
+                        description: "Гусеница мохнатая, с длинными кустистыми жабрами по бокам тела. В прудах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_cataclysta": {
+                        title: "Cataclysta lemnata",
+                        description: "Тело черное или темно-зеленое с черной линией вдоль спины, голова желтоватая, домик из листьев ряски. В прудах, обычно на ряске, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_acentria": {
+                        title: "Acentria ephemerella",
+                        description: "Тело оливково-зеленое, голова светло-коричневая. На растениях: рдестах, элодее, роголистнике, прикрываясь кусочком листа, изредка. Часть взрослых самок бабочек бескрылые и остаются в воде.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_nymphula": {
+                        title: "Nymphula stagnata",
+                        description: "Тело желтовато-коричневое, голова коричневая; домик обычно плоский из двух крупных кусочков листьев. Тело с густыми длинными щетинками, с темной линией вдоль спины. На различных растениях, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_elophila": {
+                        title: "Elophila nymphaeata",
+                        description: "Тело желтовато-коричневое, голова коричневая; домик обычно плоский из двух крупных кусочков листьев. Тело с редкими щетинками или с короткими шипиками, без темной линии вдоль спины. На различных растениях, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_unknown_lepidoptera": {
+                        title: "Бабочка (Lepidoptera), вид не определен",
+                        description: "По предоставленным признакам не удалось точно определить вид. Возможно, это наземная гусеница, попавшая в воду случайно, или вид, не включенный в данный определитель.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            }
+        };
+
+        // Переменные состояния
+        let currentQuestionId = null;
+        let currentSection = "main"; // main или lepidoptera
+        let history = [];
+        let answerHistory = [];
+        let stepCounter = 1;
+
+        // Элементы DOM
+        const startContainer = document.getElementById('startContainer');
+        const mainContent = document.getElementById('mainContent');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const questionText = document.getElementById('questionText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        const tableContainer = document.getElementById('tableContainer');
+        const animalContainer = document.getElementById('animalContainer');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const toHubBtn = document.getElementById('toHubBtn');
+        const hubBtn = document.getElementById('hubBtn');
+        const answerButtons = document.getElementById('answerButtons');
+        const continueButtons = document.getElementById('continueButtons');
+        const specializedButtons = document.getElementById('specializedButtons');
+        const specializedButtonsGrid = document.getElementById('specializedButtonsGrid');
+        const specializedNote = document.getElementById('specializedNote');
+        const stepCountElement = document.getElementById('stepCount');
+        const historyList = document.getElementById('historyList');
+        const mainImage = document.getElementById('mainImage');
+        const genieQuestionImage = document.getElementById('genieQuestionImage');
+        const genieResultImage = document.getElementById('genieResultImage');
+        const startBtn = document.getElementById('startBtn');
+        const currentSectionElement = document.getElementById('currentSection');
+
+        // Функция для открытия полноэкранного режима изображения
+        function openFullscreenImage(src, alt) {
+            const overlay = document.createElement('div');
+            overlay.className = 'fullscreen-overlay';
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.style.maxWidth = '95%';
+            imgContainer.style.maxHeight = '95%';
+            imgContainer.style.display = 'flex';
+            imgContainer.style.flexDirection = 'column';
+            imgContainer.style.alignItems = 'center';
+            
+            const fullImg = document.createElement('img');
+            fullImg.src = src;
+            fullImg.alt = alt;
+            fullImg.className = 'fullscreen-image';
+            
+            const caption = document.createElement('div');
+            caption.className = 'fullscreen-caption';
+            caption.textContent = alt;
+            
+            const hint = document.createElement('div');
+            hint.className = 'fullscreen-hint';
+            hint.textContent = '(кликните в любом месте для закрытия)';
+            
+            imgContainer.appendChild(fullImg);
+            imgContainer.appendChild(caption);
+            imgContainer.appendChild(hint);
+            overlay.appendChild(imgContainer);
+            document.body.appendChild(overlay);
+            
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+            };
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function closeOnEscape(event) {
+                if (event.key === 'Escape') {
+                    if (document.querySelector('.fullscreen-overlay')) {
+                        document.body.removeChild(overlay);
+                        document.removeEventListener('keydown', closeOnEscape);
+                    }
+                }
+            });
+        }
+
+        // Функция проверки существования файла
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Функция создания изображения таблицы
+        function createTableImage(tableNumber) {
+            const imgPath = `images/table${tableNumber}.png`;
+            
+            checkImageExists(imgPath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imgPath;
+                    img.alt = `Таблица ${tableNumber}`;
+                    img.className = 'table-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imgPath, `Таблица ${tableNumber}`);
+                    };
+                    
+                    tableContainer.innerHTML = '';
+                    tableContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `Таблица ${tableNumber} • Кликните для увеличения`;
+                    tableContainer.appendChild(caption);
+                } else {
+                    tableContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Таблица ${tableNumber} временно недоступна</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция создания изображения животного
+        function createAnimalImage(imagePath, altText) {
+            if (!imagePath) {
+                animalContainer.innerHTML = '';
+                return;
+            }
+            
+            checkImageExists(imagePath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imagePath;
+                    img.alt = altText;
+                    img.className = 'animal-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imagePath, altText);
+                    };
+                    
+                    animalContainer.innerHTML = '';
+                    animalContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `${altText} • Кликните для увеличения`;
+                    animalContainer.appendChild(caption);
+                } else {
+                    animalContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Изображение ${altText} не найдено</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция обновления истории
+        function updateHistoryDisplay() {
+            if (answerHistory.length === 0) {
+                historyList.innerHTML = "Пока здесь пусто... Начните отвечать на вопросы!";
+                return;
+            }
+            
+            let historyHtml = '';
+            answerHistory.forEach((item, index) => {
+                const questionText = item.question.length > 60 ? 
+                    item.question.substring(0, 60) + '...' : item.question;
+                
+                const answerClass = item.answer === 'ДА' ? 'history-answer' : 'history-answer no';
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div class="history-question">
+                            <strong>${index + 1}.</strong> ${questionText}
+                        </div>
+                        <div class="${answerClass}">${item.answer}</div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = historyHtml;
+        }
+
+        // Функция создания кнопок для специализированных определителей
+        function createSpecializedButtons(specializedLinks) {
+            specializedButtonsGrid.innerHTML = '';
+            
+            if (!specializedLinks || specializedLinks.length === 0) {
+                specializedButtons.classList.add('hidden');
+                return;
+            }
+            
+            specializedLinks.forEach(linkData => {
+                const button = document.createElement('button');
+                button.className = 'specialized-btn';
+                button.innerHTML = `${linkData.icon || ''} ${linkData.text}`;
+                
+                button.onclick = function() {
+                    window.location.href = linkData.link;
+                };
+                
+                specializedButtonsGrid.appendChild(button);
+            });
+            
+            specializedButtons.classList.remove('hidden');
+        }
+
+        // Функция обновления отображения
+        function updateDisplay() {
+            stepCountElement.textContent = stepCounter;
+            
+            // Определяем название текущего раздела для отображения
+            let sectionName = "Определение отряда";
+            if (currentSection === "lepidoptera") sectionName = "Определение бабочек (Lepidoptera)";
+            currentSectionElement.textContent = sectionName;
+            
+            // Очищаем контейнеры
+            tableContainer.innerHTML = '';
+            animalContainer.innerHTML = '';
+            
+            // Скрываем все дополнительные кнопки
+            specializedButtons.classList.add('hidden');
+            specializedNote.classList.add('hidden');
+            continueButtons.classList.add('hidden');
+            
+            // Определяем текущий раздел данных
+            let currentData = determinatorData[currentSection];
+            
+            // Проверяем, находимся ли мы на результате
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                
+                // Показываем результат
+                questionContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                
+                // Показываем изображение животного (если есть)
+                createAnimalImage(result.animalImage, result.title);
+                
+                // Если результат промежуточный и есть переход к следующему разделу
+                if (result.isIntermediate && result.next) {
+                    continueButtons.classList.remove('hidden');
+                } else {
+                    answerButtons.classList.add('hidden');
+                }
+                
+                // Проверяем, нужен ли переход к специализированному определителю
+                if (result.needsSpecialized && result.specializedLinks) {
+                    specializedNote.classList.remove('hidden');
+                    createSpecializedButtons(result.specializedLinks);
+                }
+            } 
+            else if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Показываем вопрос
+                questionContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                questionText.textContent = question.question;
+                
+                // Показываем таблицу (если есть)
+                if (question.table) {
+                    createTableImage(question.table);
+                } else {
+                    // Если таблицы нет, но это не результат - показываем джинна
+                    const genieImg = document.querySelector('#genieQuestionImage');
+                    if (genieImg) genieImg.style.display = 'block';
+                }
+                
+                answerButtons.classList.remove('hidden');
+            }
+            
+            // Обновляем историю
+            updateHistoryDisplay();
+        }
+
+        // Функция начала определения
+        function startDetermination() {
+            currentSection = "main";
+            currentQuestionId = determinatorData.main.start;
+            history = [];
+            answerHistory = [];
+            stepCounter = 1;
+            
+            startContainer.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            updateDisplay();
+        }
+
+        // Обработчики событий
+        startBtn.addEventListener('click', startDetermination);
+
+        hubBtn.addEventListener('click', function() {
+            window.location.href = 'hubworld.html';
+        });
+
+        toHubBtn.addEventListener('click', function() {
+            window.location.href = 'hubworld.html';
+        });
+
+        yesBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'ДА'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.yes;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел (для бабочек)
+                if (currentQuestionId === "lepidoptera_start") {
+                    currentSection = "lepidoptera";
+                    currentQuestionId = determinatorData.lepidoptera.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        noBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'НЕТ'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.no;
+                stepCounter++;
+                
+                updateDisplay();
+            }
+        });
+
+        continueBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                if (result && result.next) {
+                    history.push({questionId: currentQuestionId, section: currentSection});
+                    
+                    // Если результат указывает на другой раздел
+                    if (result.next === "lepidoptera_start") {
+                        currentSection = "lepidoptera";
+                        currentData = determinatorData[currentSection];
+                        currentQuestionId = currentData.start;
+                    } else {
+                        currentQuestionId = result.next;
+                    }
+                    
+                    stepCounter++;
+                    updateDisplay();
+                }
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            if (history.length > 0 && answerHistory.length > 0) {
+                // Удаляем последний ответ из истории
+                answerHistory.pop();
+                
+                const previous = history.pop();
+                currentQuestionId = previous.questionId;
+                currentSection = previous.section;
+                stepCounter--;
+                updateDisplay();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите начать заново? Вся история ответов будет очищена.')) {
+                startDetermination();
+            }
+        });
+
+        // Добавляем возможность увеличения изображений по клику
+        mainImage.onclick = function() {
+            openFullscreenImage('images/table31.png', 'Таблица 31: Внешнее строение насекомых');
+        };
+        
+        genieQuestionImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн задаёт вопрос');
+        };
+        
+        genieResultImage.onclick = function() {
+            openFullscreenImage('images/genie2.png', 'Джинн радуется результату');
+        };
+
+        // Управление с клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (startContainer.classList.contains('hidden')) {
+                switch(event.key) {
+                    case 'y':
+                    case 'Y':
+                    case 'д':
+                    case 'Д':
+                    case ' ':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            yesBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'n':
+                    case 'N':
+                    case 'н':
+                    case 'Н':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            noBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'c':
+                    case 'C':
+                    case 'ц':
+                    case 'Ц':
+                    case 'Enter':
+                        if (!continueButtons.classList.contains('hidden')) {
+                            continueBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                    case 'Backspace':
+                        backBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'Escape':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'r':
+                    case 'R':
+                    case 'к':
+                    case 'К':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'f':
+                    case 'F':
+                    case 'а':
+                    case 'А':
+                        // Быстрое открытие полноэкранного режима для текущего изображения
+                        const currentTableImg = document.querySelector('.table-image');
+                        const currentAnimalImg = document.querySelector('.animal-image');
+                        const currentGenieImg = document.querySelector('.genie-image');
+                        
+                        if (currentTableImg && currentTableImg.style.display !== 'none') {
+                            openFullscreenImage(currentTableImg.src, currentTableImg.alt);
+                            event.preventDefault();
+                        } else if (currentAnimalImg && currentAnimalImg.style.display !== 'none') {
+                            openFullscreenImage(currentAnimalImg.src, currentAnimalImg.alt);
+                            event.preventDefault();
+                        } else if (currentGenieImg && currentGenieImg.style.display !== 'none') {
+                            openFullscreenImage(currentGenieImg.src, currentGenieImg.alt);
+                            event.preventDefault();
+                        }
+                        break;
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                startBtn.click();
+                event.preventDefault();
+            }
+        });
+
+        // Предзагрузка основных изображений
+        const preloadImages = [
+            'images/table31.png',
+            'images/table32.png',
+            'images/table55.png',
+            'images/genie1.png',
+            'images/genie2.png',
+            'images/diptera_pupae.png',
+            'images/diptera_larvae.png',
+            'images/lepidoptera.png',
+            'images/trichoptera.png',
+            'images/heteroptera.png',
+            'images/coleoptera_imago.png',
+            'images/coleoptera_larvae.png',
+            'images/ephemeroptera.png',
+            'images/plecoptera.png',
+            'images/odonata.png',
+            'images/neuroptera.png',
+            'images/megaloptera.png'
+        ];
+
+        preloadImages.forEach(function(src) {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Инициализация
+        console.log("Определитель насекомых (Insecta) загружен. Нажмите 'Начать определение отряда!'");
+    </script>
+</body>
+</html>

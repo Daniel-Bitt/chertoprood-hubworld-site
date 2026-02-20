@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определитель стрекоз (Odonata) по М.В. Чертопруду</title>
+    <style>
+        /* Стили как в insecta.html, но с синей темой стрекоз */
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .author-photo {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .author-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .memorial-text {
+            font-size: 24px;
+            color: #2c3e50;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #1565c0;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(21, 101, 192, 0.4);
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(21, 101, 192, 0.6);
+        }
+        
+        .question-box, .result-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            position: relative;
+            border-left: 6px solid #1565c0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-box {
+            border-left-color: #27ae60;
+            background: linear-gradient(to right, #e8f5e9, #d4edda);
+        }
+        
+        .genie-image {
+            width: 300px;
+            height: 225px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .genie-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .table-image {
+            max-width: 95%;
+            max-height: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .table-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .animal-image {
+            max-width: 95%;
+            max-height: 350px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animal-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+        }
+        
+        .no-btn { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b); 
+            color: white; 
+        }
+        
+        .continue-btn { 
+            background: linear-gradient(135deg, #3498db, #2980b9); 
+            color: white; 
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #f39c12, #e67e22); 
+            color: white; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+            color: white; 
+        }
+        
+        .hub-btn {
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            color: white;
+        }
+        
+        .specialized-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .order-btn {
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .result-title {
+            color: #27ae60;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #34495e;
+        }
+        
+        .step-counter {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .genie-speech {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #f1c40f;
+        }
+        
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 15px 15px 0;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .genie-speech:before {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 16px 16px 0;
+            border-color: #f1c40f transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .history-panel {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #1565c0;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-question {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .history-answer {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .history-answer.no {
+            color: #e74c3c;
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .intro-text {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #1565c0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .intro-text h3 {
+            margin-top: 0;
+            color: #0d47a1;
+        }
+        
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            border-color: #1565c0;
+            box-shadow: 0 8px 20px rgba(21, 101, 192, 0.2);
+        }
+        
+        .order-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .order-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .order-description {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .info-note {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0288d1;
+            font-size: 16px;
+        }
+        
+        .specialized-note {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .specialized-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .author-photo {
+                max-width: 90%;
+                max-height: 400px;
+            }
+            
+            .genie-image {
+                width: 250px;
+                height: 188px;
+            }
+            
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            .history-item {
+                flex-direction: column;
+            }
+            
+            .history-question {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+            
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .genie-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .author-photo {
+                max-width: 95%;
+                max-height: 350px;
+            }
+        }
+        
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .fullscreen-image {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid white;
+        }
+        
+        .fullscreen-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .fullscreen-hint {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="startContainer" class="start-screen">
+            <img src="images/odonata_main.png" alt="Стрекозы (Odonata)" class="author-photo" id="mainImage">
+            <div class="memorial-text">
+                Определитель стрекоз (Odonata)
+            </div>
+            
+            <div class="intro-text">
+                <h3>🦋 Отряд СТРЕКОЗЫ (Odonata)</h3>
+                <p>Стрекозы – крупные хищные насекомые с наземными хорошо летающими взрослыми особями и водными личинками. Личинки их также хищные, но довольно малоподвижны и охотятся главным образом из засады на мелких подвижных беспозвоночных (личинок поденок, двукрылых, жуков, планктонных рачков и т.п.).</p>
+                <p>Большая часть видов тяготеет к зарослям водных растений в стоячих и слабопроточных водах, меньшая часть видов предпочитает реки.</p>
+                <p>Личинок стрекоз отличает от всех других насекомых <strong>маска</strong> – сильно разросшаяся нижняя губа, которая способна выбрасываться далеко вперед и хватать добычу. В покое маска располагается под головой, но всегда хорошо заметна снизу.</p>
+                <div class="info-note">
+                    <strong>Структура определителя:</strong> Сначала определите подотряд и семейство стрекозы, затем для некоторых семейств можно определить род или вид. Для определения используйте таблицы 33-36.
+                </div>
+            </div>
+            
+            <button class="start-button" id="startBtn">НАЧАТЬ ОПРЕДЕЛЕНИЕ СЕМЕЙСТВ</button>
+            <button class="hub-btn" id="hubBtn" style="margin-top: 20px;">← ВЕРНУТЬСЯ К ОПРЕДЕЛИТЕЛЮ НАСЕКОМЫХ</button>
+        </div>
+        
+        <!-- Основной интерфейс определителя (скрыт до старта) -->
+        <div id="mainContent" class="hidden">
+            <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 32px;">
+                🦋 Определитель стрекоз (Odonata)
+            </h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-style: italic; font-size: 18px;">
+                По методике М.В. Чертопруда и Е.С. Чертопруд • Версия 1.0
+            </p>
+            
+            <div class="step-counter">
+                Шаг: <span id="stepCount">1</span> • <span id="currentSection">Определение семейств</span>
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel">
+                <div class="history-title" id="historyTitle">История определения:</div>
+                <div id="historyList">Пока здесь пусто...</div>
+            </div>
+            
+            <!-- Контейнер вопроса -->
+            <div id="questionContainer" class="question-box hidden">
+                <div class="question-content">
+                    <img src="images/genie1.png" alt="Джинн задаёт вопрос" class="genie-image" id="genieQuestionImage">
+                    <div class="genie-speech">
+                        <div class="question-text" id="questionText">Загрузка вопроса...</div>
+                    </div>
+                </div>
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Контейнер результата (для семейств и родов) -->
+            <div id="resultContainer" class="result-box hidden">
+                <div class="content-grid">
+                    <div>
+                        <img src="images/genie2.png" alt="Джинн радуется" class="genie-image" id="genieResultImage">
+                    </div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle">Результат определения</h2>
+                        <div class="result-description" id="resultDescription"></div>
+                    </div>
+                </div>
+                <div id="animalContainer"></div>
+                
+                <!-- Примечание о продолжении определения родов -->
+                <div id="specializedNote" class="specialized-note hidden">
+                    Для детального определения родов этого семейства:
+                </div>
+                
+                <!-- Сетка кнопок для специализированных определителей -->
+                <div id="specializedButtons" class="buttons hidden">
+                    <div class="specialized-buttons-grid" id="specializedButtonsGrid">
+                        <!-- Кнопки будут добавляться динамически -->
+                    </div>
+                </div>
+                
+                <!-- Кнопка продолжения для определения родов -->
+                <div class="buttons hidden" id="continueButtons">
+                    <button class="continue-btn" id="continueBtn">ПРОДОЛЖИТЬ ОПРЕДЕЛЕНИЕ РОДОВ →</button>
+                </div>
+            </div>
+            
+            <!-- Кнопки ответов -->
+            <div class="buttons" id="answerButtons">
+                <button class="yes-btn" id="yesBtn">ДА ✓</button>
+                <button class="no-btn" id="noBtn">НЕТ ✗</button>
+            </div>
+            
+            <!-- Навигационные кнопки -->
+            <div class="buttons">
+                <button class="back-btn" id="backBtn">← НАЗАД</button>
+                <button class="restart-btn" id="restartBtn">🔄 НАЧАТЬ СНАЧАЛА</button>
+                <button class="hub-btn" id="toHubBtn">← В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+            
+            <div class="copyright">
+                © 2026 • Определитель стрекоз по М.В. Чертопруду • Для образовательных целей<br>
+                Все изображения защищены авторским правом
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные определителя стрекоз (Odonata)
+        const determinatorData = {
+            // Основной ключ для определения семейств
+            main: {
+                start: "q1",
+                questions: {
+                    "q1": {
+                        question: "Личинки с тонким стройным телом и 3-мя плоскими жабрами на конце брюшка (иногда бывают оторваны, табл. 33)?",
+                        yes: "q2",
+                        no: "q5",
+                        table: "33"
+                    },
+                    "q2": {
+                        question: "Антенны с очень длинным 1-м члеником. Боковые жабры трехгранные, средняя плоская. Маска с ромбовидным вырезом. До 30 мм (табл. 33: 1)?",
+                        yes: "r_calopterygidae",
+                        no: "q3",
+                        table: "33"
+                    },
+                    "q3": {
+                        question: "Маска ложковидной формы (с длинной узкой рукояткой), либо с узкой продольной щелью спереди (табл. 33: 3, 35: 1-2). В жабрах боковые трахеи отходят под прямым углом к главной (табл. 33: 3)?",
+                        yes: "r_lestidae",
+                        no: "q4",
+                        table: "33"
+                    },
+                    "q4": {
+                        question: "Вершины боковых жабр оттянуты в длинное узкое острие, резко обособленное от остальной жабры. Четыре щетинки на внутренней стороне маски образуют поперечный ряд. До 20 мм (табл. 33: 2, 35: 6-7)?",
+                        yes: "r_platycnemididae",
+                        no: "r_coenagrionidae",
+                        table: "33"
+                    },
+                    "q5": {
+                        question: "Маска плоская с узкими боковыми лопастями, прикрывает голову только снизу (табл. 34: 1-2)?",
+                        yes: "q6",
+                        no: "q7",
+                        table: "34"
+                    },
+                    "q6": {
+                        question: "Антенны короткие, толстые, торчащие, 4-члениковые с крупным 3-м члеником (табл. 34: 1)?",
+                        yes: "r_gomphidae",
+                        no: "r_aeschnidae",
+                        table: "34"
+                    },
+                    "q7": {
+                        question: "Маска спереди с двузубчатым выростом, внешние (сходящиеся друг с другом) края боковых лопастей маски с крупными неправильными зубцами (табл. 34: 4)?",
+                        yes: "r_cordulegasteridae",
+                        no: "q8",
+                        table: "34"
+                    },
+                    "q8": {
+                        question: "Внешние края боковых лопастей маски с маленькими отчетливыми зубцами (ширина их в 2-4 раза больше высоты, табл. 34: 5). Длина задних бедер больше ширины головы. На затылке часто пара конических бугорков или шипов?",
+                        yes: "r_corduliidae",
+                        no: "r_libellulidae",
+                        table: "34"
+                    }
+                },
+                results: {
+                    "r_calopterygidae": {
+                        title: "Семейство Calopterygidae – Красотки, род Calopteryx",
+                        description: "Подотряд Zygoptera (Равнокрылые). Антенны с очень длинным 1-м члеником. Боковые жабры трехгранные, средняя плоская. Маска с ромбовидным вырезом. До 30 мм. В реках на растениях.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_lestidae": {
+                        title: "Семейство Lestidae – Лютки",
+                        description: "Подотряд Zygoptera (Равнокрылые). Маска ложковидной формы или с узкой продольной щелью спереди. В жабрах боковые трахеи отходят под прямым углом к главной.",
+                        animalImage: null,
+                        next: "lestidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_platycnemididae": {
+                        title: "Семейство Platycnemididae – Плосконожки, Platycnemis pennipes",
+                        description: "Подотряд Zygoptera (Равнокрылые). Вершины боковых жабр оттянуты в длинное узкое острие, резко обособленное от остальной жабры. Четыре щетинки на внутренней стороне маски образуют поперечный ряд. До 20 мм. В реках на грунте и растениях.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_coenagrionidae": {
+                        title: "Семейство Coenagrionidae – Стрелки",
+                        description: "Подотряд Zygoptera (Равнокрылые). Маска плавно расширяется кпереди, без продольной щели. Боковые трахеи жабр ответвляются под острым углом. Щетинки внутренней стороны маски образуют два косых боковых ряда.",
+                        animalImage: null,
+                        next: "coenagrionidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_gomphidae": {
+                        title: "Семейство Gomphidae – Дедки",
+                        description: "Подотряд Anisoptera (Разнокрылые). Маска плоская с узкими боковыми лопастями. Антенны короткие, толстые, торчащие, 4-члениковые с крупным 3-м члеником.",
+                        animalImage: null,
+                        next: "gomphidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_aeschnidae": {
+                        title: "Семейство Aeschnidae – Коромысла",
+                        description: "Подотряд Anisoptera (Разнокрылые). Маска плоская с узкими боковыми лопастями. Антенны тонкие, нитевидные, часто загнуты под глаза, 7-члениковые.",
+                        animalImage: null,
+                        next: "aeschnidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_cordulegasteridae": {
+                        title: "Семейство Cordulegasteridae – Булавобрюхи, Cordulegaster boltonii",
+                        description: "Подотряд Anisoptera (Разнокрылые). Маска вогнутая с широкими боковыми лопастями, ковшеобразная, облегает голову с боков. Маска спереди с двузубчатым выростом, внешние края боковых лопастей маски с крупными неправильными зубцами. В реках и ручьях на песке и гальке. Редок.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_corduliidae": {
+                        title: "Семейство Corduliidae – Бабки",
+                        description: "Подотряд Anisoptera (Разнокрылые). Маска вогнутая, ковшеобразная, облегает голову с боков. Внешние края боковых лопастей маски с маленькими отчетливыми зубцами (ширина их в 2-4 раза больше высоты). Длина задних бедер больше ширины головы. На затылке часто пара конических бугорков или шипов.",
+                        animalImage: null,
+                        next: "corduliidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_libellulidae": {
+                        title: "Семейство Libellulidae – Настоящие Стрекозы",
+                        description: "Подотряд Anisoptera (Разнокрылые). Маска вогнутая, ковшеобразная, облегает голову с боков. Внешние края боковых лопастей с неясными надрезами (ширина их в 5-10 раз больше высоты). Задние бедра примерно равны ширине головы. Парных бугорков на затылке не бывает.",
+                        animalImage: null,
+                        next: "libellulidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    }
+                }
+            },
+            
+            // Семейство Lestidae - Лютки
+            lestidae: {
+                start: "l1",
+                questions: {
+                    "l1": {
+                        question: "Маска постепенно расширяется кпереди, с узкой продольной щелью спереди (табл. 35: 2); задним концом в покое маска достигает основания средних ног?",
+                        yes: "r_sympecma",
+                        no: "r_lestes",
+                        table: "35"
+                    }
+                },
+                results: {
+                    "r_sympecma": {
+                        title: "Семейство Lestidae, род Sympecma",
+                        description: "Маска постепенно расширяется кпереди, с узкой продольной щелью спереди; задним концом в покое маска достигает основания средних ног. В зарослях стоячих и слабопроточных водоемов, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_lestes": {
+                        title: "Семейство Lestidae, род Lestes",
+                        description: "Маска ложковидной формы: с длинной узкой рукояткой, резко расширяется у переднего конца (табл. 35: 1); в покое достигает основания задних ног. В стоячих водоемах на растениях, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Coenagrionidae – Стрелки
+            coenagrionidae: {
+                start: "c1",
+                questions: {
+                    "c1": {
+                        question: "Жабры с поперечным швом, иногда слабо заметным; ему соответствует излом на краях жабры (табл. 35: 14-15)?",
+                        yes: "c2",
+                        no: "c3",
+                        table: "35"
+                    },
+                    "c2": {
+                        question: "Боковые трахеи в жабрах на концах гроздьевидно ветвятся и видны как темные пятна (табл. 35: 13). До 30 мм?",
+                        yes: "r_erythromma",
+                        no: "r_coenagrion",
+                        table: "35"
+                    },
+                    "c3": {
+                        question: "Жаберные пластинки непрозрачные, трахеи на них почти незаметны, волосков по краям нет. Длина жабр превосходит ширину в 2-3 раза (табл. 35: 10). До 19 мм?",
+                        yes: "r_pyrrhosoma",
+                        no: "c4",
+                        table: "35"
+                    },
+                    "c4": {
+                        question: "Маска на внутренней стороне с одной парой щетинок; иногда их нет (табл. 35: 4, 11)?",
+                        yes: "r_nehalennia",
+                        no: "c5",
+                        table: "35"
+                    },
+                    "c5": {
+                        question: "Жабры с 1-3 косыми темными полосами у середины; края их в вершинной половине с короткими (не больше половины ширины самой жабры) волосками (табл. 35: 12). До 20 мм?",
+                        yes: "r_enallagma",
+                        no: "r_ischnura",
+                        table: "35"
+                    }
+                },
+                results: {
+                    "r_erythromma": {
+                        title: "Erythromma najas",
+                        description: "Жабры с поперечным швом. Боковые трахеи в жабрах на концах гроздьевидно ветвятся и видны как темные пятна. До 30 мм. В зарослях различных водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_coenagrion": {
+                        title: "Род Coenagrion",
+                        description: "Жабры с поперечным швом. Трахеи в жабрах не образуют темных гроздьевидных разветвлений. До 16-25 мм. В зарослях различных водоемов, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_pyrrhosoma": {
+                        title: "Pyrrhosoma nymphula",
+                        description: "Жабры без поперечного шва. Жаберные пластинки непрозрачные, трахеи на них почти незаметны, волосков по краям нет. Длина жабр превосходит ширину в 2-3 раза. До 19 мм. В тихих ручьях и речках, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_nehalennia": {
+                        title: "Nehalennia speciosa",
+                        description: "Жабры без поперечного шва. Маска на внутренней стороне с одной парой щетинок; иногда их нет. В заросших стоячих водоемах, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_enallagma": {
+                        title: "Enallagma cyathigerum",
+                        description: "Жабры без поперечного шва. Жабры с 1-3 косыми темными полосами у середины; края их в вершинной половине с короткими волосками (не больше половины ширины самой жабры). До 20 мм. В зарослях стоячих водоемов, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ischnura": {
+                        title: "Род Ischnura",
+                        description: "Жабры без поперечного шва. Жабры без поперечных полос; их края в вершинной половине покрыты длинными (примерно равными ширине жабры) волосками. До 22-26 мм. В зарослях различных водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Gomphidae – Дедки
+            gomphidae: {
+                start: "g1",
+                questions: {
+                    "g1": {
+                        question: "Зачатки крыльев расположены почти параллельно (табл. 36: 1-2). Брюшко сверху плоское, только с одним маленьким спинным шипиком на 9-м сегменте?",
+                        yes: "g2",
+                        no: "g3",
+                        table: "36"
+                    },
+                    "g2": {
+                        question: "Длина 9-го (предпоследнего) сегмента брюшка почти равна его ширине. Брюшко слабо волосатое, задние ноги короче брюшка (табл. 36: 1)?",
+                        yes: "r_stylurus",
+                        no: "r_gomphus",
+                        table: "36"
+                    },
+                    "g3": {
+                        question: "Боковые шипы на 7-9 сегментах брюшка. Спинные шипы на брюшке довольно крупные (табл. 36: 4-5). До 30 мм?",
+                        yes: "r_ophiogomphus",
+                        no: "r_onychogomphus",
+                        table: "36"
+                    }
+                },
+                results: {
+                    "r_stylurus": {
+                        title: "Stylurus flavipes",
+                        description: "Зачатки крыльев расположены почти параллельно. Брюшко сверху плоское, только с одним маленьким спинным шипиком на 9-м сегменте. Длина 9-го сегмента брюшка почти равна его ширине. Брюшко слабо волосатое, задние ноги короче брюшка. В реках на илах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_gomphus": {
+                        title: "Gomphus vulgatissimus",
+                        description: "Зачатки крыльев расположены почти параллельно. Брюшко сверху плоское, только с одним маленьким спинным шипиком на 9-м сегменте. Длина 9-го сегмента почти вдвое меньше его ширины. Брюшко мохнатое, задние ноги длиннее брюшка. В реках и озерах, в иле, песке и под камнями, обычен.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ophiogomphus": {
+                        title: "Ophiogomphus serpentinus (= O.cecilia)",
+                        description: "Зачатки крыльев косо расходятся. На брюшке крупные спинные шипы или бугорки. Боковые шипы на 7-9 сегментах брюшка. Спинные шипы на брюшке довольно крупные. До 30 мм. В реках, под камнями и в песке, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_onychogomphus": {
+                        title: "Onychogomphus forcipatus",
+                        description: "Зачатки крыльев косо расходятся. На брюшке крупные спинные шипы или бугорки. Боковые шипы на 6-9 сегментах брюшка. Спинные шипы на брюшке низкие, тупые. До 25 мм. В реках, под камнями и в песке, довольно часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Aeschnidae – Коромысла
+            aeschnidae: {
+                start: "a1",
+                questions: {
+                    "a1": {
+                        question: "Глаза составляют около 1/3 длины головы, узкие. На 9-м сегменте брюшка небольшой спинной шип (табл. 36: 8-9)?",
+                        yes: "r_brachytron",
+                        no: "a2",
+                        table: "36"
+                    },
+                    "a2": {
+                        question: "Боковые шипы на 6-9 сегментах брюшка. Длина глаз меньше ширины (табл. 36: 10-11). До 34-54 мм?",
+                        yes: "r_aeschna",
+                        no: "r_anax",
+                        table: "36"
+                    }
+                },
+                results: {
+                    "r_brachytron": {
+                        title: "Brachytron pratense",
+                        description: "Глаза составляют около 1/3 длины головы, узкие. На 9-м сегменте брюшка небольшой спинной шип. В стоячих и слабопроточных водоемах, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_aeschna": {
+                        title: "Род Aeschna",
+                        description: "Глаза большие, составляют более половины длины головы. Боковые шипы на 6-9 сегментах брюшка. Длина глаз меньше ширины. До 34-54 мм. В различных стоячих, реже в проточных водоемах на растениях, корягах и детрите, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_anax": {
+                        title: "Род Anax",
+                        description: "Глаза большие, составляют более половины длины головы. Боковые шипы на 7-9 сегментах брюшка. Длина глаз немного больше ширины (смотреть сверху). До 59 мм. В зарослях различных водоемов, редко (к югу чаще).",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Corduliidae – Бабки
+            corduliidae: {
+                start: "cd1",
+                questions: {
+                    "cd1": {
+                        question: "На затылке два конических бугорка или шипа?",
+                        yes: "cd2",
+                        no: "cd3",
+                        table: null
+                    },
+                    "cd2": {
+                        question: "Боковые шипы 9-го сегмента брюшка доходят до вершины анальной пирамиды (табл. 36: 14). Шипы на затылке крупные и острые. До 31 мм?",
+                        yes: "r_epitheca",
+                        no: "r_somatochlora_metallica",
+                        table: "36"
+                    },
+                    "cd3": {
+                        question: "Бедра задних ног не доходят далее 7-го сегмента брюшка. Спинные шипы брюшка крупные и острые, боковые шипы 9-го сегмента также длинные (табл. 36: 17). До 21 мм?",
+                        yes: "r_somatochlora_flavomaculata",
+                        no: "r_cordulia",
+                        table: "36"
+                    }
+                },
+                results: {
+                    "r_epitheca": {
+                        title: "Epitheca bimaculata",
+                        description: "На затылке два конических бугорка или шипа. Боковые шипы 9-го сегмента брюшка доходят до вершины анальной пирамиды. Шипы на затылке крупные и острые. До 31 мм. В стоячих и слабопроточных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_somatochlora_metallica": {
+                        title: "Somatochlora metallica",
+                        description: "На затылке два конических бугорка или шипа. Боковые шипы 9-го сегмента брюшка не доходят до вершины анальной пирамиды. На затылке у молодых личинок высокие шипы, у крупных – низкие и тупые бугорки. До 24 мм. В реках, озерах и прудах на мягких грунтах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_somatochlora_flavomaculata": {
+                        title: "Somatochlora flavomaculata",
+                        description: "Затылок без парных бугорков или шипов. Бедра задних ног не доходят далее 7-го сегмента брюшка. Спинные шипы брюшка крупные и острые, боковые шипы 9-го сегмента также длинные. До 21 мм. В реках, озерах и прудах, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_cordulia": {
+                        title: "Cordulia aenea",
+                        description: "Затылок без парных бугорков или шипов. Задние бедра доходят до 8-го сегмента брюшка. Спинные шипы брюшка маленькие и тупые, боковые шипы 9-го сегмента короткие и острые. До 24 мм. В стоячих водоемах на растениях, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Libellulidae – Настоящие Стрекозы
+            libellulidae: {
+                start: "li1",
+                questions: {
+                    "li1": {
+                        question: "Тело волосатое. Глаза маленькие, составляют около трети длины головы; антенны отходят заметно впереди от глаз (табл. 36: 18). Ноги относительно короткие, массивные?",
+                        yes: "li2",
+                        no: "li3",
+                        table: "36"
+                    },
+                    "li2": {
+                        question: "Спинные шипы расположены на 3(4)-8, иногда и на 9-м сегментах брюшка (табл. 36: 22-23). До 23-28 мм?",
+                        yes: "r_libellula",
+                        no: "r_orthetrum",
+                        table: "36"
+                    },
+                    "li3": {
+                        question: "Ширина затылка примерно равна длине глаз (см. сверху), затылок закруглен сзади. Глаза слабо выдаются за внешние края головы (табл. 36: 20). На 7-м и 8-м сегментах брюшка небольшие спинные шипы, не превышающие трети длины следующего сегмента (табл. 36: 24-25). До 15-19 мм?",
+                        yes: "r_sympetrum",
+                        no: "r_leucorrhinia",
+                        table: "36"
+                    }
+                },
+                results: {
+                    "r_libellula": {
+                        title: "Род Libellula",
+                        description: "Тело волосатое. Глаза маленькие, составляют около трети длины головы; антенны отходят заметно впереди от глаз. Ноги относительно короткие, массивные. Спинные шипы расположены на 3(4)-8, иногда и на 9-м сегментах брюшка. До 23-28 мм. В стоячих и слабопроточных водоемах в илу и детрите.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_orthetrum": {
+                        title: "Orthetrum cancellatum",
+                        description: "Тело волосатое. Глаза маленькие, составляют около трети длины головы; антенны отходят заметно впереди от глаз. Ноги относительно короткие, массивные. Спинные шипы только на 3-6 сегментах. До 17-23 мм. В различных водоемах, на грунте и растениях.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_sympetrum": {
+                        title: "Род Sympetrum",
+                        description: "Тело почти голое. Глаза составляют около половины длины головы; антенны отходят на уровне передних краев глаз. Ноги более длинные и тонкие. Ширина затылка примерно равна длине глаз, затылок закруглен сзади. Глаза слабо выдаются за внешние края головы. На 7-м и 8-м сегментах брюшка небольшие спинные шипы, не превышающие трети длины следующего сегмента. До 15-19 мм. В стоячих заросших водоемах, на иле, детрите, зарослях.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_leucorrhinia": {
+                        title: "Род Leucorrhinia",
+                        description: "Тело почти голое. Глаза составляют около половины длины головы; антенны отходят на уровне передних краев глаз. Ноги более длинные и тонкие. Ширина затылка меньше длины глаз, затылок сзади плоский, с боковыми углами. Глаза резко выдаются за внешние края головы. На 7-м и 8-м сегментах спинные шипы или большие (больше трети следующего сегмента), или отсутствуют. До 17-23 мм. В зарослях стоячих и слабопроточных заросших водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            }
+        };
+
+        // Переменные состояния
+        let currentQuestionId = null;
+        let currentSection = "main"; // main, lestidae, coenagrionidae и т.д.
+        let history = [];
+        let answerHistory = [];
+        let stepCounter = 1;
+
+        // Элементы DOM
+        const startContainer = document.getElementById('startContainer');
+        const mainContent = document.getElementById('mainContent');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const questionText = document.getElementById('questionText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        const tableContainer = document.getElementById('tableContainer');
+        const animalContainer = document.getElementById('animalContainer');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const toHubBtn = document.getElementById('toHubBtn');
+        const hubBtn = document.getElementById('hubBtn');
+        const answerButtons = document.getElementById('answerButtons');
+        const continueButtons = document.getElementById('continueButtons');
+        const specializedButtons = document.getElementById('specializedButtons');
+        const specializedButtonsGrid = document.getElementById('specializedButtonsGrid');
+        const specializedNote = document.getElementById('specializedNote');
+        const stepCountElement = document.getElementById('stepCount');
+        const historyList = document.getElementById('historyList');
+        const mainImage = document.getElementById('mainImage');
+        const genieQuestionImage = document.getElementById('genieQuestionImage');
+        const genieResultImage = document.getElementById('genieResultImage');
+        const startBtn = document.getElementById('startBtn');
+        const currentSectionElement = document.getElementById('currentSection');
+
+        // Функция для открытия полноэкранного режима изображения
+        function openFullscreenImage(src, alt) {
+            const overlay = document.createElement('div');
+            overlay.className = 'fullscreen-overlay';
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.style.maxWidth = '95%';
+            imgContainer.style.maxHeight = '95%';
+            imgContainer.style.display = 'flex';
+            imgContainer.style.flexDirection = 'column';
+            imgContainer.style.alignItems = 'center';
+            
+            const fullImg = document.createElement('img');
+            fullImg.src = src;
+            fullImg.alt = alt;
+            fullImg.className = 'fullscreen-image';
+            
+            const caption = document.createElement('div');
+            caption.className = 'fullscreen-caption';
+            caption.textContent = alt;
+            
+            const hint = document.createElement('div');
+            hint.className = 'fullscreen-hint';
+            hint.textContent = '(кликните в любом месте для закрытия)';
+            
+            imgContainer.appendChild(fullImg);
+            imgContainer.appendChild(caption);
+            imgContainer.appendChild(hint);
+            overlay.appendChild(imgContainer);
+            document.body.appendChild(overlay);
+            
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+            };
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function closeOnEscape(event) {
+                if (event.key === 'Escape') {
+                    if (document.querySelector('.fullscreen-overlay')) {
+                        document.body.removeChild(overlay);
+                        document.removeEventListener('keydown', closeOnEscape);
+                    }
+                }
+            });
+        }
+
+        // Функция проверки существования файла
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Функция создания изображения таблицы
+        function createTableImage(tableNumber) {
+            const imgPath = `images/table${tableNumber}.png`;
+            
+            checkImageExists(imgPath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imgPath;
+                    img.alt = `Таблица ${tableNumber}`;
+                    img.className = 'table-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imgPath, `Таблица ${tableNumber}`);
+                    };
+                    
+                    tableContainer.innerHTML = '';
+                    tableContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `Таблица ${tableNumber} • Кликните для увеличения`;
+                    tableContainer.appendChild(caption);
+                } else {
+                    tableContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Таблица ${tableNumber} временно недоступна</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция обновления истории
+        function updateHistoryDisplay() {
+            if (answerHistory.length === 0) {
+                historyList.innerHTML = "Пока здесь пусто... Начните отвечать на вопросы!";
+                return;
+            }
+            
+            let historyHtml = '';
+            answerHistory.forEach((item, index) => {
+                const questionText = item.question.length > 60 ? 
+                    item.question.substring(0, 60) + '...' : item.question;
+                
+                const answerClass = item.answer === 'ДА' ? 'history-answer' : 'history-answer no';
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div class="history-question">
+                            <strong>${index + 1}.</strong> ${questionText}
+                        </div>
+                        <div class="${answerClass}">${item.answer}</div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = historyHtml;
+        }
+
+        // Функция обновления отображения
+        function updateDisplay() {
+            stepCountElement.textContent = stepCounter;
+            
+            // Определяем название текущего раздела для отображения
+            let sectionName = "Определение семейств";
+            if (currentSection === "lestidae") sectionName = "Семейство Lestidae (Лютки)";
+            else if (currentSection === "coenagrionidae") sectionName = "Семейство Coenagrionidae (Стрелки)";
+            else if (currentSection === "gomphidae") sectionName = "Семейство Gomphidae (Дедки)";
+            else if (currentSection === "aeschnidae") sectionName = "Семейство Aeschnidae (Коромысла)";
+            else if (currentSection === "corduliidae") sectionName = "Семейство Corduliidae (Бабки)";
+            else if (currentSection === "libellulidae") sectionName = "Семейство Libellulidae (Настоящие стрекозы)";
+            
+            currentSectionElement.textContent = sectionName;
+            
+            // Очищаем контейнеры
+            tableContainer.innerHTML = '';
+            animalContainer.innerHTML = '';
+            
+            // Скрываем все дополнительные кнопки
+            specializedButtons.classList.add('hidden');
+            specializedNote.classList.add('hidden');
+            continueButtons.classList.add('hidden');
+            
+            // Определяем текущий раздел данных
+            let currentData = determinatorData[currentSection];
+            
+            // Проверяем, находимся ли мы на результате
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                
+                // Показываем результат
+                questionContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                
+                // Если результат промежуточный и есть переход к следующему разделу
+                if (result.isIntermediate && result.next) {
+                    continueButtons.classList.remove('hidden');
+                } else {
+                    answerButtons.classList.add('hidden');
+                }
+                
+                // Проверяем, нужен ли переход к специализированному определителю
+                if (result.needsSpecialized && result.specializedLinks) {
+                    specializedNote.classList.remove('hidden');
+                    // createSpecializedButtons(result.specializedLinks);
+                }
+            } 
+            else if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Показываем вопрос
+                questionContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                questionText.textContent = question.question;
+                
+                // Показываем таблицу (если есть)
+                if (question.table) {
+                    createTableImage(question.table);
+                } else {
+                    // Если таблицы нет, но это не результат - показываем джинна
+                    const genieImg = document.querySelector('#genieQuestionImage');
+                    if (genieImg) genieImg.style.display = 'block';
+                }
+                
+                answerButtons.classList.remove('hidden');
+            }
+            
+            // Обновляем историю
+            updateHistoryDisplay();
+        }
+
+        // Функция начала определения
+        function startDetermination() {
+            currentSection = "main";
+            currentQuestionId = determinatorData.main.start;
+            history = [];
+            answerHistory = [];
+            stepCounter = 1;
+            
+            startContainer.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            updateDisplay();
+        }
+
+        // Функция переключения на раздел определения родов
+        function switchToGenusDetermination(sectionName, startQuestionId) {
+            currentSection = sectionName;
+            currentQuestionId = startQuestionId;
+            updateDisplay();
+        }
+
+        // Обработчики событий
+        startBtn.addEventListener('click', startDetermination);
+
+        hubBtn.addEventListener('click', function() {
+            window.location.href = 'insecta.html';
+        });
+
+        toHubBtn.addEventListener('click', function() {
+            window.location.href = 'insecta.html';
+        });
+
+        yesBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'ДА'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.yes;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел (переход к определению родов)
+                const nextSectionMap = {
+                    "lestidae_start": "lestidae",
+                    "coenagrionidae_start": "coenagrionidae",
+                    "gomphidae_start": "gomphidae",
+                    "aeschnidae_start": "aeschnidae",
+                    "corduliidae_start": "corduliidae",
+                    "libellulidae_start": "libellulidae"
+                };
+                
+                if (nextSectionMap[currentQuestionId]) {
+                    currentSection = nextSectionMap[currentQuestionId];
+                    currentData = determinatorData[currentSection];
+                    currentQuestionId = currentData.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        noBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'НЕТ'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.no;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел (переход к определению родов)
+                const nextSectionMap = {
+                    "lestidae_start": "lestidae",
+                    "coenagrionidae_start": "coenagrionidae",
+                    "gomphidae_start": "gomphidae",
+                    "aeschnidae_start": "aeschnidae",
+                    "corduliidae_start": "corduliidae",
+                    "libellulidae_start": "libellulidae"
+                };
+                
+                if (nextSectionMap[currentQuestionId]) {
+                    currentSection = nextSectionMap[currentQuestionId];
+                    currentData = determinatorData[currentSection];
+                    currentQuestionId = currentData.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        continueBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                if (result && result.next) {
+                    history.push({questionId: currentQuestionId, section: currentSection});
+                    
+                    // Переключаемся на раздел определения родов
+                    const nextSectionMap = {
+                        "lestidae_start": "lestidae",
+                        "coenagrionidae_start": "coenagrionidae",
+                        "gomphidae_start": "gomphidae",
+                        "aeschnidae_start": "aeschnidae",
+                        "corduliidae_start": "corduliidae",
+                        "libellulidae_start": "libellulidae"
+                    };
+                    
+                    if (nextSectionMap[result.next]) {
+                        currentSection = nextSectionMap[result.next];
+                        currentData = determinatorData[currentSection];
+                        currentQuestionId = currentData.start;
+                    } else {
+                        currentQuestionId = result.next;
+                    }
+                    
+                    stepCounter++;
+                    updateDisplay();
+                }
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            if (history.length > 0 && answerHistory.length > 0) {
+                // Удаляем последний ответ из истории
+                answerHistory.pop();
+                
+                const previous = history.pop();
+                currentQuestionId = previous.questionId;
+                currentSection = previous.section;
+                stepCounter--;
+                updateDisplay();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите начать заново? Вся история ответов будет очищена.')) {
+                startDetermination();
+            }
+        });
+
+        // Добавляем возможность увеличения изображений по клику
+        mainImage.onclick = function() {
+            openFullscreenImage('images/odonata_main.png', 'Стрекозы (Odonata)');
+        };
+        
+        genieQuestionImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн задаёт вопрос');
+        };
+        
+        genieResultImage.onclick = function() {
+            openFullscreenImage('images/genie2.png', 'Джинн радуется результату');
+        };
+
+        // Управление с клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (startContainer.classList.contains('hidden')) {
+                switch(event.key) {
+                    case 'y':
+                    case 'Y':
+                    case 'д':
+                    case 'Д':
+                    case ' ':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            yesBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'n':
+                    case 'N':
+                    case 'н':
+                    case 'Н':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            noBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'c':
+                    case 'C':
+                    case 'ц':
+                    case 'Ц':
+                    case 'Enter':
+                        if (!continueButtons.classList.contains('hidden')) {
+                            continueBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                    case 'Backspace':
+                        backBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'Escape':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'r':
+                    case 'R':
+                    case 'к':
+                    case 'К':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'f':
+                    case 'F':
+                    case 'а':
+                    case 'А':
+                        // Быстрое открытие полноэкранного режима для текущего изображения
+                        const currentTableImg = document.querySelector('.table-image');
+                        const currentAnimalImg = document.querySelector('.animal-image');
+                        const currentGenieImg = document.querySelector('.genie-image');
+                        
+                        if (currentTableImg && currentTableImg.style.display !== 'none') {
+                            openFullscreenImage(currentTableImg.src, currentTableImg.alt);
+                            event.preventDefault();
+                        } else if (currentAnimalImg && currentAnimalImg.style.display !== 'none') {
+                            openFullscreenImage(currentAnimalImg.src, currentAnimalImg.alt);
+                            event.preventDefault();
+                        } else if (currentGenieImg && currentGenieImg.style.display !== 'none') {
+                            openFullscreenImage(currentGenieImg.src, currentGenieImg.alt);
+                            event.preventDefault();
+                        }
+                        break;
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                startBtn.click();
+                event.preventDefault();
+            }
+        });
+
+        // Предзагрузка основных изображений
+        const preloadImages = [
+            'images/odonata_main.png',
+            'images/table33.png',
+            'images/table34.png',
+            'images/table35.png',
+            'images/table36.png',
+            'images/genie1.png',
+            'images/genie2.png'
+        ];
+
+        preloadImages.forEach(function(src) {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Инициализация
+        console.log("Определитель стрекоз (Odonata) загружен. Нажмите 'Начать определение семейств!'");
+    </script>
+</body>
+</html>

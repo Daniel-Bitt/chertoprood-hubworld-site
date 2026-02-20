@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определитель веслоногих ракообразных (Copepoda)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a237e, #283593);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .author-photo {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .author-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .memorial-text {
+            font-size: 24px;
+            color: #2c3e50;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #283593;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #283593, #1a237e);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(40, 53, 147, 0.4);
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(40, 53, 147, 0.6);
+        }
+        
+        .question-box, .result-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            position: relative;
+            border-left: 6px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-box {
+            border-left-color: #27ae60;
+            background: linear-gradient(to right, #e8f5e9, #d4edda);
+        }
+        
+        .genie-image {
+            width: 300px;
+            height: 225px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .genie-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .table-image {
+            max-width: 95%;
+            max-height: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .table-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .animal-image {
+            max-width: 95%;
+            max-height: 350px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animal-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+        }
+        
+        .no-btn { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b); 
+            color: white; 
+        }
+        
+        .continue-btn { 
+            background: linear-gradient(135deg, #3498db, #2980b9); 
+            color: white; 
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #f39c12, #e67e22); 
+            color: white; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+            color: white; 
+        }
+        
+        .hub-btn {
+            background: linear-gradient(135deg, #1a237e, #283593);
+            color: white;
+        }
+        
+        .specialized-btn {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .result-title {
+            color: #27ae60;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #34495e;
+        }
+        
+        .step-counter {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .genie-speech {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #f1c40f;
+        }
+        
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 15px 15px 0;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .genie-speech:before {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 16px 16px 0;
+            border-color: #f1c40f transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .history-panel {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-question {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .history-answer {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .history-answer.no {
+            color: #e74c3c;
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .copepoda-intro {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #283593;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .copepoda-intro h3 {
+            margin-top: 0;
+            color: #1a237e;
+        }
+        
+        .specialized-note {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #9b59b6;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .specialized-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .info-note {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .author-photo {
+                max-width: 90%;
+                max-height: 400px;
+            }
+            
+            .genie-image {
+                width: 250px;
+                height: 188px;
+            }
+            
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            .history-item {
+                flex-direction: column;
+            }
+            
+            .history-question {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .genie-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .author-photo {
+                max-width: 95%;
+                max-height: 350px;
+            }
+        }
+        
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .fullscreen-image {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid white;
+        }
+        
+        .fullscreen-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .fullscreen-hint {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="startContainer" class="start-screen">
+            <img src="images/genie1.png" alt="Джинн определителя веслоногих" class="author-photo" id="authorPhoto">
+            <div class="memorial-text">
+                Специализированный определитель<br>
+                Веслоногих ракообразных (Copepoda)
+            </div>
+            
+            <div class="copepoda-intro">
+                <h3>🦐 Веслоногие ракообразные (Copepoda)</h3>
+                <p><strong>Веслоногие ракообразные</strong> распространены во всех типах водоемов, начиная от весенних луж и болот, заканчивая озерами и водохранилищами. Этот подкласс включает три отряда: Calanoida, Cyclopoida и Harpacticoida, различных как по своей морфологии, так и по экологии.</p>
+                <p>Тело веслоногих ракообразных состоит из трех отделов – головогруди, груди и брюшка. Головогрудь образована слившимися головным и первым грудным сегментами, несет две пары антенн, ротовые конечности и первую пару плавательных ног.</p>
+                <p>Большинство представителей Calanoida – фильтраторы и питаются микроводорослями, бактериями, частицами детрита. Cyclopoida в основном хищники, однако иногда потребляют микроводоросли. Среди Harpacticoida есть как хищники и трупоеды, так и виды, предпочитающие микроводоросли и детрит.</p>
+                <div class="info-note">
+                    <strong>Примечание:</strong> Данный определитель предназначен для определения материала по взрослым самкам. Для определения большинства родов и видов требуется увеличение 100-400×. Для исследования представителей группы под микроскопом их переносят на предметное стекло в каплю глицерина.
+                </div>
+            </div>
+            
+            <button class="start-button" id="startBtn">НАЧАТЬ ОПРЕДЕЛЕНИЕ!</button>
+            <button class="hub-btn" id="hubBtn" style="margin-top: 20px;">← ВЕРНУТЬСЯ К ОПРЕДЕЛИТЕЛЮ РАКООБРАЗНЫХ</button>
+        </div>
+        
+        <!-- Основной интерфейс определителя (скрыт до старта) -->
+        <div id="mainContent" class="hidden">
+            <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 32px;">
+                🦐 Определитель веслоногих (Copepoda)
+            </h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-style: italic; font-size: 18px;">
+                По методике М.В. Чертопруда и Е.С. Чертопруд • Версия 1.0
+            </p>
+            
+            <div class="step-counter">
+                Шаг: <span id="stepCount">1</span> • <span id="currentSection">Определение отрядов</span>
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel">
+                <div class="history-title" id="historyTitle">История определения:</div>
+                <div id="historyList">Пока здесь пусто...</div>
+            </div>
+            
+            <!-- Контейнер вопроса -->
+            <div id="questionContainer" class="question-box hidden">
+                <div class="question-content">
+                    <img src="images/genie1.png" alt="Джинн задаёт вопрос" class="genie-image" id="genieQuestionImage">
+                    <div class="genie-speech">
+                        <div class="question-text" id="questionText">Загрузка вопроса...</div>
+                    </div>
+                </div>
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Контейнер результата -->
+            <div id="resultContainer" class="result-box hidden">
+                <div class="content-grid">
+                    <div>
+                        <img src="images/genie2.png" alt="Джинн радуется" class="genie-image" id="genieResultImage">
+                    </div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle">Результат определения</h2>
+                        <div class="result-description" id="resultDescription"></div>
+                    </div>
+                </div>
+                <div id="animalContainer"></div>
+                
+                <!-- Примечание о сложном определении -->
+                <div id="specializedNote" class="specialized-note hidden">
+                    Для этой группы определение сложно и здесь не приводится.
+                </div>
+                
+                <!-- Кнопка продолжения -->
+                <div class="buttons hidden" id="continueButtons">
+                    <button class="continue-btn" id="continueBtn">ПРОДОЛЖИТЬ ОПРЕДЕЛЕНИЕ →</button>
+                </div>
+            </div>
+            
+            <!-- Кнопки ответов -->
+            <div class="buttons" id="answerButtons">
+                <button class="yes-btn" id="yesBtn">ДА ✓</button>
+                <button class="no-btn" id="noBtn">НЕТ ✗</button>
+            </div>
+            
+            <!-- Навигационные кнопки -->
+            <div class="buttons">
+                <button class="back-btn" id="backBtn">← НАЗАД</button>
+                <button class="restart-btn" id="restartBtn">🔄 НАЧАТЬ СНАЧАЛА</button>
+                <button class="hub-btn" id="toHubBtn">← В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+            
+            <div class="copyright">
+                © 2026 • Специализированный определитель веслоногих ракообразных • Для образовательных целей<br>
+                Все изображения защищены авторским правом
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные определителя веслоногих
+        const determinatorData = {
+            // Определение отрядов (начальный уровень)
+            orders: {
+                start: "q1",
+                questions: {
+                    "q1": {
+                        question: "Грудной сегмент, несущий первую пару плавательных ног, отделен от головного сегмента?",
+                        yes: "harpacticoida_start",
+                        no: "q2",
+                        table: "25"
+                    },
+                    "q2": {
+                        question: "Ноги пятой пары плавательного типа?",
+                        yes: "calanoida_start",
+                        no: "cyclopoida_start",
+                        table: null
+                    }
+                }
+            },
+            
+            // Отряд Harpacticoida
+            harpacticoida: {
+                start: "harpacticoida_start",
+                questions: {
+                    "harpacticoida_start": {
+                        question: "Щетинки фуркальных ветвей короткие и широкие?",
+                        yes: "r_viguierella_coeca",
+                        no: "harpacticoida_2",
+                        table: "25"
+                    },
+                    "harpacticoida_2": {
+                        question: "Щетинки фуркальных ветвей тонкие и длинные?",
+                        yes: "r_viguierella_paludosa",
+                        no: "harpacticoida_3",
+                        table: "25"
+                    },
+                    "harpacticoida_3": {
+                        question: "Туловище длинное, тонкое, цилиндрическое. Длина сегментов груди и брюшка примерно равна ширине?",
+                        yes: "r_parastenocaris",
+                        no: "harpacticoida_4",
+                        table: "25"
+                    },
+                    "harpacticoida_4": {
+                        question: "Обе ветви плавательных ног трехчлениковые?",
+                        yes: "r_nitocrella",
+                        no: "r_canthocamptidae",
+                        table: "25"
+                    }
+                },
+                results: {
+                    "r_viguierella_coeca": {
+                        title: "Отряд Harpacticoida, сем. Viguierellidae, Viguierella coeca",
+                        description: "Грудной сегмент, несущий первую пару плавательных ног, отделен от головного сегмента. Щетинки фуркальных ветвей короткие и широкие. В заболоченных озерах и болотах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_viguierella_paludosa": {
+                        title: "Отряд Harpacticoida, сем. Viguierellidae, Viguierella paludosa",
+                        description: "Грудной сегмент, несущий первую пару плавательных ног, отделен от головного сегмента. Щетинки фуркальных ветвей тонкие и длинные. В заболоченных озерах и болотах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_parastenocaris": {
+                        title: "Отряд Harpacticoida, сем. Parastenocaridae, Parastenocaris brevipes",
+                        description: "Грудной сегмент, несущий первую пару плавательных ног, слит с головой. Туловище длинное, тонкое, цилиндрическое. Длина сегментов груди и брюшка примерно равна ширине. В заболоченных озерах и болотах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_nitocrella": {
+                        title: "Отряд Harpacticoida, сем. Ameiridae, Nitocrella hibernica",
+                        description: "Грудной сегмент, несущий первую пару плавательных ног, слит с головой. Туловище относительно широкое, обычно заметно сужается к концу. Обе ветви плавательных ног трехчлениковые. В реках и озерах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_canthocamptidae": {
+                        title: "Отряд Harpacticoida, сем. Canthocamptidae",
+                        description: "Грудной сегмент, несущий первую пару плавательных ног, слит с головой. Туловище относительно широкое, обычно заметно сужается к концу. Как минимум внутренняя ветвь четвертой пары плавательных ног двучлениковая. В различных водоемах, несколько десятков видов. Определение сложное, здесь не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    }
+                }
+            },
+            
+            // Отряд Cyclopoida (семейство Cyclopidae - Циклопы)
+            cyclopoida: {
+                start: "cyclopoida_start",
+                questions: {
+                    "cyclopoida_start": {
+                        question: "Последний членик пятой пары ног с тремя придатками?",
+                        yes: "cyclopoida_2",
+                        no: "cyclopoida_6",
+                        table: "25"
+                    },
+                    "cyclopoida_2": {
+                        question: "Ноги пятой пары одночлениковые?",
+                        yes: "cyclopoida_3",
+                        no: "macrocyclops_start",
+                        table: "25"
+                    },
+                    "cyclopoida_3": {
+                        question: "Ноги пятой пары отделены швом от туловища?",
+                        yes: "cyclopoida_4",
+                        no: "r_ectocyclops",
+                        table: "25"
+                    },
+                    "cyclopoida_4": {
+                        question: "Концевой край членика пятой пары ног угловатый, средний придаток прикрепляется на возвышении?",
+                        yes: "cyclopoida_5",
+                        no: "r_paracyclops",
+                        table: "25"
+                    },
+                    "cyclopoida_5": {
+                        question: "Внешний край фуркальных ветвей с рядом шипиков?",
+                        yes: "r_eucyclops",
+                        no: "r_tropocyclops",
+                        table: "26"
+                    },
+                    "cyclopoida_6": {
+                        question: "Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые?",
+                        yes: "cyclopoida_7",
+                        no: "cyclopoida_12",
+                        table: "25"
+                    },
+                    "cyclopoida_7": {
+                        question: "Последний членик пятой пары ног с двумя длинными щетинками?",
+                        yes: "cyclopoida_8",
+                        no: "cyclopoida_9",
+                        table: "26"
+                    },
+                    "cyclopoida_8": {
+                        question: "Одна из щетинок последнего членика пятой пары ног сидит на его вершине, а другая ближе к середине членика?",
+                        yes: "r_mesocyclops",
+                        no: "thermocyclops_start",
+                        table: "26"
+                    },
+                    "cyclopoida_9": {
+                        question: "У основания щетинки на вершине последнего членика пятой пары ног находится группа мелких шипиков. Фуркальные ветви с продольной складкой на спинной стороне?",
+                        yes: "r_cyclops",
+                        no: "cyclopoida_10",
+                        table: "26"
+                    },
+                    "cyclopoida_10": {
+                        question: "Шип последнего членика пятой пары ног прикреплен на его вершине, длина шипа не менее чем в полтора раза превышает ширину членика?",
+                        yes: "r_diacyclops",
+                        no: "cyclopoida_11",
+                        table: "26"
+                    },
+                    "cyclopoida_11": {
+                        question: "Внутренний край фуркальных ветвей покрыт волосками?",
+                        yes: "megacyclops_start",
+                        no: "acanthocyclops_start",
+                        table: "27"
+                    },
+                    "cyclopoida_12": {
+                        question: "Боковая щетинка фуркальных ветвей располагается близко к середине внешнего края?",
+                        yes: "metacyclops_start",
+                        no: "cyclopoida_13",
+                        table: "27"
+                    },
+                    "cyclopoida_13": {
+                        question: "Средняя внутренняя щетинка фуркальных ветвей короткая, не более чем в три раза длиннее боковой внутренней щетинки?",
+                        yes: "r_criptocyclops",
+                        no: "r_microcyclops",
+                        table: "27"
+                    }
+                },
+                results: {
+                    "r_ectocyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, Ectocyclops phaleratus",
+                        description: "Последний членик пятой пары ног с тремя придатками. Ноги пятой пары одночлениковые. Ноги пятой пары в виде широких пластинок, не отчлененных от туловища. На дне болотистых водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_paracyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, род Paracyclops",
+                        description: "Последний членик пятой пары ног с тремя придатками. Ноги пятой пары одночлениковые. Ноги пятой пары отделены швом от туловища. Концевой край членика пятой пары ног относительно ровный, все придатки расположены на одной линии. В зарослях различных водоемов. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_eucyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, род Eucyclops",
+                        description: "Последний членик пятой пары ног с тремя придатками. Ноги пятой пары одночлениковые. Ноги пятой пары отделены швом от туловища. Концевой край членика пятой пары ног угловатый, средний придаток прикрепляется на возвышении. Внешний край фуркальных ветвей с рядом шипиков. В зарослях макрофитов различных водоемов. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_tropocyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, Tropocyclops prasinus",
+                        description: "Последний членик пятой пары ног с тремя придатками. Ноги пятой пары одночлениковые. Ноги пятой пары отделены швом от туловища. Концевой край членика пятой пары ног угловатый, средний придаток прикрепляется на возвышении. Внешний край фуркальных ветвей гладкий. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_mesocyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, Mesocyclops leuckarti",
+                        description: "Последний членик пятой пары ног с двумя длинными щетинками. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. Одна из щетинок последнего членика пятой пары ног сидит на его вершине, а другая ближе к середине членика. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_cyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, род Cyclops",
+                        description: "Последний членик пятой пары ног с одной длинной щетинкой и одним коротким шипом. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. У основания щетинки на вершине последнего членика пятой пары ног находится группа мелких шипиков. Фуркальные ветви с продольной складкой на спинной стороне. В различных водоемах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_diacyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, род Diacyclops",
+                        description: "Последний членик пятой пары ног с одной длинной щетинкой и одним коротким шипом. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. У основания щетинки на вершине последнего членика пятой пары ног нет группы мелких шипиков. Шип последнего членика пятой пары ног прикреплен на его вершине, длина шипа не менее чем в полтора раза превышает ширину членика. В зарослях стоячих водоемов, особенно мелких. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_criptocyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, Criptocyclops bicolor",
+                        description: "Ноги пятой пары одночлениковые. Внешние ветви ног 2-4 пар двучлениковые. Боковая щетинка фуркальных ветвей располагается в верхней трети внешнего края. Средняя внутренняя щетинка фуркальных ветвей короткая, не более чем в три раза длиннее боковой внутренней щетинки. В зарослях стоячих водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_microcyclops": {
+                        title: "Отряд Cyclopoida, сем. Cyclopidae, Microcyclops varicans",
+                        description: "Ноги пятой пары одночлениковые. Внешние ветви ног 2-4 пар двучлениковые. Боковая щетинка фуркальных ветвей располагается в верхней трети внешнего края. Средняя внутренняя щетинка фуркальных ветвей длинная, в 5-6 раз длиннее боковой внутренней щетинки. В зарослях стоячих водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Macrocyclops
+            macrocyclops: {
+                start: "macrocyclops_start",
+                questions: {
+                    "macrocyclops_start": {
+                        question: "Внутренний край фуркальных ветвей без волосков?",
+                        yes: "r_macrocyclops_albidus",
+                        no: "macrocyclops_2",
+                        table: "25"
+                    },
+                    "macrocyclops_2": {
+                        question: "Волоски на фуркальных ветвях располагаются густо?",
+                        yes: "r_macrocyclops_fuscus",
+                        no: "r_macrocyclops_distinctus",
+                        table: "25"
+                    }
+                },
+                results: {
+                    "r_macrocyclops_albidus": {
+                        title: "Род Macrocyclops, Macrocyclops albidus",
+                        description: "Последний членик пятой пары ног с тремя придатками. Ноги пятой пары двучлениковые. Внутренний край фуркальных ветвей без волосков. В зарослях стоячих водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_macrocyclops_fuscus": {
+                        title: "Род Macrocyclops, Macrocyclops fuscus",
+                        description: "Последний членик пятой пары ног с тремя придатками. Ноги пятой пары двучлениковые. Внутренний край фуркальных ветвей с рядом волосков. Волоски на фуркальных ветвях располагаются густо. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_macrocyclops_distinctus": {
+                        title: "Род Macrocyclops, Macrocyclops distinctus",
+                        description: "Последний членик пятой пары ног с тремя придатками. Ноги пятой пары двучлениковые. Внутренний край фуркальных ветвей с рядом волосков. Волоски на фуркальных ветвях расположены редко. В мелких водоемах и в прибрежных зарослях макрофитов озер.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Thermocyclops
+            thermocyclops: {
+                start: "thermocyclops_start",
+                questions: {
+                    "thermocyclops_start": {
+                        question: "Внутренняя боковая щетинка фуркальных ветвей не более чем в 1,5 раза длиннее внешней боковой щетинки?",
+                        yes: "r_thermocyclops_dybowskii",
+                        no: "thermocyclops_2",
+                        table: "26"
+                    },
+                    "thermocyclops_2": {
+                        question: "Длина фуркальных ветвей в 2,5 раза больше ширины, их боковая щетинка обычно располагается в верхней трети внешнего края?",
+                        yes: "r_thermocyclops_crassus",
+                        no: "r_thermocyclops_oithonoides",
+                        table: "26"
+                    }
+                },
+                results: {
+                    "r_thermocyclops_dybowskii": {
+                        title: "Род Thermocyclops, Thermocyclops dybowskii",
+                        description: "Последний членик пятой пары ног с двумя длинными щетинками. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. Обе щетинки последнего членика пятой пары ног сидят на его вершине. Внутренняя боковая щетинка фуркальных ветвей не более чем в 1,5 раза длиннее внешней боковой щетинки. В прибрежных зарослях озер и тихих рек.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_thermocyclops_crassus": {
+                        title: "Род Thermocyclops, Thermocyclops crassus",
+                        description: "Последний членик пятой пары ног с двумя длинными щетинками. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. Обе щетинки последнего членика пятой пары ног сидят на его вершине. Внутренняя боковая щетинка фуркальных ветвей в 2,5-3 раза длиннее внешней боковой щетинки. Длина фуркальных ветвей в 2,5 раза больше ширины, их боковая щетинка обычно располагается в верхней трети внешнего края. В озерах и прудах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_thermocyclops_oithonoides": {
+                        title: "Род Thermocyclops, Thermocyclops oithonoides",
+                        description: "Последний членик пятой пары ног с двумя длинными щетинки. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. Обе щетинки последнего членика пятой пары ног сидят на его вершине. Внутренняя боковая щетинка фуркальных ветвей в 2,5-3 раза длиннее внешней боковой щетинки. Длина фуркальных ветвей в 3-3,5 раза больше ширины, их боковая щетинка обычно располагается близко к середине внешнего края. В озерах, водохранилищах и прудах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Megacyclops
+            megacyclops: {
+                start: "megacyclops_start",
+                questions: {
+                    "megacyclops_start": {
+                        question: "Длина фуркальных ветвей в четыре раза больше ширины?",
+                        yes: "r_megacyclops_viridis",
+                        no: "r_megacyclops_gigas",
+                        table: "27"
+                    }
+                },
+                results: {
+                    "r_megacyclops_viridis": {
+                        title: "Род Megacyclops, Megacyclops viridis",
+                        description: "Последний членик пятой пары ног с одной длинной щетинкой и одним коротким шипом. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. У основания щетинки на вершине последнего членика пятой пары ног нет группы мелких шипиков. Шип последнего членика пятой пары ног прикреплен на середине или в верхней трети его внутреннего края, длина шипа меньше или равна ширине членика. Внутренний край фуркальных ветвей покрыт волосками. Длина фуркальных ветвей в четыре раза больше ширины. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_megacyclops_gigas": {
+                        title: "Род Megacyclops, Megacyclops gigas",
+                        description: "Последний членик пятой пары ног с одной длинной щетинкой и одним коротким шипом. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. У основания щетинки на вершине последнего членика пятой пары ног нет группы мелких шипиков. Шип последнего членика пятой пары ног прикреплен на середине или в верхней трети его внутреннего края, длина шипа меньше или равна ширине членика. Внутренний край фуркальных ветвей покрыт волосками. Длина фуркальных ветвей в 5-8 раз больше ширины. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Acanthocyclops
+            acanthocyclops: {
+                start: "acanthocyclops_start",
+                questions: {
+                    "acanthocyclops_start": {
+                        question: "Длина фуркальных ветвей в 4-5 раз больше ширины?",
+                        yes: "r_acanthocyclops_vernalis",
+                        no: "r_acanthocyclops_reductus",
+                        table: "27"
+                    }
+                },
+                results: {
+                    "r_acanthocyclops_vernalis": {
+                        title: "Род Acanthocyclops, Acanthocyclops vernalis",
+                        description: "Последний членик пятой пары ног с одной длинной щетинка и одним коротким шипом. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. У основания щетинки на вершине последнего членика пятой пары ног нет группы мелких шипиков. Шип последнего членика пятой пары ног прикреплен на середине или в верхней трети его внутреннего края, длина шипа меньше или равна ширине членика. Внутренний край фуркальных ветвей без волосков. Длина фуркальных ветвей в 4-5 раз больше ширины. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_acanthocyclops_reductus": {
+                        title: "Род Acanthocyclops, Acanthocyclops reductus",
+                        description: "Последний членик пятой пары ног с одной длинной щетинка и одним коротким шипом. Ноги пятой пары двучлениковые. Внешние ветви ног 2-4 пар трехчлениковые. У основания щетинки на вершине последнего членика пятой пары ног нет группы мелких шипиков. Шип последнего членика пятой пары ног прикреплен на середине или в верхней трети его внутреннего края, длина шипа меньше или равна ширине членика. Внутренний край фуркальных ветвей без волосков. Длина фуркальных ветвей не более чем вдвое больше ширины. В родниках.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Metacyclops
+            metacyclops: {
+                start: "metacyclops_start",
+                questions: {
+                    "metacyclops_start": {
+                        question: "Внутренняя боковая щетинка фуркальных ветвей в 1,5 раза длиннее внешней боковой щетинки?",
+                        yes: "r_metacyclops_gracilis",
+                        no: "r_metacyclops_minutus",
+                        table: "27"
+                    }
+                },
+                results: {
+                    "r_metacyclops_gracilis": {
+                        title: "Род Metacyclops, Metacyclops gracilis",
+                        description: "Ноги пятой пары одночлениковые. Внешние ветви ног 2-4 пар двучлениковые. Боковая щетинка фуркальных ветвей располагается близко к середине внешнего края. Внутренняя боковая щетинка фуркальных ветвей в 1,5 раза длиннее внешней боковой щетинки. В зарослях стоячих водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_metacyclops_minutus": {
+                        title: "Род Metacyclops, Metacyclops minutus",
+                        description: "Ноги пятой пары одночлениковые. Внешные ветви ног 2-4 пар двучлениковые. Боковая щетинка фуркальных ветвей располагается близко к середине внешнего края. Внутренняя боковая щетинка фуркальных ветвей в 1,5 раза короче внешней боковой щетинки. В зарослях стоячих водоемов.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Отряд Calanoida
+            calanoida: {
+                start: "calanoida_start",
+                questions: {
+                    "calanoida_start": {
+                        question: "Длина фуркальных ветвей не менее, чем в 4-5 раза больше ширины?",
+                        yes: "eurytemora_start",
+                        no: "calanoida_2",
+                        table: "28"
+                    },
+                    "calanoida_2": {
+                        question: "На конце фуркальных ветвей по три длинных толстых щетинки?",
+                        yes: "r_heterocope",
+                        no: "calanoida_3",
+                        table: "28"
+                    },
+                    "calanoida_3": {
+                        question: "Внутренняя (меньшая) ветвь пятой пары ног несет на вершине последнего членика 1 или 2 толстые щетинки?",
+                        yes: "calanoida_5",
+                        no: "calanoida_8",
+                        table: "28"
+                    },
+                    "calanoida_5": {
+                        question: "На конце фуркальных ветвей пять длинных щетинок. Длина не менее 2 мм?",
+                        yes: "calanoida_6",
+                        no: "calanoida_7",
+                        table: "28"
+                    },
+                    "calanoida_6": {
+                        question: "Генитальный сегмент у основания по бокам с маленькими шипиками?",
+                        yes: "diaptomus_start",
+                        no: "r_hemidiaptomus",
+                        table: "28"
+                    },
+                    "calanoida_7": {
+                        question: "Внешняя ветвь пятой пары ног двучлениковая?",
+                        yes: "r_acanthodiaptomus",
+                        no: "r_eudiaptomus",
+                        table: "29"
+                    },
+                    "calanoida_8": {
+                        question: "Боковые лопасти последнего грудного сегмента с выпуклыми наружными краями?",
+                        yes: "r_mixodiaptomus",
+                        no: "r_arctodiaptomus",
+                        table: "29"
+                    }
+                },
+                results: {
+                    "r_heterocope": {
+                        title: "Отряд Calanoida, сем. Temoridae, род Heterocope",
+                        description: "Ноги пятой пары не плавательного типа. Длина фуркальных ветвей не более чем в 2,5 раза больше ширины. На конце фуркальных ветвей по три длинных толстых щетинки. В различных водоемах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_hemidiaptomus": {
+                        title: "Отряд Calanoida, сем. Diaptomidae, Hemidiaptomus amblyodon",
+                        description: "На конце фуркальных ветвей пять длинных щетинок. Длина не менее 2 мм. Внутренняя ветвь пятой пары ног несет на вершине последнего членика 1 или 2 толстые щетинки. Генитальный сегмент у основания по бокас с длинными шипами. Во временных водоемах и прудах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_acanthodiaptomus": {
+                        title: "Отряд Calanoida, сем. Diaptomidae, Acanthodiaptomus denticornis",
+                        description: "На конце фуркальных ветвей шесть длинных щетинок, из которых боковая внутренняя короче и тоньше остальных. Длина до 2 мм. Внутренняя ветвь пятой пары ног несет на вершине последнего членика 1 или 2 толстые щетинки. Внешняя ветвь пятой пары ног двучлениковая. В различных водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_eudiaptomus": {
+                        title: "Отряд Calanoida, сем. Diaptomidae, род Eudiaptomus",
+                        description: "На конце фуркальных ветвей шесть длинных щетинок, из которых боковая внутренняя короче и тоньше остальных. Длина до 2 мм. Внутренняя ветвь пятой пары ног несет на вершине последнего членика 1 или 2 толстые щетинки. Внешняя ветвь пятой пары ног трехчлениковая, последний членик очень маленький. В прудах, озерах и водохранилищах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    },
+                    "r_mixodiaptomus": {
+                        title: "Отряд Calanoida, сем. Diaptomidae, Mixodiaptomus theeli",
+                        description: "На конце фуркальных ветвей по 5-6 длинных щетинок. Внутренняя ветвь пятой пары ног несет на вершине последнего членика ряд тонких волосков. Боковые лопасти последнего грудного сегмента с выпуклыми наружными краями. В лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_arctodiaptomus": {
+                        title: "Отряд Calanoida, сем. Diaptomidae, род Arctodiaptomus",
+                        description: "На конце фуркальных ветвей по 5-6 длинных щетинок. Внутренняя ветвь пятой пары ног несет на вершине последнего членика ряд тонких волосков. Боковые лопасти последнего грудного сегмента с прямыми наружными краями. В лужах, прудах и озерах. Определение не приводится.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsNote: true
+                    }
+                }
+            },
+            
+            // Род Eurytemora
+            eurytemora: {
+                start: "eurytemora_start",
+                questions: {
+                    "eurytemora_start": {
+                        question: "Последний грудной сегмент с крупными боковыми лопастями?",
+                        yes: "eurytemora_2",
+                        no: "r_eurytemora_lacustris",
+                        table: "28"
+                    },
+                    "eurytemora_2": {
+                        question: "Боковые лопасти последнего грудного сегмента широко расставлены в стороны. Спинная поверхность фуркальных ветвей покрыта шипиками?",
+                        yes: "r_eurytemora_affinis",
+                        no: "r_eurytemora_velox",
+                        table: "28"
+                    }
+                },
+                results: {
+                    "r_eurytemora_lacustris": {
+                        title: "Отряд Calanoida, сем. Temoridae, Eurytemora lacustris",
+                        description: "Ноги пятой пары не плавательного типа. Длина фуркальных ветвей не менее, чем в 4-5 раза больше ширины. Последний грудной сегмент без боковых лопастей. В озерах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_eurytemora_affinis": {
+                        title: "Отряд Calanoida, сем. Temoridae, Eurytemora affinis",
+                        description: "Ноги пятой пары не плавательного типа. Длина фуркальных ветвей не менее, чем в 4-5 раза больше ширины. Последний грудной сегмент с крупными боковыми лопастями. Боковые лопасти последнего грудного сегмента широко расставлены в стороны. Спинная поверхность фуркальных ветвей покрыта шипиками. В озерах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_eurytemora_velox": {
+                        title: "Отряд Calanoida, сем. Temoridae, Eurytemora velox",
+                        description: "Ноги пятой пары не плавательного типа. Длина фуркальных ветвей не менее, чем в 4-5 раза больше ширины. Последний грудной сегмент с крупными боковыми лопастями. Боковые лопасти последнего грудного сегмента направлены назад, почти параллельно брюшку. Спинная поверхность фуркальных ветвей без шипиков. В озерах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Род Diaptomus
+            diaptomus: {
+                start: "diaptomus_start",
+                questions: {
+                    "diaptomus_start": {
+                        question: "Внутренняя ветвь пятой пары ног несет на вершине последнего членика две толстые щетинки?",
+                        yes: "r_diaptomus_castor",
+                        no: "r_diaptomus_zografi",
+                        table: "28"
+                    }
+                },
+                results: {
+                    "r_diaptomus_castor": {
+                        title: "Род Diaptomus, Diaptomus castor",
+                        description: "На конце фуркальных ветвей пять длинных щетинок. Длина не менее 2 мм. Внутренняя ветвь пятой пары ног несет на вершине последнего членика две толстые щетинки. Генитальный сегмент у основания по бокам с маленькими шипиками. В озерах и лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_diaptomus_zografi": {
+                        title: "Род Diaptomus, Diaptomus zografi",
+                        description: "На конце фуркальных ветвей пять длинных щетинок. Длина не менее 2 мм. Внутренняя ветвь пятой пары ног несет на вершине последнего членика одну толстую щетинку. Генитальный сегмент у основания по бокам с маленькими шипиками. В лужах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            }
+        };
+
+        // Переменные состояния
+        let currentQuestionId = null;
+        let currentSection = "orders"; // Текущий раздел
+        let history = [];
+        let answerHistory = [];
+        let stepCounter = 1;
+
+        // Элементы DOM
+        const startContainer = document.getElementById('startContainer');
+        const mainContent = document.getElementById('mainContent');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const questionText = document.getElementById('questionText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        const tableContainer = document.getElementById('tableContainer');
+        const animalContainer = document.getElementById('animalContainer');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const toHubBtn = document.getElementById('toHubBtn');
+        const hubBtn = document.getElementById('hubBtn');
+        const answerButtons = document.getElementById('answerButtons');
+        const continueButtons = document.getElementById('continueButtons');
+        const stepCountElement = document.getElementById('stepCount');
+        const historyList = document.getElementById('historyList');
+        const authorPhoto = document.getElementById('authorPhoto');
+        const genieQuestionImage = document.getElementById('genieQuestionImage');
+        const genieResultImage = document.getElementById('genieResultImage');
+        const startBtn = document.getElementById('startBtn');
+        const currentSectionElement = document.getElementById('currentSection');
+        const specializedNote = document.getElementById('specializedNote');
+
+        // Функция для открытия полноэкранного режима изображения
+        function openFullscreenImage(src, alt) {
+            const overlay = document.createElement('div');
+            overlay.className = 'fullscreen-overlay';
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.style.maxWidth = '95%';
+            imgContainer.style.maxHeight = '95%';
+            imgContainer.style.display = 'flex';
+            imgContainer.style.flexDirection = 'column';
+            imgContainer.style.alignItems = 'center';
+            
+            const fullImg = document.createElement('img');
+            fullImg.src = src;
+            fullImg.alt = alt;
+            fullImg.className = 'fullscreen-image';
+            
+            const caption = document.createElement('div');
+            caption.className = 'fullscreen-caption';
+            caption.textContent = alt;
+            
+            const hint = document.createElement('div');
+            hint.className = 'fullscreen-hint';
+            hint.textContent = '(кликните в любом месте для закрытия)';
+            
+            imgContainer.appendChild(fullImg);
+            imgContainer.appendChild(caption);
+            imgContainer.appendChild(hint);
+            overlay.appendChild(imgContainer);
+            document.body.appendChild(overlay);
+            
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+            };
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function closeOnEscape(event) {
+                if (event.key === 'Escape') {
+                    if (document.querySelector('.fullscreen-overlay')) {
+                        document.body.removeChild(overlay);
+                        document.removeEventListener('keydown', closeOnEscape);
+                    }
+                }
+            });
+        }
+
+        // Функция проверки существования файла
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Функция создания изображения таблицы
+        function createTableImage(tableNumber) {
+            const imgPath = `images/table${tableNumber}.png`;
+            
+            checkImageExists(imgPath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imgPath;
+                    img.alt = `Таблица ${tableNumber}`;
+                    img.className = 'table-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imgPath, `Таблица ${tableNumber}`);
+                    };
+                    
+                    tableContainer.innerHTML = '';
+                    tableContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `Таблица ${tableNumber} • Кликните для увеличения`;
+                    tableContainer.appendChild(caption);
+                } else {
+                    tableContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Таблица ${tableNumber} временно недоступна</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция создания изображения животного
+        function createAnimalImage(imagePath, altText) {
+            if (!imagePath) {
+                animalContainer.innerHTML = '';
+                return;
+            }
+            
+            checkImageExists(imagePath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imagePath;
+                    img.alt = altText;
+                    img.className = 'animal-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imagePath, altText);
+                    };
+                    
+                    animalContainer.innerHTML = '';
+                    animalContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `${altText} • Кликните для увеличения`;
+                    animalContainer.appendChild(caption);
+                } else {
+                    animalContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Изображение ${altText} не найдено</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция обновления истории
+        function updateHistoryDisplay() {
+            if (answerHistory.length === 0) {
+                historyList.innerHTML = "Пока здесь пусто... Начните отвечать на вопросы!";
+                return;
+            }
+            
+            let historyHtml = '';
+            answerHistory.forEach((item, index) => {
+                const questionText = item.question.length > 60 ? 
+                    item.question.substring(0, 60) + '...' : item.question;
+                
+                const answerClass = item.answer === 'ДА' ? 'history-answer' : 'history-answer no';
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div class="history-question">
+                            <strong>${index + 1}.</strong> ${questionText}
+                        </div>
+                        <div class="${answerClass}">${item.answer}</div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = historyHtml;
+        }
+
+        // Функция обновления отображения
+        function updateDisplay() {
+            stepCountElement.textContent = stepCounter;
+            
+            // Определяем название текущего раздела для отображения
+            let sectionName = "Определение отрядов";
+            if (currentSection === "harpacticoida") sectionName = "Отряд Harpacticoida";
+            else if (currentSection === "cyclopoida") sectionName = "Отряд Cyclopoida";
+            else if (currentSection === "macrocyclops") sectionName = "Род Macrocyclops";
+            else if (currentSection === "thermocyclops") sectionName = "Род Thermocyclops";
+            else if (currentSection === "megacyclops") sectionName = "Род Megacyclops";
+            else if (currentSection === "acanthocyclops") sectionName = "Род Acanthocyclops";
+            else if (currentSection === "metacyclops") sectionName = "Род Metacyclops";
+            else if (currentSection === "calanoida") sectionName = "Отряд Calanoida";
+            else if (currentSection === "eurytemora") sectionName = "Род Eurytemora";
+            else if (currentSection === "diaptomus") sectionName = "Род Diaptomus";
+            
+            currentSectionElement.textContent = sectionName;
+            
+            // Очищаем контейнеры
+            tableContainer.innerHTML = '';
+            animalContainer.innerHTML = '';
+            
+            // Скрываем специализированные заметки по умолчанию
+            specializedNote.classList.add('hidden');
+            continueButtons.classList.add('hidden');
+            
+            // Определяем текущий раздел данных
+            let currentData = determinatorData[currentSection];
+            
+            // Проверяем, находимся ли мы на результате
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                
+                // Показываем результат
+                questionContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                
+                // Показываем изображение животного (если есть)
+                createAnimalImage(result.animalImage, result.title);
+                
+                // Проверяем, нужна ли специальная заметка
+                if (result.needsNote) {
+                    specializedNote.classList.remove('hidden');
+                }
+                
+                // Скрываем кнопки ответов
+                answerButtons.classList.add('hidden');
+            } 
+            else if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Показываем вопрос
+                questionContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                questionText.textContent = question.question;
+                
+                // Показываем таблицу (если есть)
+                if (question.table) {
+                    createTableImage(question.table);
+                } else {
+                    // Если таблицы нет, показываем изображение джинна
+                    const genieImg = document.querySelector('#genieQuestionImage');
+                    if (genieImg) genieImg.style.display = 'block';
+                }
+                
+                answerButtons.classList.remove('hidden');
+                continueButtons.classList.add('hidden');
+            }
+            
+            // Обновляем история
+            updateHistoryDisplay();
+        }
+
+        // Функция начала определения
+        function startDetermination() {
+            currentSection = "orders";
+            currentQuestionId = determinatorData.orders.start;
+            history = [];
+            answerHistory = [];
+            stepCounter = 1;
+            
+            startContainer.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            updateDisplay();
+        }
+
+        // Обработчики событий
+        startBtn.addEventListener('click', startDetermination);
+
+        hubBtn.addEventListener('click', function() {
+            window.location.href = 'crustacea.html';
+        });
+
+        toHubBtn.addEventListener('click', function() {
+            window.location.href = 'hubworld.html';
+        });
+
+        yesBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'ДА'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.yes;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел
+                if (currentQuestionId === "harpacticoida_start") {
+                    currentSection = "harpacticoida";
+                    currentQuestionId = determinatorData.harpacticoida.start;
+                } else if (currentQuestionId === "cyclopoida_start") {
+                    currentSection = "cyclopoida";
+                    currentQuestionId = determinatorData.cyclopoida.start;
+                } else if (currentQuestionId === "macrocyclops_start") {
+                    currentSection = "macrocyclops";
+                    currentQuestionId = determinatorData.macrocyclops.start;
+                } else if (currentQuestionId === "thermocyclops_start") {
+                    currentSection = "thermocyclops";
+                    currentQuestionId = determinatorData.thermocyclops.start;
+                } else if (currentQuestionId === "megacyclops_start") {
+                    currentSection = "megacyclops";
+                    currentQuestionId = determinatorData.megacyclops.start;
+                } else if (currentQuestionId === "acanthocyclops_start") {
+                    currentSection = "acanthocyclops";
+                    currentQuestionId = determinatorData.acanthocyclops.start;
+                } else if (currentQuestionId === "metacyclops_start") {
+                    currentSection = "metacyclops";
+                    currentQuestionId = determinatorData.metacyclops.start;
+                } else if (currentQuestionId === "calanoida_start") {
+                    currentSection = "calanoida";
+                    currentQuestionId = determinatorData.calanoida.start;
+                } else if (currentQuestionId === "eurytemora_start") {
+                    currentSection = "eurytemora";
+                    currentQuestionId = determinatorData.eurytemora.start;
+                } else if (currentQuestionId === "diaptomus_start") {
+                    currentSection = "diaptomus";
+                    currentQuestionId = determinatorData.diaptomus.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        noBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'НЕТ'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.no;
+                stepCounter++;
+                
+                // Проверяем, нужно ли переключить раздел
+                if (currentQuestionId === "harpacticoida_start") {
+                    currentSection = "harpacticoida";
+                    currentQuestionId = determinatorData.harpacticoida.start;
+                } else if (currentQuestionId === "cyclopoida_start") {
+                    currentSection = "cyclopoida";
+                    currentQuestionId = determinatorData.cyclopoida.start;
+                } else if (currentQuestionId === "macrocyclops_start") {
+                    currentSection = "macrocyclops";
+                    currentQuestionId = determinatorData.macrocyclops.start;
+                } else if (currentQuestionId === "thermocyclops_start") {
+                    currentSection = "thermocyclops";
+                    currentQuestionId = determinatorData.thermocyclops.start;
+                } else if (currentQuestionId === "megacyclops_start") {
+                    currentSection = "megacyclops";
+                    currentQuestionId = determinatorData.megacyclops.start;
+                } else if (currentQuestionId === "acanthocyclops_start") {
+                    currentSection = "acanthocyclops";
+                    currentQuestionId = determinatorData.acanthocyclops.start;
+                } else if (currentQuestionId === "metacyclops_start") {
+                    currentSection = "metacyclops";
+                    currentQuestionId = determinatorData.metacyclops.start;
+                } else if (currentQuestionId === "calanoida_start") {
+                    currentSection = "calanoida";
+                    currentQuestionId = determinatorData.calanoida.start;
+                } else if (currentQuestionId === "eurytemora_start") {
+                    currentSection = "eurytemora";
+                    currentQuestionId = determinatorData.eurytemora.start;
+                } else if (currentQuestionId === "diaptomus_start") {
+                    currentSection = "diaptomus";
+                    currentQuestionId = determinatorData.diaptomus.start;
+                }
+                
+                updateDisplay();
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            if (history.length > 0 && answerHistory.length > 0) {
+                // Удаляем последний ответ из истории
+                answerHistory.pop();
+                
+                const previous = history.pop();
+                currentQuestionId = previous.questionId;
+                currentSection = previous.section;
+                stepCounter--;
+                updateDisplay();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите начать заново? Вся история ответов будет очищена.')) {
+                startDetermination();
+            }
+        });
+
+        // Добавляем возможность увеличения изображений по клику
+        authorPhoto.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн определителя веслоногих');
+        };
+        
+        genieQuestionImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн задаёт вопрос');
+        };
+        
+        genieResultImage.onclick = function() {
+            openFullscreenImage('images/genie2.png', 'Джинн радуется результату');
+        };
+
+        // Управление с клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (startContainer.classList.contains('hidden')) {
+                switch(event.key) {
+                    case 'y':
+                    case 'Y':
+                    case 'д':
+                    case 'Д':
+                    case ' ':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            yesBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'n':
+                    case 'N':
+                    case 'н':
+                    case 'Н':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            noBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'c':
+                    case 'C':
+                    case 'ц':
+                    case 'Ц':
+                    case 'Enter':
+                        if (!continueButtons.classList.contains('hidden')) {
+                            continueBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                    case 'Backspace':
+                        backBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'Escape':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'r':
+                    case 'R':
+                    case 'к':
+                    case 'К':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'f':
+                    case 'F':
+                    case 'а':
+                    case 'А':
+                        // Быстрое открытие полноэкранного режима для текущего изображения
+                        const currentTableImg = document.querySelector('.table-image');
+                        const currentAnimalImg = document.querySelector('.animal-image');
+                        const currentGenieImg = document.querySelector('.genie-image');
+                        
+                        if (currentTableImg && currentTableImg.style.display !== 'none') {
+                            openFullscreenImage(currentTableImg.src, currentTableImg.alt);
+                            event.preventDefault();
+                        } else if (currentAnimalImg && currentAnimalImg.style.display !== 'none') {
+                            openFullscreenImage(currentAnimalImg.src, currentAnimalImg.alt);
+                            event.preventDefault();
+                        } else if (currentGenieImg && currentGenieImg.style.display !== 'none') {
+                            openFullscreenImage(currentGenieImg.src, currentGenieImg.alt);
+                            event.preventDefault();
+                        }
+                        break;
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                startBtn.click();
+                event.preventDefault();
+            }
+        });
+
+        // Предзагрузка основных изображений
+        const preloadImages = [
+            'images/genie1.png',
+            'images/genie2.png',
+            'images/table25.png',
+            'images/table26.png',
+            'images/table27.png',
+            'images/table28.png',
+            'images/table29.png'
+        ];
+
+        preloadImages.forEach(function(src) {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Инициализация
+        console.log("Определитель веслоногих ракообразных загружен. Нажмите 'Начать определение!'");
+    </script>
+</body>
+</html>

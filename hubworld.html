@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главный определитель беспозвоночных М.В. Чертопруда</title>
+    <style>
+        /* Все стили остаются такими же как в предыдущей версии */
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .author-photo {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .author-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .memorial-text {
+            font-size: 24px;
+            color: #2c3e50;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.6);
+        }
+        
+        .question-box, .result-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            position: relative;
+            border-left: 6px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-box {
+            border-left-color: #27ae60;
+            background: linear-gradient(to right, #e8f5e9, #d4edda);
+        }
+        
+        .genie-image {
+            width: 300px;
+            height: 225px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .genie-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .table-image {
+            max-width: 95%;
+            max-height: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .table-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .animal-image {
+            max-width: 95%;
+            max-height: 350px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animal-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+        }
+        
+        .no-btn { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b); 
+            color: white; 
+        }
+        
+        .continue-btn { 
+            background: linear-gradient(135deg, #3498db, #2980b9); 
+            color: white; 
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #f39c12, #e67e22); 
+            color: white; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+            color: white; 
+        }
+        
+        .hub-btn { 
+            background: linear-gradient(135deg, #0c2461, #1e3799); 
+            color: white; 
+        }
+        
+        .specialized-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .result-title {
+            color: #27ae60;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #34495e;
+        }
+        
+        .step-counter {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .genie-speech {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #f1c40f;
+        }
+        
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 15px 15px 0;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .genie-speech:before {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 16px 16px 0;
+            border-color: #f1c40f transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .history-panel {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-question {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .history-answer {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .history-answer.no {
+            color: #e74c3c;
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .author-photo {
+                max-width: 90%;
+                max-height: 400px;
+            }
+            
+            .genie-image {
+                width: 250px;
+                height: 188px;
+            }
+            
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            .history-item {
+                flex-direction: column;
+            }
+            
+            .history-question {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .genie-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .author-photo {
+                max-width: 95%;
+                max-height: 350px;
+            }
+        }
+        
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .fullscreen-image {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid white;
+        }
+        
+        .fullscreen-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .fullscreen-hint {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .info-note {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+            font-size: 16px;
+        }
+        
+        .specialized-note {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4CAF50;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .specialized-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="startContainer" class="start-screen">
+            <img src="images/author1.png" alt="М.В. Чертопруд" class="author-photo" id="authorPhoto">
+            <div class="memorial-text">
+                Памяти великого джинна зоологии<br>
+                Михаила Витальевича Чертопруда
+            </div>
+            <p style="font-size: 18px; color: #555; max-width: 800px; margin: 0 auto 30px; line-height: 1.6;">
+                Этот интерактивный определитель создан в память о выдающемся гидробиологе, 
+                авторе классического определителя пресноводных беспозвоночных. 
+                Как Акинатор угадывает персонажей, так и мы будем определять организмы, 
+                следуя его мудрым вопросам.
+            </p>
+            <button class="start-button" id="startBtn">НАЧАТЬ ОПРЕДЕЛЕНИЕ!</button>
+        </div>
+        
+        <!-- Основной интерфейс определителя (скрыт до старта) -->
+        <div id="mainContent" class="hidden">
+            <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 32px;">
+                🧞 Главный определитель беспозвоночных
+            </h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-style: italic; font-size: 18px;">
+                По методике М.В. Чертопруда и Е.С. Чертопруд • Версия 3.0
+            </p>
+            
+            <div class="step-counter">
+                Шаг: <span id="stepCount">1</span> • История ваших ответов:
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel">
+                <div class="history-title" id="historyTitle">История определения:</div>
+                <div id="historyList">Пока здесь пусто...</div>
+            </div>
+            
+            <!-- Контейнер вопроса -->
+            <div id="questionContainer" class="question-box hidden">
+                <div class="question-content">
+                    <img src="images/genie1.png" alt="Джинн задаёт вопрос" class="genie-image" id="genieQuestionImage">
+                    <div class="genie-speech">
+                        <div class="question-text" id="questionText">Загрузка вопроса...</div>
+                    </div>
+                </div>
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Контейнер результата -->
+            <div id="resultContainer" class="result-box hidden">
+                <div class="content-grid">
+                    <div>
+                        <img src="images/genie2.png" alt="Джинн радуется" class="genie-image" id="genieResultImage">
+                    </div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle">Результат определения</h2>
+                        <div class="result-description" id="resultDescription"></div>
+                    </div>
+                </div>
+                <div id="animalContainer"></div>
+                
+                <!-- Примечание о специализированном определителе -->
+                <div id="specializedNote" class="specialized-note hidden">
+                    Для детального определения этого организма используйте специализированный определитель:
+                </div>
+                
+                <!-- Сетка кнопок для специализированных определителей -->
+                <div id="specializedButtons" class="buttons hidden">
+                    <div class="specialized-buttons-grid" id="specializedButtonsGrid">
+                        <!-- Кнопки будут добавляться динамически -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Кнопки ответов -->
+            <div class="buttons" id="answerButtons">
+                <button class="yes-btn" id="yesBtn">ДА ✓</button>
+                <button class="no-btn" id="noBtn">НЕТ ✗</button>
+            </div>
+            
+            <!-- Кнопка продолжения (для промежуточных результатов) -->
+            <div class="buttons hidden" id="continueButtons">
+                <button class="continue-btn" id="continueBtn">ПРОДОЛЖИТЬ ОПРЕДЕЛЕНИЕ →</button>
+            </div>
+            
+            <!-- Навигационные кнопки -->
+            <div class="buttons">
+                <button class="back-btn" id="backBtn">← НАЗАД</button>
+                <button class="restart-btn" id="restartBtn">🔄 НАЧАТЬ СНАЧАЛА</button>
+                <button class="hub-btn hidden" id="toHubBtn">← В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+            
+            <div class="copyright">
+                © 2026 • Адаптация определителя М.В. Чертопруда и Е.С. Чертопруд • Для образовательных целей<br>
+                Все изображения защищены авторским правом
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные определителя (только типы и классы)
+        const determinatorData = {
+            questions: {
+                // Первая глава - Определение типов и классов
+                "1": {
+                    question: "Животное имеет более 1 мм в длину?",
+                    yes: "2",
+                    no: "15",
+                    table: null
+                },
+                "2": {
+                    question: "Есть парные членистые ноги или членистые усики (могут быть очень короткие или спрятаны под панцирем)?",
+                    yes: "type_arthropoda",
+                    no: "6",
+                    table: "2"
+                },
+                "3": {
+                    question: "Ног шесть, иногда очень коротких (табл. 2: 1, табл. 32)?",
+                    yes: "class_insecta",
+                    no: "4",
+                    table: "2"
+                },
+                "4": {
+                    question: "Ног восемь или больше?",
+                    yes: "5",
+                    no: "type_arthropoda_error",
+                    table: "2"
+                },
+                "5": {
+                    question: "Ног восемь, тело без панциря (табл. 2: 3-4)?",
+                    yes: "class_arachnida",
+                    no: "class_crustacea",
+                    table: "2"
+                },
+                "6": {
+                    question: "Тело несет твердую известковую раковину (табл. 2: 6-7)?",
+                    yes: "type_mollusca",
+                    no: "8",
+                    table: "2"
+                },
+                "7": {
+                    question: "Раковина состоит из двух почти одинаковых створок. Тело со сжатой с боков копательной ногой, без головы и глаз (табл. 2: 7)?",
+                    yes: "class_bivalvia",
+                    no: "class_gastropoda",
+                    table: "2"
+                },
+                "8": {
+                    question: "Тело имеет голову с челюстями, маленькими глазами и короткими антеннами (может быть втянута), разделено на несколько сегментов и одето нерастяжимым хитиновым покровом (табл. 2: 2)?",
+                    yes: "order_diptera",
+                    no: "9",
+                    table: "2"
+                },
+                "9": {
+                    question: "Тело кольчатое, сильно сократимое (в фиксированных пробах – уже нет)?",
+                    yes: "type_annelida",
+                    no: "12",
+                    table: null
+                },
+                "10": {
+                    question: "Тело несет две присоски спереди и сзади, обычно уплощено (табл. 2: 10)?",
+                    yes: "class_hirudinea",
+                    no: "11",
+                    table: "2"
+                },
+                "11": {
+                    question: "На головном конце венчик тонких щупалец, щетинки по бокам тела сидят на небольших лопастях (табл. 2: 8). До 8-15 мм?",
+                    yes: "class_polychaeta",
+                    no: "class_oligochaeta",
+                    table: "2"
+                },
+                "12": {
+                    question: "Тело несет несколько или много мягких сократимых щупалец, мягкое, часто полупрозрачное (в фиксированных пробах сильно деформируется)?",
+                    yes: "type_coelenterata",
+                    no: "14",
+                    table: null
+                },
+                "13": {
+                    question: "Тело медузообразное (в виде колокола и множества краевых щупалец с нижней стороны), полупрозрачное, шириной до 15-20 мм (табл. 2: 11)?",
+                    yes: "order_limnomedusae",
+                    no: "order_hydrida",
+                    table: "2"
+                },
+                "14": {
+                    question: "Тело мягкое, уплощенное, длиной до 25 мм (табл. 3: 1)?",
+                    yes: "class_turbellaria",
+                    no: "class_gordiacea",
+                    table: "3"
+                },
+                "15": {
+                    question: "Имеется несколько пар ног, вооруженных щетинками или коготками?",
+                    yes: "16",
+                    no: "19",
+                    table: null
+                },
+                "16": {
+                    question: "Тело имеет членистые ноги и антенны на голове?",
+                    yes: "17",
+                    no: "18",
+                    table: null
+                },
+                "17": {
+                    question: "Тело не расчленено, имеет пару глаз и три (у личинок) или четыре пары длинных членистых ног (табл. 2: 4)?",
+                    yes: "subclass_acariformes_small",
+                    no: "subclass_crustacea_part",
+                    table: "2"
+                },
+                "18": {
+                    question: "Тело вытянутое, с явно выраженной головой, несет пару глаз и четыре пары коротких нечленистых ползательных ножек, вооруженных коготками. Антенн нет. Ползают по подводным предметам (табл. 3: 4)?",
+                    yes: "class_tardigrada",
+                    no: "subclass_copepoda_larvae",
+                    table: "3"
+                },
+                "19": {
+                    question: "Тело явно подразделено на широкий туловищный участок и узкий хвостовой?",
+                    yes: "20",
+                    no: "21",
+                    table: null
+                },
+                "20": {
+                    question: "На теле две микроскопических присоски; плавают, резко взмахивая хвостовым отделом (табл. 3: 7)?",
+                    yes: "class_trematoda_larvae",
+                    no: "class_rotatoria_part",
+                    table: "3"
+                },
+                "21": {
+                    question: "Тело в двустворчатой раковине с крупным шипом на краю каждой створки; плавает, хлопая створками (табл. 3: 8)?",
+                    yes: "bivalvia_larvae",
+                    no: "22",
+                    table: "3"
+                },
+                "22": {
+                    question: "Тело имеет двустороннюю симметрию и плотный полупрозрачный покров определенной геометрической формы, иногда с длинными боковыми отростками; у переднего конца венчик длинных ресничек (табл. 3: 9)?",
+                    yes: "class_rotatoria_part2",
+                    no: "kingdom_protista",
+                    table: "3"
+                }
+            },
+            
+            results: {
+                // Результаты первой главы
+                "type_arthropoda": {
+                    title: "Тип Членистоногие (Arthropoda)",
+                    description: "Организмы с парными членистыми ногами или усиками. Самый многочисленный тип животных на Земле - более 1 миллиона видов!",
+                    animalImage: "images/arthropoda.png",
+                    next: "3",
+                    isIntermediate: true,
+                    needsSpecialized: false
+                },
+                "type_arthropoda_error": {
+                    title: "Ошибка определения",
+                    description: "По описанию не подходит ни один из вариантов. Попробуйте начать заново или проверьте организм более внимательно.",
+                    animalImage: null,
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "class_insecta": {
+                    title: "Класс Насекомые (Insecta)",
+                    description: "Шесть ног, тело разделено на голову, грудь и брюшко. У многих есть крылья. Самый многочисленный класс животных.",
+                    animalImage: "images/insecta.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель насекомых (общий)",
+                            link: "insecta.html",
+                            icon: "🐛"
+                        }
+                    ]
+                },
+                "class_arachnida": {
+                    title: "Класс Паукообразные (Arachnida)",
+                    description: "Восемь ног, тело без панциря. Включает пауков, клещей, скорпионов. Определение в данном ключе не приводится.",
+                    animalImage: "images/arachnida.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "class_crustacea": {
+                    title: "Класс Ракообразные (Crustacea)",
+                    description: "Более восьми ног, иногда имеется скрывающий их панцирь. Включает крабов, раков, дафний, циклопов.",
+                    animalImage: "images/crustacea.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель ракообразных",
+                            link: "crustacea.html",
+                            icon: "🦐"
+                        }
+                    ]
+                },
+                "type_mollusca": {
+                    title: "Тип Моллюски (Mollusca)",
+                    description: "Организмы с твердой известковой раковиной. Включает улиток, двустворчатых моллюсков, кальмаров.",
+                    animalImage: "images/mollusca.png",
+                    next: "7",
+                    isIntermediate: true,
+                    needsSpecialized: false
+                },
+                "class_bivalvia": {
+                    title: "Класс Двустворчатые (Bivalvia)",
+                    description: "Раковина из двух почти одинаковых створок. Тело со сжатой с боков копательной ногой, без головы и глаз.",
+                    animalImage: "images/bivalvia.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель двустворчатых моллюсков",
+                            link: "bivalvia.html",
+                            icon: "🐚"
+                        }
+                    ]
+                },
+                "class_gastropoda": {
+                    title: "Класс Брюхоногие (Gastropoda)",
+                    description: "Раковина в виде спиральной трубки или колпачковидная. Тело несет ногу с ползательной подошвой и голову с парой щупалец.",
+                    animalImage: "images/gastropoda.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель брюхоногих моллюсков",
+                            link: "gastropoda.html",
+                            icon: "🐌"
+                        }
+                    ]
+                },
+                "order_diptera": {
+                    title: "Класс Насекомые, отряд Двукрылые (Diptera)",
+                    description: "Тело с головной капсулой, челюстями, глазами и антеннами. Сегментировано, с хитиновым покровом. Включает комаров, мух, мошек.",
+                    animalImage: "images/diptera.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель личинок двукрылых",
+                            link: "dipteralarvae.html",
+                            icon: "🦟"
+                        },
+                        {
+                            text: "Общий определитель насекомых",
+                            link: "insecta.html",
+                            icon: "🐛"
+                        }
+                    ]
+                },
+                "type_annelida": {
+                    title: "Тип Кольчатые Черви (Annelida)",
+                    description: "Тело кольчатое, сильно сократимое. Включает дождевых червей, пиявок, многощетинковых червей.",
+                    animalImage: "images/annelida.png",
+                    next: "10",
+                    isIntermediate: true,
+                    needsSpecialized: false
+                },
+                "class_hirudinea": {
+                    title: "Класс Пиявки (Hirudinea)",
+                    description: "Тело с двумя присосками, обычно уплощенное. Для детального определения перейдите к специализированному определителю червей.",
+                    animalImage: "images/hirudinea.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель червей и коловраток",
+                            link: "worms.html",
+                            icon: "🩸"
+                        }
+                    ]
+                },
+                "class_polychaeta": {
+                    title: "Класс Многощетинковые черви (Полихеты, Polychaeta)",
+                    description: "На головном конце венчик тонких щупалец, щетинки по бокам тела сидят на небольших лопастях. До 8-15 мм. Для детального определения перейдите к специализированному определителю.",
+                    animalImage: "images/polychaeta.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель червей и коловраток",
+                            link: "worms.html",
+                            icon: "🪱"
+                        }
+                    ]
+                },
+                "class_oligochaeta": {
+                    title: "Класс Малощетинковые черви (Олигохеты, Oligochaeta)",
+                    description: "Головной конец без щупалец, боковых лопастей нет, щетинки сидят прямо на теле. Для детального определения перейдите к специализированному определителю.",
+                    animalImage: "images/oligochaeta.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель червей и коловраток",
+                            link: "worms.html",
+                            icon: "🪱"
+                        }
+                    ]
+                },
+                "type_coelenterata": {
+                    title: "Тип Кишечнополостные (Coelenterata), класс Гидроидные (Hydrozoa)",
+                    description: "Тело с мягкими сократимыми щупальцами, мягкое, часто полупрозрачное.",
+                    animalImage: "images/coelenterata.png",
+                    next: "13",
+                    isIntermediate: true,
+                    needsSpecialized: false
+                },
+                "order_limnomedusae": {
+                    title: "Отряд Limnomedusae, род Craspedacusta",
+                    description: "Пресноводная медуза. Тело медузообразное, полупрозрачное, шириной до 15-20 мм. В крупных стоячих водоемах, в толще воды, летом при сильном прогреве воды, изредка.",
+                    animalImage: "images/limnomedusae.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "order_hydrida": {
+                    title: "Отряд Hydrida – Гидры, сем. Hydridae, род Hydra",
+                    description: "Тело в виде полипа (короткий стержень с венчиком из 5-10 щупалец на конце), шириной 1-2 мм. В различных постоянных водоемах, обычно на растениях, часто.",
+                    animalImage: "images/hydra.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "class_turbellaria": {
+                    title: "Тип Плоские Черви (Plathelminthes), класс Ресничные черви (Turbellaria)",
+                    description: "Тело мягкое, уплощенное, длиной до 25 мм. Для детального определения планарий перейдите к специализированному определителю.",
+                    animalImage: "images/turbellaria.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель червей и коловраток",
+                            link: "worms.html",
+                            icon: "😑"
+                        }
+                    ]
+                },
+                "class_gordiacea": {
+                    title: "Тип Головохоботные черви (Cephalorhyncha), класс Волосатики (Gordiacea)",
+                    description: "Тело цилиндрическое, тонное, длиной 5-80 см, толщиной 1-1.5 мм. На дне различных водоемов у берега.",
+                    animalImage: "images/gordiacea.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "subclass_acariformes_small": {
+                    title: "Тип Членистоногие, класс Паукообразные, отряд Клещи (Acariformes)",
+                    description: "Тело не расчленено, имеет пару глаз и три (у личинок) или четыре пары длинных членистых ног. В зарослях и на дне различных водоемов.",
+                    animalImage: "images/acariformes.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "subclass_crustacea_part": {
+                    title: "Класс Ракообразные (Crustacea), часть",
+                    description: "Тело имеет один глаз на переднем конце и несколько пар членистых конечностей, разделено на сегменты (Copepoda) или одето тонной двустворчатой раковиной (Cladocera).",
+                    animalImage: "images/crustacea_small.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель ракообразных",
+                            link: "crustacea.html",
+                            icon: "🦐"
+                        }
+                    ]
+                },
+                "class_tardigrada": {
+                    title: "Тип и класс Тихоходки (Tardigrada)",
+                    description: "Тело вытянутое, с явно выраженной головой, несет пару глаз и четыре пары коротких нечленистых ползательных ножек, вооруженных коготками. Антенн нет. Ползают по подводным предметам.",
+                    animalImage: "images/tardigrada.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "subclass_copepoda_larvae": {
+                    title: "Тип Членистоногие, класс Ракообразные, часть (личинки подкласса Copepoda)",
+                    description: "Тело яйцевидно-уплощенной формы, несет три пары коротких плавательных конечностей со щетинками. В толще воды.",
+                    animalImage: "images/copepoda.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель ракообразных",
+                            link: "crustacea.html",
+                            icon: "🦐"
+                        }
+                    ]
+                },
+                "class_trematoda_larvae": {
+                    title: "Тип Плоские Черви, класс Сосальщики (Trematoda), личинки (церкарии)",
+                    description: "На теле две микроскопических присоски; плавают, резко взмахивая хвостовым отделом. Выходят из улиток, где развивается предыдущая стадия личинки (редия) и некоторое время плавают в толще воды. Обычно в лужах.",
+                    animalImage: "images/trematoda.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "class_rotatoria_part": {
+                    title: "Тип и класс Коловратки (Rotatoria)",
+                    description: "На теле венчик ресничек (коловращательный аппарат), присосок нет. Плавают или ползают при помощи ресничек. Для детального определения перейдите к специализированному определителю.",
+                    animalImage: "images/rotatoria.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель червей и коловраток",
+                            link: "worms.html",
+                            icon: "⚙️"
+                        }
+                    ]
+                },
+                "bivalvia_larvae": {
+                    title: "Тип Моллюски, класс Двустворчатые, часть (личинки-глохидии сем. Unionidae)",
+                    description: "Тело в двустворчатой раковине с крупным шипом на краю каждой створки; плавает, хлопая створками. Выходят из материнской особи и плавают в толще воды, затем могут прикрепляться к коже рыб.",
+                    animalImage: "images/bivalvia_larvae.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                },
+                "class_rotatoria_part2": {
+                    title: "Тип и класс Коловратки (Rotatoria)",
+                    description: "Тело имеет двустороннюю симметрию и плотный полупрозрачный покров определенной геометрической формы, иногда с длинными боковыми отростки; у переднего конца венчик длинных ресничек. Для детального определения перейдите к специализированному определителю.",
+                    animalImage: "images/rotatoria2.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: true,
+                    specializedLinks: [
+                        {
+                            text: "Определитель червей и коловраток",
+                            link: "worms.html",
+                            icon: "⚙️"
+                        }
+                    ]
+                },
+                "kingdom_protista": {
+                    title: "Тип (царство) Простейшие (Protista)",
+                    description: "Тело не имеет двусторонней симметрии и сколь-нибудь плотных покровов, прозрачное, одноклеточное.",
+                    animalImage: "images/protista.png",
+                    next: null,
+                    isIntermediate: false,
+                    needsSpecialized: false
+                }
+            }
+        };
+
+        // Переменные состояния
+        let currentQuestionId = "1";
+        let history = [];
+        let answerHistory = []; // Отдельная история ответов для отображения
+        let stepCounter = 1;
+
+        // Элементы DOM
+        const startContainer = document.getElementById('startContainer');
+        const mainContent = document.getElementById('mainContent');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const questionText = document.getElementById('questionText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        const tableContainer = document.getElementById('tableContainer');
+        const animalContainer = document.getElementById('animalContainer');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const toHubBtn = document.getElementById('toHubBtn');
+        const answerButtons = document.getElementById('answerButtons');
+        const continueButtons = document.getElementById('continueButtons');
+        const specializedButtons = document.getElementById('specializedButtons');
+        const specializedButtonsGrid = document.getElementById('specializedButtonsGrid');
+        const specializedNote = document.getElementById('specializedNote');
+        const stepCountElement = document.getElementById('stepCount');
+        const startBtn = document.getElementById('startBtn');
+        const historyList = document.getElementById('historyList');
+        const authorPhoto = document.getElementById('authorPhoto');
+        const genieQuestionImage = document.getElementById('genieQuestionImage');
+        const genieResultImage = document.getElementById('genieResultImage');
+
+        // Функция для открытия полноэкранного режима изображения
+        function openFullscreenImage(src, alt) {
+            const overlay = document.createElement('div');
+            overlay.className = 'fullscreen-overlay';
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.style.maxWidth = '95%';
+            imgContainer.style.maxHeight = '95%';
+            imgContainer.style.display = 'flex';
+            imgContainer.style.flexDirection = 'column';
+            imgContainer.style.alignItems = 'center';
+            
+            const fullImg = document.createElement('img');
+            fullImg.src = src;
+            fullImg.alt = alt;
+            fullImg.className = 'fullscreen-image';
+            
+            const caption = document.createElement('div');
+            caption.className = 'fullscreen-caption';
+            caption.textContent = alt;
+            
+            const hint = document.createElement('div');
+            hint.className = 'fullscreen-hint';
+            hint.textContent = '(кликните в любом месте для закрытия)';
+            
+            imgContainer.appendChild(fullImg);
+            imgContainer.appendChild(caption);
+            imgContainer.appendChild(hint);
+            overlay.appendChild(imgContainer);
+            document.body.appendChild(overlay);
+            
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+            };
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function closeOnEscape(event) {
+                if (event.key === 'Escape') {
+                    if (document.querySelector('.fullscreen-overlay')) {
+                        document.body.removeChild(overlay);
+                        document.removeEventListener('keydown', closeOnEscape);
+                    }
+                }
+            });
+        }
+
+        // Функция проверки существования файла
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Функция создания изображения таблицы
+        function createTableImage(tableNumber) {
+            const imgPath = `images/table${tableNumber}.png`;
+            
+            checkImageExists(imgPath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imgPath;
+                    img.alt = `Таблица ${tableNumber}`;
+                    img.className = 'table-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imgPath, `Таблица ${tableNumber}`);
+                    };
+                    
+                    tableContainer.innerHTML = '';
+                    tableContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `Таблица ${tableNumber} • Кликните для увеличения`;
+                    tableContainer.appendChild(caption);
+                } else {
+                    tableContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Таблица ${tableNumber} временно недоступна</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция создания изображения животного
+        function createAnimalImage(imagePath, altText) {
+            if (!imagePath) {
+                animalContainer.innerHTML = '';
+                return;
+            }
+            
+            checkImageExists(imagePath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imagePath;
+                    img.alt = altText;
+                    img.className = 'animal-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imagePath, altText);
+                    };
+                    
+                    animalContainer.innerHTML = '';
+                    animalContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `${altText} • Кликните для увеличения`;
+                    animalContainer.appendChild(caption);
+                } else {
+                    animalContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Изображение ${altText} не найдено</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция обновления истории
+        function updateHistoryDisplay() {
+            if (answerHistory.length === 0) {
+                historyList.innerHTML = "Пока здесь пусто... Начните отвечать на вопросы!";
+                return;
+            }
+            
+            let historyHtml = '';
+            answerHistory.forEach((item, index) => {
+                const questionText = item.question.length > 60 ? 
+                    item.question.substring(0, 60) + '...' : item.question;
+                
+                const answerClass = item.answer === 'ДА' ? 'history-answer' : 'history-answer no';
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div class="history-question">
+                            <strong>${index + 1}.</strong> ${questionText}
+                        </div>
+                        <div class="${answerClass}">${item.answer}</div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = historyHtml;
+        }
+
+        // Функция создания кнопок для специализированных определителей
+        function createSpecializedButtons(specializedLinks) {
+            specializedButtonsGrid.innerHTML = '';
+            
+            if (!specializedLinks || specializedLinks.length === 0) {
+                specializedButtons.classList.add('hidden');
+                return;
+            }
+            
+            specializedLinks.forEach(linkData => {
+                const button = document.createElement('button');
+                button.className = 'specialized-btn';
+                button.innerHTML = `${linkData.icon || ''} ${linkData.text}`;
+                
+                button.onclick = function() {
+                    window.location.href = linkData.link;
+                };
+                
+                specializedButtonsGrid.appendChild(button);
+            });
+            
+            specializedButtons.classList.remove('hidden');
+        }
+
+        // Функция обновления отображения
+        function updateDisplay() {
+            stepCountElement.textContent = stepCounter;
+            
+            // Очищаем контейнеры
+            tableContainer.innerHTML = '';
+            animalContainer.innerHTML = '';
+            
+            // Скрываем все дополнительные кнопки
+            specializedButtons.classList.add('hidden');
+            specializedNote.classList.add('hidden');
+            
+            // Проверяем, находимся ли мы на результате
+            if (determinatorData.results[currentQuestionId]) {
+                const result = determinatorData.results[currentQuestionId];
+                
+                // Показываем результат
+                questionContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                
+                // Показываем изображение животного (если есть)
+                createAnimalImage(result.animalImage, result.title);
+                
+                // Показываем правильные кнопки
+                if (result.next) {
+                    answerButtons.classList.add('hidden');
+                    continueButtons.classList.remove('hidden');
+                } else {
+                    answerButtons.classList.add('hidden');
+                    continueButtons.classList.add('hidden');
+                }
+                
+                // Проверяем, нужен ли переход к специализированному определителю
+                if (result.needsSpecialized && result.specializedLinks) {
+                    specializedNote.classList.remove('hidden');
+                    createSpecializedButtons(result.specializedLinks);
+                }
+            } 
+            else if (determinatorData.questions[currentQuestionId]) {
+                const question = determinatorData.questions[currentQuestionId];
+                
+                // Показываем вопрос
+                questionContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                questionText.textContent = question.question;
+                
+                // Показываем таблицу (если есть)
+                if (question.table) {
+                    createTableImage(question.table);
+                } else {
+                    tableContainer.innerHTML = '';
+                }
+                
+                answerButtons.classList.remove('hidden');
+                continueButtons.classList.add('hidden');
+            }
+            
+            // Обновляем историю
+            updateHistoryDisplay();
+        }
+
+        // Обработчики событий
+        startBtn.addEventListener('click', function() {
+            startContainer.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            updateDisplay();
+        });
+
+        yesBtn.addEventListener('click', function() {
+            const question = determinatorData.questions[currentQuestionId];
+            if (question) {
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'ДА'
+                });
+                
+                history.push(currentQuestionId);
+                currentQuestionId = question.yes;
+                stepCounter++;
+                updateDisplay();
+            }
+        });
+
+        noBtn.addEventListener('click', function() {
+            const question = determinatorData.questions[currentQuestionId];
+            if (question) {
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'НЕТ'
+                });
+                
+                history.push(currentQuestionId);
+                currentQuestionId = question.no;
+                stepCounter++;
+                updateDisplay();
+            }
+        });
+
+        continueBtn.addEventListener('click', function() {
+            const result = determinatorData.results[currentQuestionId];
+            if (result && result.next) {
+                history.push(currentQuestionId);
+                currentQuestionId = result.next;
+                stepCounter++;
+                updateDisplay();
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            if (history.length > 0 && answerHistory.length > 0) {
+                // Удаляем последний ответ из истории
+                answerHistory.pop();
+                
+                currentQuestionId = history.pop();
+                stepCounter--;
+                updateDisplay();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите начать заново? Вся история ответов будет очищена.')) {
+                currentQuestionId = "1";
+                history = [];
+                answerHistory = [];
+                stepCounter = 1;
+                updateDisplay();
+            }
+        });
+
+        // Добавляем возможность увеличения изображений по клику
+        authorPhoto.onclick = function() {
+            openFullscreenImage('images/author1.png', 'М.В. Чертопруд');
+        };
+        
+        genieQuestionImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн задаёт вопрос');
+        };
+        
+        genieResultImage.onclick = function() {
+            openFullscreenImage('images/genie2.png', 'Джинн радуется результату');
+        };
+
+        // Управление с клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (startContainer.classList.contains('hidden')) {
+                switch(event.key) {
+                    case 'y':
+                    case 'Y':
+                    case 'д':
+                    case 'Д':
+                    case ' ':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            yesBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'n':
+                    case 'N':
+                    case 'н':
+                    case 'Н':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            noBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'c':
+                    case 'C':
+                    case 'ц':
+                    case 'Ц':
+                    case 'Enter':
+                        if (!continueButtons.classList.contains('hidden')) {
+                            continueBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                    case 'Backspace':
+                        backBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'Escape':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'r':
+                    case 'R':
+                    case 'к':
+                    case 'К':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'f':
+                    case 'F':
+                    case 'а':
+                    case 'А':
+                        // Быстрое открытие полноэкранного режима для текущего изображения
+                        const currentTableImg = document.querySelector('.table-image');
+                        const currentAnimalImg = document.querySelector('.animal-image');
+                        const currentGenieImg = document.querySelector('.genie-image');
+                        
+                        if (currentTableImg && currentTableImg.style.display !== 'none') {
+                            openFullscreenImage(currentTableImg.src, currentTableImg.alt);
+                            event.preventDefault();
+                        } else if (currentAnimalImg && currentAnimalImg.style.display !== 'none') {
+                            openFullscreenImage(currentAnimalImg.src, currentAnimalImg.alt);
+                            event.preventDefault();
+                        } else if (currentGenieImg && currentGenieImg.style.display !== 'none') {
+                            openFullscreenImage(currentGenieImg.src, currentGenieImg.alt);
+                            event.preventDefault();
+                        }
+                        break;
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                startBtn.click();
+                event.preventDefault();
+            }
+        });
+
+        // Предзагрузка основных изображений
+        const preloadImages = [
+            'images/author1.png',
+            'images/genie1.png',
+            'images/genie2.png',
+            'images/table2.png',
+            'images/table3.png',
+            'images/arthropoda.png',
+            'images/insecta.png',
+            'images/arachnida.png',
+            'images/crustacea.png',
+            'images/mollusca.png',
+            'images/bivalvia.png',
+            'images/gastropoda.png',
+            'images/diptera.png',
+            'images/annelida.png',
+            'images/hirudinea.png',
+            'images/polychaeta.png',
+            'images/oligochaeta.png',
+            'images/coelenterata.png',
+            'images/limnomedusae.png',
+            'images/hydra.png',
+            'images/turbellaria.png',
+            'images/gordiacea.png',
+            'images/acariformes.png',
+            'images/crustacea_small.png',
+            'images/tardigrada.png',
+            'images/copepoda.png',
+            'images/trematoda.png',
+            'images/rotatoria.png',
+            'images/bivalvia_larvae.png',
+            'images/rotatoria2.png',
+            'images/protista.png'
+        ];
+
+        preloadImages.forEach(function(src) {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Инициализация
+        console.log("Главный определитель М.В. Чертопруда загружен (версия 3.0 с Hubworld). Нажмите 'Начать определение!'");
+    </script>
+</body>
+</html>

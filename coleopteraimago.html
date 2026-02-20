@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определитель имаго жуков (Coleoptera) по М.В. Чертопруду</title>
+    <style>
+        /* Стили с абрикосовой темой для жуков */
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffcc99, #ffb366);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .author-photo {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .author-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .memorial-text {
+            font-size: 24px;
+            color: #2c3e50;
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #ff9933;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #ff9933, #e68a00);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.4);
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 153, 51, 0.6);
+        }
+        
+        .question-box, .result-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            position: relative;
+            border-left: 6px solid #ff9933;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-box {
+            border-left-color: #27ae60;
+            background: linear-gradient(to right, #e8f5e9, #d4edda);
+        }
+        
+        .genie-image {
+            width: 300px;
+            height: 225px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .genie-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .table-image {
+            max-width: 95%;
+            max-height: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .table-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .animal-image {
+            max-width: 95%;
+            max-height: 350px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animal-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .yes-btn { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+        }
+        
+        .no-btn { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b); 
+            color: white; 
+        }
+        
+        .continue-btn { 
+            background: linear-gradient(135deg, #3498db, #2980b9); 
+            color: white; 
+        }
+        
+        .back-btn { 
+            background: linear-gradient(135deg, #f39c12, #e67e22); 
+            color: white; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+            color: white; 
+        }
+        
+        .hub-btn {
+            background: linear-gradient(135deg, #ff9933, #e68a00);
+            color: white;
+        }
+        
+        .specialized-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .family-btn {
+            background: linear-gradient(135deg, #ff9933, #e68a00);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .result-title {
+            color: #27ae60;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #34495e;
+        }
+        
+        .step-counter {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .genie-speech {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #f1c40f;
+        }
+        
+        .genie-speech:after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 15px 15px 0;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .genie-speech:before {
+            content: '';
+            position: absolute;
+            border-style: solid;
+            border-width: 16px 16px 0;
+            border-color: #f1c40f transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .history-panel {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9933;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .history-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-question {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .history-answer {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .history-answer.no {
+            color: #e74c3c;
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .intro-text {
+            background: #fff5e6;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9933;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .intro-text h3 {
+            margin-top: 0;
+            color: #cc6600;
+        }
+        
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff9933;
+            box-shadow: 0 8px 20px rgba(255, 153, 51, 0.2);
+        }
+        
+        .order-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .order-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .order-description {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .info-note {
+            background: #ffe6cc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ff8000;
+            font-size: 16px;
+        }
+        
+        .specialized-note {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .family-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .author-photo {
+                max-width: 90%;
+                max-height: 400px;
+            }
+            
+            .genie-image {
+                width: 250px;
+                height: 188px;
+            }
+            
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            .history-item {
+                flex-direction: column;
+            }
+            
+            .history-question {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+            
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .genie-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .author-photo {
+                max-width: 95%;
+                max-height: 350px;
+            }
+        }
+        
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .fullscreen-image {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid white;
+        }
+        
+        .fullscreen-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .fullscreen-hint {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="startContainer" class="start-screen">
+            <img src="images/genie1.png" alt="Джинн определителя жуков" class="author-photo" id="mainImage">
+            <div class="memorial-text">
+                Определитель имаго жуков (Coleoptera)
+            </div>
+            
+            <div class="intro-text">
+                <h3>🐞 Отряд ЖУКИ (Coleoptera)</h3>
+                <p>Жуки, или жесткокрылые, представлены в водоемах относительно небольшим числом семейств, но на обеих стадиях развития – личинок и имаго (хотя окукливание и полное превращение обычно происходит на суше).</p>
+                <p>Водные жуки обычно первыми заселяют вновь образовавшиеся лужи и часто доминируют по разнообразию и обилию в сообществах временных водоемов. Кроме того, много водных жуков в заросших прудах, а в больших водоемах – обычно только у кромки берега и в зарослях растений.</p>
+                <p>Взрослые жуки похожи на клопов – с компактным, крепко сбитым жестким телом, отличаются парными челюстями (вместо хоботка у клопов) и неперекрещивающимися жесткими передними крыльями (их называют надкрылья).</p>
+                <div class="info-note">
+                    <strong>Структура определителя:</strong> Сначала определите семейство жука, затем для некоторых семейств можно определить род. Для определения используйте таблицы 45, 46, 49, 50, 51.
+                </div>
+            </div>
+            
+            <button class="start-button" id="startBtn">НАЧАТЬ ОПРЕДЕЛЕНИЕ СЕМЕЙСТВ</button>
+            <button class="hub-btn" id="hubBtn" style="margin-top: 20px;">← ВЕРНУТЬСЯ К ОПРЕДЕЛИТЕЛЮ НАСЕКОМЫХ</button>
+        </div>
+        
+        <!-- Основной интерфейс определителя (скрыт до старта) -->
+        <div id="mainContent" class="hidden">
+            <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 32px;">
+                🐞 Определитель имаго жуков (Coleoptera)
+            </h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-style: italic; font-size: 18px;">
+                По методике М.В. Чертопруда и Е.С. Чертопруд • Версия 1.0
+            </p>
+            
+            <div class="step-counter">
+                Шаг: <span id="stepCount">1</span> • <span id="currentSection">Определение семейств</span>
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel">
+                <div class="history-title" id="historyTitle">История определения:</div>
+                <div id="historyList">Пока здесь пусто...</div>
+            </div>
+            
+            <!-- Контейнер вопроса -->
+            <div id="questionContainer" class="question-box hidden">
+                <div class="question-content">
+                    <img src="images/genie1.png" alt="Джинн задаёт вопрос" class="genie-image" id="genieQuestionImage">
+                    <div class="genie-speech">
+                        <div class="question-text" id="questionText">Загрузка вопроса...</div>
+                    </div>
+                </div>
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Контейнер результата (для семейств и родов) -->
+            <div id="resultContainer" class="result-box hidden">
+                <div class="content-grid">
+                    <div>
+                        <img src="images/genie2.png" alt="Джинн радуется" class="genie-image" id="genieResultImage">
+                    </div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle">Результат определения</h2>
+                        <div class="result-description" id="resultDescription"></div>
+                    </div>
+                </div>
+                <div id="animalContainer"></div>
+                
+                <!-- Примечание о продолжении определения родов -->
+                <div id="specializedNote" class="specialized-note hidden">
+                    Для детального определения родов этого семейства:
+                </div>
+                
+                <!-- Сетка кнопок для определения родов -->
+                <div id="familyButtons" class="buttons hidden">
+                    <div class="family-buttons-grid" id="familyButtonsGrid">
+                        <!-- Кнопки будут добавляться динамически -->
+                    </div>
+                </div>
+                
+                <!-- Кнопка продолжения для определения родов -->
+                <div class="buttons hidden" id="continueButtons">
+                    <button class="continue-btn" id="continueBtn">ПРОДОЛЖИТЬ ОПРЕДЕЛЕНИЕ РОДОВ →</button>
+                </div>
+            </div>
+            
+            <!-- Кнопки ответов -->
+            <div class="buttons" id="answerButtons">
+                <button class="yes-btn" id="yesBtn">ДА ✓</button>
+                <button class="no-btn" id="noBtn">НЕТ ✗</button>
+            </div>
+            
+            <!-- Навигационные кнопки -->
+            <div class="buttons">
+                <button class="back-btn" id="backBtn">← НАЗАД</button>
+                <button class="restart-btn" id="restartBtn">🔄 НАЧАТЬ СНАЧАЛА</button>
+                <button class="hub-btn" id="toHubBtn">← В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+            
+            <div class="copyright">
+                © 2026 • Определитель имаго жуков по М.В. Чертопруду • Для образовательных целей<br>
+                Все изображения защищены авторским правом
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные определителя имаго жуков (Coleoptera)
+        const determinatorData = {
+            // Основной ключ для определения семейств (14 вопросов)
+            main: {
+                start: "q1",
+                questions: {
+                    "q1": {
+                        question: "Усики нитевидные (из 10-11 относительно коротких члеников, без изломов и утолщений, табл. 45: 9-10), длиннее головы?",
+                        yes: "q2",
+                        no: "q6",
+                        table: "45"
+                    },
+                    "q2": {
+                        question: "Задние ноги с густыми плавательными щетинками, их основания сближены (табл. 45: 13). Тело обтекаемой формы (без выступающих углов, сужено спереди и сзади, табл. 46: 1, 3). Хорошо плавают?",
+                        yes: "q3",
+                        no: "q5",
+                        table: "45"
+                    },
+                    "q3": {
+                        question: "На задних тазиках бедренные покрышки – крупные пластинки, прикрывающие снизу основания задних ног и часть брюшка (табл. 45: 14). Видно 10 члеников усиков. 2-5 мм (табл. 46: 1)?",
+                        yes: "r_haliplidae",
+                        no: "q4",
+                        table: "45"
+                    },
+                    "q4": {
+                        question: "Низ тела почти плоский, усики в средней части немного расширены и имеют перетяжки между члениками (табл. 45: 9). Тело красновато-бурое. 3.5-5 мм?",
+                        yes: "r_noteridae",
+                        no: "r_dytiscidae",
+                        table: "45"
+                    },
+                    "q5": {
+                        question: "Лапки 4-члениковые, обычно с широким двулопастным 3-м члеником (табл. 45: 15, 46: 4). 5-13 мм?",
+                        yes: "r_chrysomelidae",
+                        no: "r_elmidae_part",
+                        table: "45"
+                    },
+                    "q6": {
+                        question: "Глаз две пары (сверху и снизу головы), передние ноги длиннее средних и задних, усики короткие, ушковидные (табл. 45: 4, 11, 12, 46: 2). 5-8 мм?",
+                        yes: "r_gyrinidae",
+                        no: "q7",
+                        table: "45"
+                    },
+                    "q7": {
+                        question: "Усики булавовидные (расширяются к вершине), короче головы, часто подогнуты под глаза и плохо видны. Длинные трехчлениковые челюстные щупики длиннее усиков или равны им (табл. 45: 1)?",
+                        yes: "q8",
+                        no: "q12",
+                        table: "45"
+                    },
+                    "q8": {
+                        question: "Переднеспинка гладкая, без вдавлений, надкрылья прикрывают все брюшко. Тело овальное или полушаровидное (табл. 46: 6-7)?",
+                        yes: "q9",
+                        no: "q10",
+                        table: "46"
+                    },
+                    "q9": {
+                        question: "Голова спереди с угловидным вырезом (табл. 46: 6). Последний членик задних лапок длиннее остальных члеников, вместе взятых. 5.5-7 мм?",
+                        yes: "r_spercheidae",
+                        no: "r_hydrophilidae",
+                        table: "46"
+                    },
+                    "q10": {
+                        question: "Переднеспинка с пятью четкими продольными бороздками (табл. 46: 8). 2-7 мм?",
+                        yes: "r_helophoridae",
+                        no: "q11",
+                        table: "46"
+                    },
+                    "q11": {
+                        question: "Переднеспинка с семью широкими ямками, образующими два поперечных ряда (табл. 46: 11). 3-5 мм?",
+                        yes: "r_hydrochidae",
+                        no: "r_hydraenidae",
+                        table: "46"
+                    },
+                    "q12": {
+                        question: "Передняя часть головы вытянута в трубку. Усики коленчатые, с резким изломом между длинными члениками. 1.5-8 мм (табл. 45: 3, 46: 9)?",
+                        yes: "r_curculionidae",
+                        no: "q13",
+                        table: "45"
+                    },
+                    "q13": {
+                        question: "Ноги расширенные, копательные, с короткими члениками лапки. 3-7 мм (табл. 45: 7, 17, 46: 10)?",
+                        yes: "r_heteroceridae",
+                        no: "q14",
+                        table: "45"
+                    },
+                    "q14": {
+                        question: "Усики с ушковидным боковым выростом, переднеспинка гладкая. 4-5 мм (табл. 45: 5, 46: 13)?",
+                        yes: "r_dryopidae",
+                        no: "r_elmidae_macronychus",
+                        table: "45"
+                    }
+                },
+                results: {
+                    "r_haliplidae": {
+                        title: "Семейство Haliplidae – Плавунчики",
+                        description: "Задние ноги с плавательными щетинками. На задних тазиках бедренные покрышки – крупные пластинки, прикрывающие снизу основания задних ног и часть брюшка. 2-5 мм. В зарослях различных водоемов.",
+                        animalImage: null,
+                        next: "haliplidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_noteridae": {
+                        title: "Семейство Noteridae – Толстоусы (ранее Dytiscidae), род Noterus",
+                        description: "Низ тела почти плоский, усики в средней части немного расширены и имеют перетяжки между члениками. Тело красновато-бурое. 3.5-5 мм. В зарослях стоячих водоемах, довольно часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_dytiscidae": {
+                        title: "Семейство Dytiscidae – Плавунцы",
+                        description: "Низ тела выпуклый, как и верх, усики нитевидные без расширений и перетяжек. Тело различной окраски. 1.5-40 мм. В различных водоемах, хищники.",
+                        animalImage: null,
+                        next: "dytiscidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_chrysomelidae": {
+                        title: "Семейство Chrysomelidae – Листоеды",
+                        description: "Лапки 4-члениковые, обычно с широким двулопастным 3-м члеником. 5-13 мм. На водных растениях, часто вне воды.",
+                        animalImage: null,
+                        next: "chrysomelidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_elmidae_part": {
+                        title: "Семейство Elmidae (= Helmidae) (часть)",
+                        description: "Лапки 5-члениковые с самым длинным последним члеником, 3-й членик не двулопастной. 1.5-8 мм. В реках и ручьях.",
+                        animalImage: null,
+                        next: "elmidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_gyrinidae": {
+                        title: "Семейство Gyrinidae – Вертячки",
+                        description: "Глаз две пары (сверху и снизу головы), передние ноги длиннее средних и задних, усики короткие, ушковидные. 5-8 мм. В различных водоемах, обычно на поверхности воды.",
+                        animalImage: null,
+                        next: "gyrinidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_spercheidae": {
+                        title: "Семейство Spercheidae, Spercheus emarginatus",
+                        description: "Усики булавовидные. Голова спереди с угловидным вырезом. Последний членик задних лапок длиннее остальных члеников, вместе взятых. 5.5-7 мм. В стоячих заиленных водоемах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_hydrophilidae": {
+                        title: "Семейство Hydrophilidae – Водолюбы",
+                        description: "Усики булавовидные. Голова спереди без выреза. Последний членик задних лапок короче остальных члеников, вместе взятых. 1-47 мм. В стоячих водоемах.",
+                        animalImage: null,
+                        next: "hydrophilidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_helophoridae": {
+                        title: "Семейство Helophoridae – Морщинники, род Helophorus",
+                        description: "Переднеспинка с пятью четкими продольными бороздками. 2-7 мм. В стоячих водоемах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_hydrochidae": {
+                        title: "Семейство Hydrochidae, род Hydrochus",
+                        description: "Переднеспинка с семью широкими ямками, образующими два поперечных ряда. 3-5 мм. В стоячих водоемах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_hydraenidae": {
+                        title: "Семейство Hydraenidae – Водобродки",
+                        description: "Переднеспинка с небольшими вдавлениями вдоль боков или гладкая. 1-2.5 мм. В различных водоемах.",
+                        animalImage: null,
+                        next: "hydraenidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_curculionidae": {
+                        title: "Семейство Curculionidae – Долгоносики",
+                        description: "Передняя часть головы вытянута в трубку. Усики коленчатые, с резким изломом между длинными члениками. 1.5-8 мм. На водных растениях, часто вне воды.",
+                        animalImage: null,
+                        next: "curculionidae_start",
+                        isIntermediate: true,
+                        needsSpecialized: false
+                    },
+                    "r_heteroceridae": {
+                        title: "Семейство Heteroceridae – Пилоусы, род Heterocerus",
+                        description: "Ноги расширенные, копательные, с короткими члениками лапки. 3-7 мм. В норках илистых и песчаных берегов крупных водоемов, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_dryopidae": {
+                        title: "Семейство Dryopidae – Коготники, род Dryops",
+                        description: "Усики с ушковидным боковым выростом, переднеспинка гладкая. 4-5 мм. В стоячих водоемах на растениях, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    },
+                    "r_elmidae_macronychus": {
+                        title: "Семейство Elmidae, Macronychus quadrituberculatus",
+                        description: "Усики без бокового выроста, переднеспинка с парой пологих волосистых бугров, а надкрылья – еще с парой таких бугров. 2.5-3.5 мм. В реках на корягах, редко.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false,
+                        needsSpecialized: false
+                    }
+                }
+            },
+            
+            // Семейство Gyrinidae – Вертячки
+            gyrinidae: {
+                start: "g1",
+                questions: {
+                    "g1": {
+                        question: "Верх голый, уплощенный. Надкрылья с 11-ю продольными рядами точек (табл. 46: 2)?",
+                        yes: "r_gyrinus",
+                        no: "r_orectochilus",
+                        table: "46"
+                    }
+                },
+                results: {
+                    "r_gyrinus": {
+                        title: "Род Gyrinus",
+                        description: "Верх голый, уплощенный. Надкрылья с 11-ю продольными рядами точек. В различных водоемах, очень часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_orectochilus": {
+                        title: "Orectochilus villosus",
+                        description: "Верх в мелких густых волосках, сильно выпуклый. Надкрылья в мелких беспорядочных точках. В реках, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Haliplidae – Плавунчики
+            haliplidae: {
+                start: "h1",
+                questions: {
+                    "h1": {
+                        question: "Переднеспинка плоская, с параллельными боковыми краями. Надкрылья с продольными ребрами у плечевых углов (табл. 49: 2)?",
+                        yes: "r_brychius",
+                        no: "r_haliplus",
+                        table: "49"
+                    }
+                },
+                results: {
+                    "r_brychius": {
+                        title: "Brychius elevatus",
+                        description: "Переднеспинка плоская, с параллельными боковыми краями. Надкрылья с продольными ребрами у плечевых углов. В реках и ручьях на растениях, корягах, опаде, довольно часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_haliplus": {
+                        title: "Род Haliplus",
+                        description: "Переднеспинка выпуклая, сужается кпереди. Надкрылья без продольных ребер. В зарослях различных водоемов, очень часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Dytiscidae – Плавунцы (упрощенный ключ - только основные группы)
+            dytiscidae: {
+                start: "d1",
+                questions: {
+                    "d1": {
+                        question: "Щитка между основаниями надкрылий нет (табл. 49: 14-24). Длина тела 1.5-5.5 мм?",
+                        yes: "d2",
+                        no: "d18",
+                        table: "49"
+                    },
+                    "d2": {
+                        question: "Лапки передних и средних ног явственно пятичлениковые (табл. 49: 3). Длина тела 4-5 мм. Окраска буро-зеленоватая (табл. 49: 14)?",
+                        yes: "r_laccophilus",
+                        no: "d3",
+                        table: "49"
+                    },
+                    "d3": {
+                        question: "В задней части переднеспинки две продольные бороздки, которые пересекают основание переднеспинки и заходят на основание надкрылий (табл. 49: 15). Длина 1.5-2 мм?",
+                        yes: "d4",
+                        no: "d5",
+                        table: "49"
+                    },
+                    "d4": {
+                        question: "Голова с поперечной нитевидной бороздкой, соединяющей задние края глаз. Надкрылья без явных бороздок вдоль шва. 1.7-2 мм (табл. 49: 15)?",
+                        yes: "r_bidessus",
+                        no: "r_hydroglyphus",
+                        table: "49"
+                    },
+                    "d5": {
+                        question: "Коготки задних лапок резко различаются по длине (хорошо виден лишь один коготок, второй в несколько раз короче). Тело очень короткое и выпуклое, окраска буро-красная. 3.9-5.3 мм?",
+                        yes: "r_hyphydrus",
+                        no: "d6",
+                        table: null
+                    },
+                    "d6": {
+                        question: "Надкрылья черные или бурые, иногда с небольшими светлыми пятнышками. Задний край переднеспинки с четким треугольным выступом на месте щитка. Между направленными назад концами задних тазиков ног нет выемки (табл. 49: 7). 1.7-5.3 мм?",
+                        yes: "r_hydroporus",
+                        no: "d7",
+                        table: "49"
+                    },
+                    "d7": {
+                        question: "Окраска надкрылий пестрая: включает продольные полосы или крупные пятна (табл. 49: 19-24)?",
+                        yes: "d10",
+                        no: "d8",
+                        table: "49"
+                    },
+                    "d8": {
+                        question: "Верх тела серовато-желтый, а низ – черный или желто-черный (табл. 49: 12). 4-4.5 мм?",
+                        yes: "r_hygrotus_polonicus",
+                        no: "d9",
+                        table: "49"
+                    },
+                    "d9": {
+                        question: "Тело широкое, с явным сужением между переднеспинкой и надкрыльями (табл. 49: 17). В ручьях. 4.5-4.8 мм?",
+                        yes: "r_deronectes",
+                        no: "r_laccornis",
+                        table: "49"
+                    },
+                    "d10": {
+                        question: "Передний край головы с очень тонким нитевидным бортиком (смотреть сверху при увеличении 30-70х, табл. 49: 8). Тело короткое, выпуклое, с рисунком из полос или крупных пятен (табл. 49: 9-11). 2-3.7 мм?",
+                        yes: "r_hygrotus_part",
+                        no: "d11",
+                        table: "49"
+                    },
+                    "d11": {
+                        question: "Каждое надкрылье с маленьким зубчиком около вершины (табл. 49: 19). 3.5-5 мм?",
+                        yes: "r_nebrioporus",
+                        no: "d12",
+                        table: "49"
+                    },
+                    "d12": {
+                        question: "На надкрыльях по 6-8 продольных полос, иногда разорванных (табл. 49: 20). 2.7-3.5 мм?",
+                        yes: "r_oreodytes",
+                        no: "d13",
+                        table: "49"
+                    },
+                    "d13": {
+                        question: "На переднеспинке два бабочкообразных темных пятна, оставляющих в середине ромбическую фигуру (табл. 49: 21). 3.8-4.3 мм?",
+                        yes: "r_scarodytes",
+                        no: "d14",
+                        table: "49"
+                    },
+                    "d14": {
+                        question: "Низ тела черный. 3.7-5 мм (табл. 49: 13)?",
+                        yes: "r_hygrotus_impressopunctatus",
+                        no: "d15",
+                        table: "49"
+                    },
+                    "d15": {
+                        question: "Низ тела желто-оранжевый. 3-3.5 мм (табл. 49: 22)?",
+                        yes: "r_porhydrus",
+                        no: "d16",
+                        table: "49"
+                    },
+                    "d16": {
+                        question: "Длина тела 2-2.7 мм (табл. 49: 23-24)?",
+                        yes: "r_graptodytes",
+                        no: "d17",
+                        table: "49"
+                    },
+                    "d17": {
+                        question: "Каждое надкрылье с 6 желтыми пятнами на темном фоне. Переднеспинка сужается от середины кзади (табл. 49: 25). 5.2-5.5 мм?",
+                        yes: "r_stictotarsus",
+                        no: "r_suphrodytes",
+                        table: "49"
+                    },
+                    "d18": {
+                        question: "Глаза с небольшим вырезом на переднем крае, за основанием усика (см. сбоку и спереди, табл. 50: 1). Длина 6-19 мм?",
+                        yes: "d19",
+                        no: "d24",
+                        table: "50"
+                    },
+                    "d19": {
+                        question: "Надкрылья сплошь с резкими поперечными бороздками. Длина 15-19 мм (табл. 50: 8)?",
+                        yes: "r_colymbetes",
+                        no: "d20",
+                        table: "50"
+                    },
+                    "d20": {
+                        question: "Коготки задних лапок примерно равной длины. Задний край члеников задних лапок прямой или слабо скошен (табл. 50: 3)?",
+                        yes: "d21",
+                        no: "d23",
+                        table: "50"
+                    },
+                    "d21": {
+                        question: "Верх с пестрым рисунком из 3-5 угловатых светлых пятен на каждом надкрылье. Эпиплевры надкрылий (их боковые бортики, видимые снизу) очень плавно сужаются на всем протяжении. 7-8 мм (табл. 50: 9, 17)?",
+                        yes: "r_platambus",
+                        no: "d22",
+                        table: "50"
+                    },
+                    "d22": {
+                        question: "Надкрылья бурые, а переднеспинка и голова желтовато-бурые. Тело узкое: длина тела в 2.5 раза больше ширины. 6-8 мм (табл. 50: 10)?",
+                        yes: "r_copelatus",
+                        no: "r_agabus",
+                        table: "50"
+                    },
+                    "d23": {
+                        question: "Задние бедра снизу у внутреннего вершинного угла с косой ямкой, в виде черточки, усаженной щетинками (табл. 50: 7). Верх черный или бронзовый, иногда с желтой боковой каймой. 7.5-14 мм?",
+                        yes: "r_ilybius",
+                        no: "r_rhantus",
+                        table: "50"
+                    },
+                    "d24": {
+                        question: "Длина 28-44 мм (табл. 46: 3)?",
+                        yes: "r_dytiscus",
+                        no: "d25",
+                        table: "46"
+                    },
+                    "d25": {
+                        question: "Большой шип на конце задних голеней заходит за конец 1-го членика лапки. Переднеспинка с полукруглым черным пятном при основании и светлым полукольцом вокруг него (табл. 50: 13-14). 12-15 мм?",
+                        yes: "r_hydaticus",
+                        no: "d26",
+                        table: "50"
+                    },
+                    "d26": {
+                        question: "Черные полосы переднеспинки соединяются с боков, образуя трапецивидную рамку (иногда с небольшими разрывами около углов). Переднеспинка и надкрылья крупноточечные, надкрылья самок с продольными волосистыми желобками (табл. 50: 15). 13-18 мм?",
+                        yes: "r_acilius",
+                        no: "r_graphoderes",
+                        table: "50"
+                    }
+                },
+                results: {
+                    "r_laccophilus": {
+                        title: "Подсем. Laccophilinae, род Laccophilus",
+                        description: "Щитка нет. Лапки передних и средних ног явственно пятичлениковые. Длина 4-5 мм. Окраска буро-зеленоватая. В чистых озерах и реках среди растений, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_bidessus": {
+                        title: "Род Bidessus",
+                        description: "Щитка нет. В задней части переднеспинки две продольные бороздки. Голова с поперечной нитевидной бороздкой. Надкрылья без явных бороздок вдоль шва. 1.7-2 мм. В стоячих водоемах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hydroglyphus": {
+                        title: "Род Hydroglyphus",
+                        description: "Щитка нет. В задней части переднеспинки две продольные бороздки. Голова без такой линии. Надкрылья с узкими бороздками вдоль шва. 2-2.2 мм. В стоячих водоемах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hyphydrus": {
+                        title: "Hyphydrus ovatus",
+                        description: "Щитка нет. Коготки задних лапок резко различаются по длине. Тело очень короткое и выпуклое, окраска буро-красная. 3.9-5.3 мм. В стоячих водоемах, довольно часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hydroporus": {
+                        title: "Род Hydroporus",
+                        description: "Щитка нет. Надкрылья черные или бурые, иногда с пятнышками. Задний край переднеспинки с четким треугольным выступом. 1.7-5.3 мм. В различных, особенно в малых стоячих водоемах, очень часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hygrotus_polonicus": {
+                        title: "Hygrotus polonicus",
+                        description: "Щитка нет. Верх тела серовато-желтый, а низ – черный или желто-черный. 4-4.5 мм. В заиленных лужах и прудах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_deronectes": {
+                        title: "Deronectes latus",
+                        description: "Щитка нет. Тело широкое, с явным сужением между переднеспинкой и надкрыльями. 4.5-4.8 мм. В ручьях. Редок.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_laccornis": {
+                        title: "Laccornis oblongus",
+                        description: "Щитка нет. Тело узкое, почти параллельностороннее, без сужения за переднеспинкой. 4-4.5 мм. Встречается в торфяных болотах. Редок.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hygrotus_part": {
+                        title: "Род Hygrotus (часть)",
+                        description: "Щитка нет. Передний край головы с очень тонким нитевидным бортиком. Тело короткое, выпуклое, с рисунком из полос или крупных пятен. 2-3.7 мм. В различных водоемах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_nebrioporus": {
+                        title: "Род Nebrioporus (= Potamonectes)",
+                        description: "Щитка нет. Каждое надкрылье с маленьким зубчиком около вершины. 3.5-5 мм. В ручьях и реках, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_oreodytes": {
+                        title: "Oreodytes septentrionalis",
+                        description: "Щитка нет. На надкрыльях по 6-8 продольных полос, иногда разорванных. 2.7-3.5 мм. В холодных ручьях и речках, редко (к северу чаще).",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_scarodytes": {
+                        title: "Scarodytes halensis",
+                        description: "Щитка нет. На переднеспинке два бабочкообразных темных пятна, оставляющих в середине ромбическую фигуру. 3.8-4.3 мм. В речках и прудах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hygrotus_impressopunctatus": {
+                        title: "Hygrotus impressopunctatus",
+                        description: "Щитка нет. Низ тела черный. 3.7-5 мм. В прудах и лужах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_porhydrus": {
+                        title: "Porhydrus lineatus",
+                        description: "Щитка нет. Низ тела желто-оранжевый. 3-3.5 мм. В различных водоемах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_graptodytes": {
+                        title: "Род Graptodytes",
+                        description: "Щитка нет. Длина тела 2-2.7 мм. В различных водоемах без быстрого течения, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_stictotarsus": {
+                        title: "Stictotarsus duodecimpustulatus",
+                        description: "Щитка нет. Каждое надкрылье с 6 желтыми пятнами на темном фоне. Переднеспинка сужается от середины кзади. 5.2-5.5 мм.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_suphrodytes": {
+                        title: "Suphrodytes dorsalis",
+                        description: "Щитка нет. Надкрылья с изменчивым рисунком. Переднеспинка не сужается кзади. 4.5-5.3 мм. В заросших стоячих водоемах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_colymbetes": {
+                        title: "Род Colymbetes",
+                        description: "Щиток есть. Глаза с вырезом. Надкрылья сплошь с резкими поперечными бороздками. 15-19 мм. В лужах и прудах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_platambus": {
+                        title: "Platambus maculatus",
+                        description: "Щиток есть. Глаза с вырезом. Коготки задних лапок примерно равной длины. Верх с пестрым рисунком из 3-5 угловатых светлых пятен. 7-8 мм. В реках, ручьях и озерах с чистой водой, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_copelatus": {
+                        title: "Copelatus haemorroidalis",
+                        description: "Щиток есть. Глаза с вырезом. Коготки задних лапок примерно равной длины. Надкрылья бурые, а переднеспинка и голова желтовато-бурые. Тело узкое. 6-8 мм. В прудах и болотцах, редко (к югу чаще).",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_agabus": {
+                        title: "Род Аgabus",
+                        description: "Щиток есть. Глаза с вырезом. Коготки задних лапок примерно равной длины. Надкрылья обычно черные; реже темно-бурые с черной переднеспинкой. Тело более широкое. 6-12 мм. В прудах, лужах, лесных озерах, очень часто (около 20 видов).",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_ilybius": {
+                        title: "Род Ilybius",
+                        description: "Щиток есть. Глаза с вырезом. Один из коготков задних лапок в 1.5-2 раза короче другого. Задние бедра снизу у внутреннего вершинного угла с косой ямкой. 7.5-14 мм. Обычно в лесных лужах и болотцах, изредка в других водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_rhantus": {
+                        title: "Род Rhantus",
+                        description: "Щиток есть. Глаза с вырезом. Один из коготков задних лапок в 1.5-2 раза короче другого. Задние бедра без косой ямки. Верх обычно желтый с очень густыми черными крапинками. 9-13 мм. В прудах и лужах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_dytiscus": {
+                        title: "Род Dytiscus",
+                        description: "Щиток есть. Глаза без выреза. Длина 28-44 мм. В лужах, прудах и заросших озерах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_hydaticus": {
+                        title: "Род Hydaticus",
+                        description: "Щиток есть. Глаза без выреза. Большой шип на конце задних голеней заходит за конец 1-го членика лапки. Переднеспинка с полукруглым черным пятном при основании. 12-15 мм. В мелких стоячих водоемах.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_acilius": {
+                        title: "Род Acilius",
+                        description: "Щиток есть. Глаза без выреза. Черные полосы переднеспинки соединяются с боков, образуя трапецивидную рамку. Переднеспинка и надкрылья крупноточечные. 13-18 мм. В прудах и лужах, часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_graphoderes": {
+                        title: "Род Graphoderes",
+                        description: "Щиток есть. Глаза без выреза. Черные полосы переднеспинки не соединяются. Переднеспинка и надкрылья гладкие или у самок иногда зернистые. 12-16 мм. В стоячих водоемах, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            },
+            
+            // Семейство Chrysomelidae – Листоеды (упрощенный ключ)
+            chrysomelidae: {
+                start: "ch1",
+                questions: {
+                    "ch1": {
+                        question: "Голова позади глаз с перетяжкой. Переднеспинка гораздо уже, чем основание надкрылий, по бокам без бортиков?",
+                        yes: "ch2",
+                        no: "ch4",
+                        table: "46"
+                    },
+                    "ch2": {
+                        question: "Последний членик лапок длиннее остальных члеников, вместе взятых. Вершины надкрылий оттянуты в шипы. Окраска желтая с черным, не металлическая. 6-9 мм (табл. 46: 4)?",
+                        yes: "r_macroplea",
+                        no: "ch3",
+                        table: "46"
+                    },
+                    "ch3": {
+                        question: "Шов надкрылий простой. Верх ярко-металлический, низ в густом белом опушении. 6-13 мм?",
+                        yes: "r_donacia",
+                        no: "r_plateumaris",
+                        table: null
+                    },
+                    "ch4": {
+                        question: "Основания усиков широко расставлены. Надкрылья с правильными точечными рядами, металлически-синие или зеленые, часто с желтым рисунком?",
+                        yes: "r_prasocuris",
+                        no: "r_galerucella",
+                        table: null
+                    }
+                },
+                results: {
+                    "r_macroplea": {
+                        title: "Macroplea (=Haemonia) appendiculata",
+                        description: "Голова позади глаз с перетяжкой. Последний членик лапок длиннее остальных члеников, вместе взятых. Вершины надкрылий оттянуты в шипы. Окраска желтая с черным. 6-9 мм. В озерах на растениях, изредка.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_donacia": {
+                        title: "Род Donacia",
+                        description: "Голова позади глаз с перетяжкой. Шов надкрылий простой. Верх ярко-металлический, низ в густом белом опушении. 6-13 мм. В стоячих и слабопроточных водоемах, на водных растениях, довольно часто.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_plateumaris": {
+                        title: "Род Plateumaris",
+                        description: "Голова позади глаз с перетяжкой. Шов надкрылий перед вершиной зияющий, как бы вывернутый. 6-12 мм. На болотных растениях.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_prasocuris": {
+                        title: "Род Prasocuris",
+                        description: "Голова позади глаз без перетяжки. Основания усиков широко расставлены. Надкрылья с правильными точечными рядами, металлически-синие или зеленые, часто с желтым рисунком. На водных растениях, обычно вне воды.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    },
+                    "r_galerucella": {
+                        title: "Род Galerucella",
+                        description: "Голова позади глаз без перетяжки. Основания усиков сближены, лежат между глазами. Надкрылья со спутанными точками. Верх бурый, переднеспинка желтая с темными пятнами. 6-8 мм. На листьях кувшинок, кубышек, рдестов, обычно вне воды.",
+                        animalImage: null,
+                        next: null,
+                        isIntermediate: false
+                    }
+                }
+            }
+            // Примечание: остальные семейства (Hydrophilidae, Hydraenidae, Elmidae, Curculionidae) 
+            // также могут быть добавлены аналогичным образом при необходимости
+        };
+
+        // Переменные состояния
+        let currentQuestionId = null;
+        let currentSection = "main"; // main или семейства
+        let history = [];
+        let answerHistory = [];
+        let stepCounter = 1;
+
+        // Элементы DOM
+        const startContainer = document.getElementById('startContainer');
+        const mainContent = document.getElementById('mainContent');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const questionText = document.getElementById('questionText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        const tableContainer = document.getElementById('tableContainer');
+        const animalContainer = document.getElementById('animalContainer');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const backBtn = document.getElementById('backBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const toHubBtn = document.getElementById('toHubBtn');
+        const hubBtn = document.getElementById('hubBtn');
+        const answerButtons = document.getElementById('answerButtons');
+        const continueButtons = document.getElementById('continueButtons');
+        const familyButtons = document.getElementById('familyButtons');
+        const familyButtonsGrid = document.getElementById('familyButtonsGrid');
+        const specializedNote = document.getElementById('specializedNote');
+        const stepCountElement = document.getElementById('stepCount');
+        const historyList = document.getElementById('historyList');
+        const mainImage = document.getElementById('mainImage');
+        const genieQuestionImage = document.getElementById('genieQuestionImage');
+        const genieResultImage = document.getElementById('genieResultImage');
+        const startBtn = document.getElementById('startBtn');
+        const currentSectionElement = document.getElementById('currentSection');
+
+        // Функция для открытия полноэкранного режима изображения
+        function openFullscreenImage(src, alt) {
+            const overlay = document.createElement('div');
+            overlay.className = 'fullscreen-overlay';
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.style.maxWidth = '95%';
+            imgContainer.style.maxHeight = '95%';
+            imgContainer.style.display = 'flex';
+            imgContainer.style.flexDirection = 'column';
+            imgContainer.style.alignItems = 'center';
+            
+            const fullImg = document.createElement('img');
+            fullImg.src = src;
+            fullImg.alt = alt;
+            fullImg.className = 'fullscreen-image';
+            
+            const caption = document.createElement('div');
+            caption.className = 'fullscreen-caption';
+            caption.textContent = alt;
+            
+            const hint = document.createElement('div');
+            hint.className = 'fullscreen-hint';
+            hint.textContent = '(кликните в любом месте для закрытия)';
+            
+            imgContainer.appendChild(fullImg);
+            imgContainer.appendChild(caption);
+            imgContainer.appendChild(hint);
+            overlay.appendChild(imgContainer);
+            document.body.appendChild(overlay);
+            
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+            };
+            
+            // Закрытие по клавише Escape
+            document.addEventListener('keydown', function closeOnEscape(event) {
+                if (event.key === 'Escape') {
+                    if (document.querySelector('.fullscreen-overlay')) {
+                        document.body.removeChild(overlay);
+                        document.removeEventListener('keydown', closeOnEscape);
+                    }
+                }
+            });
+        }
+
+        // Функция проверки существования файла
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Функция создания изображения таблицы
+        function createTableImage(tableNumber) {
+            const imgPath = `images/table${tableNumber}.png`;
+            
+            checkImageExists(imgPath, function(exists) {
+                if (exists) {
+                    const img = document.createElement('img');
+                    img.src = imgPath;
+                    img.alt = `Таблица ${tableNumber}`;
+                    img.className = 'table-image';
+                    
+                    img.onclick = function() {
+                        openFullscreenImage(imgPath, `Таблица ${tableNumber}`);
+                    };
+                    
+                    tableContainer.innerHTML = '';
+                    tableContainer.appendChild(img);
+                    
+                    // Добавляем подпись
+                    const caption = document.createElement('div');
+                    caption.className = 'image-caption';
+                    caption.innerHTML = `Таблица ${tableNumber} • Кликните для увеличения`;
+                    tableContainer.appendChild(caption);
+                } else {
+                    tableContainer.innerHTML = `
+                        <div style="text-align: center; color: #e74c3c; margin: 20px 0;">
+                            <em>Таблица ${tableNumber} временно недоступна</em>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Функция обновления истории
+        function updateHistoryDisplay() {
+            if (answerHistory.length === 0) {
+                historyList.innerHTML = "Пока здесь пусто... Начните отвечать на вопросы!";
+                return;
+            }
+            
+            let historyHtml = '';
+            answerHistory.forEach((item, index) => {
+                const questionText = item.question.length > 60 ? 
+                    item.question.substring(0, 60) + '...' : item.question;
+                
+                const answerClass = item.answer === 'ДА' ? 'history-answer' : 'history-answer no';
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div class="history-question">
+                            <strong>${index + 1}.</strong> ${questionText}
+                        </div>
+                        <div class="${answerClass}">${item.answer}</div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = historyHtml;
+        }
+
+        // Функция создания кнопок для определения родов
+        function createFamilyButtons() {
+            familyButtonsGrid.innerHTML = '';
+            
+            // Определяем доступные семейства для определения родов
+            const availableFamilies = [
+                { id: "gyrinidae", name: "Вертячки (Gyrinidae)", icon: "🌀" },
+                { id: "haliplidae", name: "Плавунчики (Haliplidae)", icon: "🏊" },
+                { id: "dytiscidae", name: "Плавунцы (Dytiscidae)", icon: "🐟" },
+                { id: "chrysomelidae", name: "Листоеды (Chrysomelidae)", icon: "🍃" }
+            ];
+            
+            availableFamilies.forEach(family => {
+                const button = document.createElement('button');
+                button.className = 'family-btn';
+                button.innerHTML = `${family.icon || ''} ${family.name}`;
+                
+                button.onclick = function() {
+                    switchToGenusDetermination(family.id);
+                };
+                
+                familyButtonsGrid.appendChild(button);
+            });
+            
+            familyButtons.classList.remove('hidden');
+        }
+
+        // Функция обновления отображения
+        function updateDisplay() {
+            stepCountElement.textContent = stepCounter;
+            
+            // Определяем название текущего раздела для отображения
+            let sectionName = "Определение семейств";
+            if (currentSection === "gyrinidae") sectionName = "Семейство Gyrinidae (Вертячки)";
+            else if (currentSection === "haliplidae") sectionName = "Семейство Haliplidae (Плавунчики)";
+            else if (currentSection === "dytiscidae") sectionName = "Семейство Dytiscidae (Плавунцы)";
+            else if (currentSection === "chrysomelidae") sectionName = "Семейство Chrysomelidae (Листоеды)";
+            
+            currentSectionElement.textContent = sectionName;
+            
+            // Очищаем контейнеры
+            tableContainer.innerHTML = '';
+            animalContainer.innerHTML = '';
+            
+            // Скрываем все дополнительные кнопки
+            familyButtons.classList.add('hidden');
+            specializedNote.classList.add('hidden');
+            continueButtons.classList.add('hidden');
+            
+            // Определяем текущий раздел данных
+            let currentData = determinatorData[currentSection];
+            
+            // Проверяем, находимся ли мы на результате
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                
+                // Показываем результат
+                questionContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                
+                // Если результат промежуточный и есть переход к следующему разделу
+                if (result.isIntermediate && result.next) {
+                    continueButtons.classList.remove('hidden');
+                } else {
+                    answerButtons.classList.add('hidden');
+                }
+                
+                // Если это результат из основного раздела (семейство), предлагаем определить роды
+                if (currentSection === "main" && result.isIntermediate) {
+                    specializedNote.classList.remove('hidden');
+                    createFamilyButtons();
+                }
+            } 
+            else if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Показываем вопрос
+                questionContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                questionText.textContent = question.question;
+                
+                // Показываем таблицу (если есть)
+                if (question.table) {
+                    createTableImage(question.table);
+                } else {
+                    // Если таблицы нет, но это не результат - показываем джинна
+                    const genieImg = document.querySelector('#genieQuestionImage');
+                    if (genieImg) genieImg.style.display = 'block';
+                }
+                
+                answerButtons.classList.remove('hidden');
+            }
+            
+            // Обновляем историю
+            updateHistoryDisplay();
+        }
+
+        // Функция начала определения
+        function startDetermination() {
+            currentSection = "main";
+            currentQuestionId = determinatorData.main.start;
+            history = [];
+            answerHistory = [];
+            stepCounter = 1;
+            
+            startContainer.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            updateDisplay();
+        }
+
+        // Функция переключения на определение родов
+        function switchToGenusDetermination(familyId) {
+            currentSection = familyId;
+            currentData = determinatorData[familyId];
+            if (currentData) {
+                currentQuestionId = currentData.start;
+                updateDisplay();
+            }
+        }
+
+        // Обработчики событий
+        startBtn.addEventListener('click', startDetermination);
+
+        hubBtn.addEventListener('click', function() {
+            window.location.href = 'insecta.html';
+        });
+
+        toHubBtn.addEventListener('click', function() {
+            window.location.href = 'insecta.html';
+        });
+
+        yesBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'ДА'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.yes;
+                stepCounter++;
+                
+                updateDisplay();
+            }
+        });
+
+        noBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.questions && currentData.questions[currentQuestionId]) {
+                const question = currentData.questions[currentQuestionId];
+                
+                // Сохраняем в историю
+                answerHistory.push({
+                    question: question.question,
+                    answer: 'НЕТ'
+                });
+                
+                history.push({questionId: currentQuestionId, section: currentSection});
+                currentQuestionId = question.no;
+                stepCounter++;
+                
+                updateDisplay();
+            }
+        });
+
+        continueBtn.addEventListener('click', function() {
+            let currentData = determinatorData[currentSection];
+            
+            if (currentData && currentData.results && currentData.results[currentQuestionId]) {
+                const result = currentData.results[currentQuestionId];
+                if (result && result.next) {
+                    history.push({questionId: currentQuestionId, section: currentSection});
+                    
+                    // Переключаемся на определение родов для этого семейства
+                    const nextSectionMap = {
+                        "gyrinidae_start": "gyrinidae",
+                        "haliplidae_start": "haliplidae",
+                        "dytiscidae_start": "dytiscidae",
+                        "chrysomelidae_start": "chrysomelidae",
+                        "hydrophilidae_start": "hydrophilidae",
+                        "hydraenidae_start": "hydraenidae",
+                        "elmidae_start": "elmidae",
+                        "curculionidae_start": "curculionidae"
+                    };
+                    
+                    if (nextSectionMap[result.next]) {
+                        currentSection = nextSectionMap[result.next];
+                        currentData = determinatorData[currentSection];
+                        currentQuestionId = currentData.start;
+                    } else {
+                        currentQuestionId = result.next;
+                    }
+                    
+                    stepCounter++;
+                    updateDisplay();
+                }
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            if (history.length > 0 && answerHistory.length > 0) {
+                // Удаляем последний ответ из истории
+                answerHistory.pop();
+                
+                const previous = history.pop();
+                currentQuestionId = previous.questionId;
+                currentSection = previous.section;
+                stepCounter--;
+                updateDisplay();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите начать заново? Вся история ответов будет очищена.')) {
+                startDetermination();
+            }
+        });
+
+        // Добавляем возможность увеличения изображений по клику
+        mainImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн определителя имаго жуков');
+        };
+        
+        genieQuestionImage.onclick = function() {
+            openFullscreenImage('images/genie1.png', 'Джинн задаёт вопрос');
+        };
+        
+        genieResultImage.onclick = function() {
+            openFullscreenImage('images/genie2.png', 'Джинн радуется результату');
+        };
+
+        // Управление с клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (startContainer.classList.contains('hidden')) {
+                switch(event.key) {
+                    case 'y':
+                    case 'Y':
+                    case 'д':
+                    case 'Д':
+                    case ' ':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            yesBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'n':
+                    case 'N':
+                    case 'н':
+                    case 'Н':
+                        if (!answerButtons.classList.contains('hidden')) {
+                            noBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'c':
+                    case 'C':
+                    case 'ц':
+                    case 'Ц':
+                    case 'Enter':
+                        if (!continueButtons.classList.contains('hidden')) {
+                            continueBtn.click();
+                        }
+                        event.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                    case 'Backspace':
+                        backBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'Escape':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'r':
+                    case 'R':
+                    case 'к':
+                    case 'К':
+                        restartBtn.click();
+                        event.preventDefault();
+                        break;
+                    case 'f':
+                    case 'F':
+                    case 'а':
+                    case 'А':
+                        // Быстрое открытие полноэкранного режима для текущего изображения
+                        const currentTableImg = document.querySelector('.table-image');
+                        const currentAnimalImg = document.querySelector('.animal-image');
+                        const currentGenieImg = document.querySelector('.genie-image');
+                        
+                        if (currentTableImg && currentTableImg.style.display !== 'none') {
+                            openFullscreenImage(currentTableImg.src, currentTableImg.alt);
+                            event.preventDefault();
+                        } else if (currentAnimalImg && currentAnimalImg.style.display !== 'none') {
+                            openFullscreenImage(currentAnimalImg.src, currentAnimalImg.alt);
+                            event.preventDefault();
+                        } else if (currentGenieImg && currentGenieImg.style.display !== 'none') {
+                            openFullscreenImage(currentGenieImg.src, currentGenieImg.alt);
+                            event.preventDefault();
+                        }
+                        break;
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                startBtn.click();
+                event.preventDefault();
+            }
+        });
+
+        // Предзагрузка основных изображений
+        const preloadImages = [
+            'images/genie1.png',
+            'images/genie2.png',
+            'images/table45.png',
+            'images/table46.png',
+            'images/table49.png',
+            'images/table50.png',
+            'images/table51.png'
+        ];
+
+        preloadImages.forEach(function(src) {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Инициализация
+        console.log("Определитель имаго жуков (Coleoptera) загружен. Нажмите 'Начать определение семейств!'");
+    </script>
+</body>
+</html>
